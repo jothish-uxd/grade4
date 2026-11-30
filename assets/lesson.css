@@ -111,3 +111,16 @@ footer{color:var(--muted);font-size:14px;margin-top:30px;border-top:1px solid va
 @media (max-width:1100px){.side-nav{display:none}}
 @media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto;transition:none}}
 @media print{.deck{display:block;height:auto!important;overflow:visible}.side-nav,.slide-nav,.dots,.swipe-hint{display:none!important}.slide{padding:0}}
+
+/* Math theme: same lesson layout in blue */
+body.theme-math{--purple:#2563a6;--purple-bg:#eaf2fb;--purple-line:#b7cfe9}
+body.theme-math .kicker{color:#2563a6}
+/* pattern tables: headings sit above their values */
+.pic-table{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center;margin:0 0 6px}
+.pic-table .pic{margin:0}
+.ptable{border-collapse:separate;border-spacing:0;width:100%;max-width:260px;justify-self:center;font-size:20px;border:2px solid var(--purple-line);border-radius:14px;overflow:hidden;background:#fff}
+.ptable th{background:var(--purple-bg);color:var(--purple);font-family:var(--head-font);font-weight:600;font-size:17px;padding:8px 12px;text-align:center}
+.ptable td{padding:6px 12px;text-align:center;border-top:1px solid var(--purple-line);font-family:var(--head-font);font-weight:600}
+.ptable td + td,.ptable th + th{border-left:1px solid var(--purple-line)}
+.cap{color:var(--muted);font-size:16px;text-align:center;margin:6px 0 18px}
+@media (max-width:720px){.pic-table{grid-template-columns:1fr}}
