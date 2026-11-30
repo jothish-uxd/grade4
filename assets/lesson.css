@@ -124,3 +124,8 @@ body.theme-math .kicker{color:#2563a6}
 .ptable td + td,.ptable th + th{border-left:1px solid var(--purple-line)}
 .cap{color:var(--muted);font-size:16px;text-align:center;margin:6px 0 18px}
 @media (max-width:720px){.pic-table{grid-template-columns:1fr}}
+.pic-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;margin:0 0 6px}
+.pic-pair .pic{margin:0}
+@media (max-width:720px){.pic-pair{grid-template-columns:1fr}}
+.pic-pair svg{max-width:280px;max-height:230px}
+.pic svg{max-height:340px}

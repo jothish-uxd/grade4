@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplication & Division · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><span class="soon" aria-disabled="true">Language Arts <small>soon</small></span></li>
+  </ul>
+</nav>
+
+<!-- shared watercolour-style filter for the drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Multiplication &amp; Division</div>
+  <h1>Multiplication &amp; Division</h1>
+  <p class="lead">Learn what multiplying and dividing mean, handy strategies for your facts, remainders, and how to multiply and divide bigger numbers. Read each answer, look at the pictures, then test yourself.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+      <button class="btn" id="reset">Start over</button>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a question"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between questions.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous question">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Multiplication and division questions"></div>
+    <button class="side-nav next" id="next" aria-label="Next question">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: multiplication and division facts and concepts, and multiplying and dividing two- or three-digit numbers by one-digit numbers.</footer>
+</div>
+
+<script src="../math-art.js"></script>
+<script src="art.js"></script>
+<script src="lessons.js"></script>
+<script>window.LESSON_SUBJECT = 'Math';</script>
+<script src="../../assets/lesson-deck.js"></script>
+</body>
+</html>
