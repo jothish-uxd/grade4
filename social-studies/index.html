@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regions of Canada · Social Studies · Grade 4</title>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/deck.css">
 <style>
 :root{
   --ink:#1f2a37; --muted:#5b6675; --paper:#fffdf8; --card:#ffffff; --line:#e6e0d4;
@@ -77,6 +78,10 @@ svg.map{width:100%;height:auto;display:block;border-radius:14px}
 .vbtn[aria-pressed="true"]{border-color:var(--ink);background:#fff6e5;box-shadow:0 4px 0 var(--ink)}
 .vbtn[aria-pressed="true"] b::before{content:"✓ ";color:var(--ok)}
 body.ws .versions{display:none}
+:root{--deck-accent:#c8553d;--deck-line:#e0d6c6;--deck-bg:#fff6e5}
+.slide .card{margin-bottom:12px}
+body.ws .deck{display:block;height:auto!important;overflow:visible}
+body.ws .side-nav,body.ws .slide-nav,body.ws .dots,body.ws .counter,body.ws .swipe-hint{display:none!important}
 body.ws .reveal,body.ws .answer{display:none!important}
 body.ws .key{display:block;margin-top:30px;border-top:3px dashed var(--line);padding-top:20px}
 body.ws .choice{pointer-events:none}
@@ -124,13 +129,6 @@ footer a{color:inherit}
     <button class="vbtn" data-v="landforms" aria-pressed="false"><b>Landforms only</b><small>Just the land: mountains, plains, valleys and the 7 regions · <span class="vcount"></span></small></button>
   </div>
 
-  <div class="toolbar" role="region" aria-label="Quiz controls">
-    <div class="score" aria-live="polite" id="score"></div>
-    <button class="btn" id="showall">Show all answers</button>
-    <button class="btn" id="reset">Start over</button>
-    <button class="btn primary" id="print" aria-pressed="false">Worksheet view</button>
-  </div>
-
   <section class="ref" aria-labelledby="refh">
     <h2 id="refh">Study map: Canada's 7 landform regions</h2>
     <p class="sub" id="refsub"></p>
@@ -138,7 +136,23 @@ footer a{color:inherit}
     <ul class="legend" id="legend"></ul>
   </section>
 
-  <main id="quiz"></main>
+  <div class="toolbar" role="region" aria-label="Quiz controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+      <button class="btn" id="showall">Show all answers</button>
+      <button class="btn" id="reset">Start over</button>
+      <button class="btn primary" id="print" aria-pressed="false">Worksheet view</button>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a question"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between questions.</p>
+
+  <main class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous question">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Quiz questions"></div>
+    <button class="side-nav next" id="next" aria-label="Next question">›</button>
+  </main>
 
   <section class="key" aria-label="Answer key">
     <h2>Answer key</h2>
@@ -151,6 +165,7 @@ footer a{color:inherit}
 </div>
 
 <script src="mapdata.js"></script>
+<script src="../assets/deck-nav.js"></script>
 <script>
 
 /* ---------- shared map geometry (defined once, reused with <use>) ---------- */
@@ -726,13 +741,28 @@ const VERSIONS = {
     sub:n=>`${n} practice questions about the land itself: mountains, plains, plateaus and valleys, Canada's seven landform regions, and how glaciers and erosion shaped them. No province, territory or city names to remember!`,
     refsub:'A <b>region</b> is an area where the land, weather, plants and animals are alike. Each colour on this map is a different landform region.' }
 };
-let V = location.hash === '#landforms' ? 'landforms' : 'full';
+function parseHash(){
+  const m = location.hash.match(/^#landforms(?:-q(\d+))?$/), f = location.hash.match(/^#q(\d+)$/);
+  if (m) return { v:'landforms', i: m[1] ? +m[1] - 1 : 0, linked: true };
+  if (f) return { v:'full', i: +f[1] - 1, linked: true };
+  return { v:'full', i:0, linked:false };
+}
+const H0 = parseHash();
+let V = H0.v;
 let Q = VERSIONS[V].qs;
 
 /* ---------- render ---------- */
 const letters = 'ABCD';
 const state = {};
-function render(){
+const deck = document.getElementById('deck');
+const nav = DeckNav({
+  deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'),
+  dotLabel: i => `Question ${i+1}: ${Q[i].q.replace(/<[^>]+>/g,'')}`,
+  hashFor: i => (V === 'landforms' ? '#landforms-q' : '#q') + (i + 1),
+  paused: () => document.body.classList.contains('ws'),
+});
+function render(start = 0, opts){
   const ver = VERSIONS[V];
   document.getElementById('title').innerHTML = ver.title;
   document.title = ver.title.replace('&amp;','&').split(':')[0] + ' · Social Studies · Grade 4';
@@ -743,16 +773,21 @@ function render(){
     ? map({regions:true,nums:true,alt:'Study map of Canada coloured by its seven landform regions, numbered 1 to 7'})
     : map({regions:true,nums:true,alt:'Study map of Canada coloured by its seven landform regions, numbered 1 to 7, with Surrey marked',marks:surrey('Surrey')});
   document.getElementById('legend').innerHTML = Object.entries(RC).map(([k,r])=>`<li><span class="sw" style="background:${r.c}">${r.n}</span><span><b>${r.name}</b>${ver.land?LEGEND_LAND[k]:r.d}</span></li>`).join('');
-  const quiz = document.getElementById('quiz'), key = document.getElementById('key');
-  quiz.innerHTML = Q.map((x,i)=>`
+  const key = document.getElementById('key');
+  deck.innerHTML = Q.map((x,i)=>`<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Question ${i+1} of ${Q.length}">
     <article class="card" id="q${i}" aria-labelledby="qt${i}">
-      <div class="qhead"><span class="qnum">Question ${i+1}</span><span class="topic">${x.topic}</span></div>
+      <div class="qhead"><span class="qnum">Question ${i+1} of ${Q.length}</span><span class="topic">${x.topic}</span></div>
       <p class="qtext" id="qt${i}">${x.q}</p>
       <figure class="fig${x.qart().startsWith('<div class="scene">')?' scene':''}">${x.qart()}</figure>
       <ul class="choices" role="list">${x.choices.map((c,j)=>`<li><button class="choice" data-q="${i}" data-c="${j}"><span class="l" aria-hidden="true">${letters[j]}</span><span>${c}</span></button></li>`).join('')}</ul>
       <div class="reveal"><button class="linkbtn" data-show="${i}">Just show me the answer</button></div>
       <div class="answer" id="a${i}" hidden aria-live="polite"></div>
-    </article>`).join('');
+      <div class="slide-nav">
+        <button class="btn" data-go="${i-1}" ${i===0?'disabled':''}>← Previous</button>
+        <button class="btn primary" data-go="${i+1}" ${i===Q.length-1?'disabled':''}>Next question →</button>
+      </div>
+    </article></div>`).join('');
+  nav.rebuild(start, opts);
   key.innerHTML = Q.map((x,i)=>`<div class="kitem"><p><b>${i+1}. ${letters[x.a]}: ${x.choices[x.a]}</b>. ${x.explain}</p><div class="fig">${x.aart()}</div></div>`).join('');
 }
 function answerHTML(i, picked){
@@ -778,6 +813,7 @@ function reveal(i, picked){
   });
   const a = document.getElementById('a'+i); a.innerHTML = answerHTML(i, picked); a.hidden=false;
   card.querySelector('.reveal').hidden = true;
+  nav.setStatus(i, picked==null ? 'done' : picked===Q[i].a ? 'first' : 'miss');
   score();
 }
 function score(){
@@ -785,23 +821,22 @@ function score(){
   let correct=0; for (const [i,p] of Object.entries(state)) if (p===Q[i].a) correct++;
   document.getElementById('score').innerHTML = `Answered ${done} of ${Q.length} · <span>${correct} correct</span>`;
 }
-function setVersion(v){
+function setVersion(v, start = 0){
   if (!VERSIONS[v]) v='full';
   V = v; Q = VERSIONS[v].qs;
   for (const k in state) delete state[k];
-  render(); score();
-  try { history.replaceState(null, '', v==='landforms' ? '#landforms' : location.pathname); } catch(e) {}
+  render(start, { updateHash: true }); score();
 }
-render(); score();
-window.addEventListener('hashchange', ()=>{ const v = location.hash==='#landforms'?'landforms':'full'; if (v!==V) setVersion(v); });
+render(H0.i, { updateHash: H0.linked }); score();
+window.addEventListener('hashchange', ()=>{ const h = parseHash(); if (!h.linked) return; if (h.v !== V) setVersion(h.v, h.i); else if (h.i !== nav.cur) nav.go(h.i); });
 document.addEventListener('click', e=>{
   const vb = e.target.closest('.vbtn'); if (vb){ if (vb.dataset.v!==V) setVersion(vb.dataset.v); return; }
   const c = e.target.closest('.choice'); if (c && !c.disabled){ reveal(+c.dataset.q, +c.dataset.c); return; }
   const s = e.target.closest('[data-show]'); if (s){ reveal(+s.dataset.show, null); }
 });
 document.getElementById('showall').onclick = ()=>Q.forEach((_,i)=>{ if(state[i]===undefined) reveal(i,null); });
-document.getElementById('reset').onclick = ()=>{ for (const k in state) delete state[k]; render(); score(); window.scrollTo({top:0,behavior:'smooth'}); };
-document.getElementById('print').onclick = e=>{ const on=document.body.classList.toggle('ws'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent = on?'Back to quiz':'Worksheet view'; if(on) window.scrollTo({top:0}); };
+document.getElementById('reset').onclick = ()=>{ for (const k in state) delete state[k]; render(0, { updateHash: true }); score(); };
+document.getElementById('print').onclick = e=>{ const on=document.body.classList.toggle('ws'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent = on?'Back to quiz':'Worksheet view'; nav.refresh(); if(on) window.scrollTo({top:0}); };
 </script>
 </body>
 </html>

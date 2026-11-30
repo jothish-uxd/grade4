@@ -1,10 +1,8 @@
-/* Shared one-question-at-a-time lesson carousel.
-   A page defines LESSONS (and optionally window.LESSON_SUBJECT), includes the #deck markup, then loads this script. */
+/* Shared one-question-at-a-time lesson page (learn, then test).
+   A page defines LESSONS (and optionally window.LESSON_SUBJECT), includes the #deck markup, loads deck-nav.js, then this script. */
 const L = 'ABCD', N = LESSONS.length;
 const deck = document.getElementById('deck');
 const state = {};            // lesson index -> {tries, done, firstTry}
-let cur = 0;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function slideHTML(x, i) {
   return `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Question ${i + 1} of ${N}">
@@ -29,54 +27,18 @@ function slideHTML(x, i) {
     </article></div>`;
 }
 
-function render() {
+const nav = DeckNav({
+  deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'),
+  dotLabel: i => `Question ${i + 1}: ${LESSONS[i].q}`, hashFor: i => '#q' + (i + 1),
+});
+const go = (i, smooth) => nav.go(i, smooth);   // handy for testing in the console
+
+function render(start = 0, opts) {
   deck.innerHTML = LESSONS.map(slideHTML).join('');
-  document.getElementById('dots').innerHTML = LESSONS.map((x, i) => `<li><button class="dot" data-go="${i}" aria-label="Question ${i + 1}: ${x.q.replace(/"/g, '&quot;')}"></button></li>`).join('');
-  ro.disconnect(); deck.querySelectorAll('.slide').forEach(s => ro.observe(s));
+  nav.rebuild(start, opts);
   score();
 }
-
-function setCur(i, { updateHash = true } = {}) {
-  cur = i;
-  document.getElementById('counter').textContent = `Question ${i + 1} of ${N}`;
-  document.getElementById('prev').disabled = i === 0;
-  document.getElementById('next').disabled = i === N - 1;
-  deck.querySelectorAll('.slide').forEach((s, k) => { s.inert = k !== i; });
-  document.querySelectorAll('.dot').forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
-  fitHeight();
-  if (updateHash) try { history.replaceState(null, '', '#q' + (i + 1)); } catch (e) {}
-}
-function fitHeight() { const s = deck.children[cur]; if (s) deck.style.height = s.offsetHeight + 'px'; }
-const ro = new ResizeObserver(() => fitHeight());
-
-function go(i, smooth = true) {
-  i = Math.max(0, Math.min(N - 1, i));
-  // show the target slide's height before scrolling so nothing gets clipped
-  setCur(i);
-  deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth && !reduced ? 'smooth' : 'auto' });
-  const top = document.querySelector('.toolbar').getBoundingClientRect().top;
-  if (top < 0 || deck.getBoundingClientRect().top < 0) document.querySelector('.toolbar').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-}
-
-// keep the current slide in sync when the user swipes with the trackpad or touch
-let scrollTimer;
-deck.addEventListener('scroll', () => {
-  clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(() => { const i = Math.round(deck.scrollLeft / deck.clientWidth); if (i !== cur) setCur(i); }, 90);
-}, { passive: true });
-// inert slides can't be scrolled into view by the browser, so un-inert neighbours during a swipe
-// trackpad: one two-finger swipe = one question. Ignore the swipe's coasting until it goes quiet.
-let swipeAcc = 0, swipeLocked = false, quietTimer;
-deck.addEventListener('wheel', e => {
-  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // vertical scrolling still scrolls the page
-  e.preventDefault();
-  clearTimeout(quietTimer);
-  quietTimer = setTimeout(() => { swipeLocked = false; swipeAcc = 0; }, 220);
-  if (swipeLocked) return;
-  swipeAcc += e.deltaX;
-  if (Math.abs(swipeAcc) > 40) { const dir = swipeAcc > 0 ? 1 : -1; swipeLocked = true; swipeAcc = 0; if (cur + dir >= 0 && cur + dir < N) go(cur + dir); }
-}, { passive: false });
-deck.addEventListener('touchstart', () => deck.querySelectorAll('.slide').forEach(s => s.inert = false), { passive: true });
 
 function pick(i, j) {
   const x = LESSONS[i].test, s = state[i] || (state[i] = { tries: 0, done: false });
@@ -97,25 +59,12 @@ function pick(i, j) {
 function score() {
   const vals = Object.values(state), done = vals.filter(s => s.done).length, first = vals.filter(s => s.done && s.firstTry).length;
   document.getElementById('score').innerHTML = `${done} of ${N} done · <span>${first} right on the first try</span>`;
-  document.querySelectorAll('.dot').forEach((d, k) => { const s = state[k]; d.classList.toggle('done', !!(s && s.done && !s.firstTry)); d.classList.toggle('first', !!(s && s.done && s.firstTry)); });
+  LESSONS.forEach((_, k) => { const s = state[k]; nav.setStatus(k, s && s.done ? (s.firstTry ? 'first' : 'done') : null); });
 }
 
-document.addEventListener('click', e => {
-  const c = e.target.closest('.choice'); if (c && !c.disabled) { pick(+c.dataset.l, +c.dataset.c); return; }
-  const g = e.target.closest('[data-go]'); if (g && !g.disabled) { go(+g.dataset.go); return; }
-});
-document.getElementById('prev').onclick = () => go(cur - 1);
-document.getElementById('next').onclick = () => go(cur + 1);
-document.addEventListener('keydown', e => {
-  if (e.altKey || e.metaKey || e.ctrlKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-});
-window.addEventListener('resize', () => { deck.scrollTo({ left: cur * deck.clientWidth }); fitHeight(); });
-window.addEventListener('hashchange', () => { const m = location.hash.match(/^#q(\d+)$/); if (m && +m[1] - 1 !== cur) go(+m[1] - 1); });
-document.getElementById('reset').onclick = () => { for (const k in state) delete state[k]; render(); go(0, false); };
+document.addEventListener('click', e => { const c = e.target.closest('.choice'); if (c && !c.disabled) pick(+c.dataset.l, +c.dataset.c); });
+window.addEventListener('hashchange', () => { const m = location.hash.match(/^#q(\d+)$/); if (m && +m[1] - 1 !== nav.cur) nav.go(+m[1] - 1); });
+document.getElementById('reset').onclick = () => { for (const k in state) delete state[k]; render(0, { updateHash: true }); };
 
-render();
-const m = location.hash.match(/^#q(\d+)$/);
-const start = m ? Math.max(0, Math.min(N - 1, +m[1] - 1)) : 0;
-requestAnimationFrame(() => { deck.scrollTo({ left: start * deck.clientWidth }); setCur(start, { updateHash: !!m }); });
+const m0 = location.hash.match(/^#q(\d+)$/);
+render(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });

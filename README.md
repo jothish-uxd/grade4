@@ -4,7 +4,7 @@ Illustrated practice quizzes for students in BC, organised by subject. It covers
 
 | Subject | Page | Status |
 |---|---|---|
-| Social Studies | [`social-studies/`](social-studies/) | Regions of Canada, two versions: **Full quiz** (21 questions) and **Landforms only** (19 questions, at `social-studies/#landforms`) |
+| Social Studies | [`social-studies/`](social-studies/) | Regions of Canada, one question at a time, two versions: **Full quiz** (21 questions, `#q5` links) and **Landforms only** (19 questions, `#landforms` or `#landforms-q5`) |
 | Math | [`math/`](math/) | Topics menu. **Patterns** (`math/patterns/`): 22 lessons on pattern rules, tables, number lines and one-step equations. **Multiplication & Division** (`math/multiplication/`): 20 lessons on equal groups, arrays, fact strategies, remainders, and 2–3 digit × and ÷ by 1 digit |
 | Science | [`science/`](science/) | Topics menu. **Matter** (`science/matter/`): 30 lessons shown one at a time (arrows, trackpad swipe, ← → keys, `#q5` links), each with an answer, pictures, a "Remember this!" box and a test question |
 | Language Arts | — | Coming soon |
@@ -42,7 +42,9 @@ math/
   patterns/             Patterns lessons (index.html, lessons.js, art.js)
   multiplication/       Multiplication & Division lessons (index.html, lessons.js, art.js)
 assets/lesson.css       Shared styles for learn-then-test lesson pages (body.theme-math = blue)
-assets/lesson-deck.js   Shared one-question-at-a-time carousel used by every lesson page
+assets/deck-nav.js      Shared one-question-at-a-time navigation (arrows, swipe, ← → keys, dots, #qN links)
+assets/deck.css         Styles for that navigation (theme with --deck-accent, --deck-line, --deck-bg)
+assets/lesson-deck.js   Learn-then-test lesson pages built on deck-nav.js
 tools/build-map.mjs     Script that generated mapdata.js
 ```
 
