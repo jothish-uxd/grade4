@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regrouping in Subtraction · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+:root{--c0:#fdf0d6;--c1:#e3f4e6;--c2:#e6f0fb;--c3:#f1ebfb}
+.c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}
+.lesson h2{margin-bottom:12px}
+.try{border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 18px;margin-top:6px}
+.try .ttab{display:inline-block;font-family:var(--head-font);font-weight:600;font-size:20px;background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px;color:var(--ink)}
+.story-line{font-size:20px;margin:0 0 10px}
+/* workspace */
+.ws{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.ws h4{font-family:var(--head-font);font-size:16px;margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.mat{border-radius:16px;padding:8px 8px 12px;min-height:200px;border:3px solid transparent}
+.mat.cur{border-color:var(--purple)}
+.mat-h{font-family:var(--head-font);font-weight:600;font-size:16px;text-align:center;margin-bottom:6px;display:flex;flex-direction:column;line-height:1.15}
+.mat-h small{font-family:var(--body-font);font-weight:400;font-size:13px;color:var(--muted)}
+.blocks{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:flex-start}
+.blk{border:none;padding:0;cursor:pointer;position:relative;flex:none}
+.blk:hover:not([disabled]){filter:brightness(1.08);transform:translateY(-2px)}
+.cube{width:24px;height:24px;background:#f4c04e;border:2px solid #c98f1c;border-radius:5px}
+.rod{width:22px;height:120px;border:2px solid #3f7d3a;border-radius:5px;background:repeating-linear-gradient(#7cc87f 0 9.6px,#3f7d3a 9.6px 11.6px)}
+.flat{width:76px;height:76px;border:2px solid #2563a6;border-radius:5px;background-color:#8ab8ea;background-image:linear-gradient(#2563a6 1px,transparent 1px),linear-gradient(90deg,#2563a6 1px,transparent 1px);background-size:7.4px 7.4px}
+.blk.gone{opacity:.3;cursor:default}
+.blk.gone::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#b3261e;font:800 20px var(--head-font)}
+.rod.gone::after,.flat.gone::after{font-size:28px}
+.blk.pop{animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.3);opacity:.2}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.blk.pop{animation:none}}
+/* written subtraction */
+.board{display:grid;grid-template-columns:34px repeat(var(--cols),minmax(46px,62px));justify-content:center;width:max-content;max-width:100%;margin:0 auto}
+.hcell{font-family:var(--head-font);font-weight:600;font-size:12px;text-align:center;padding:5px 2px;border-radius:12px 12px 0 0}
+.cell{display:flex;align-items:center;justify-content:center;min-height:52px;padding:2px 4px}
+.cell.aux{min-height:34px}
+.cell.ans{border-top:4px solid var(--ink);border-radius:0 0 12px 12px;min-height:60px}
+.sign{display:flex;align-items:center;justify-content:center;font:700 30px var(--head-font)}
+.sign.ans{border-top:4px solid var(--ink)}
+.col-cur{box-shadow:inset 3px 0 0 var(--purple),inset -3px 0 0 var(--purple)}
+.dig{font:700 30px var(--head-font);position:relative;min-width:24px;text-align:center}
+.dig.struck::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:4px;background:#b3261e;transform:rotate(-20deg);border-radius:2px}
+.newnum{font:700 20px var(--head-font);color:#b3261e}
+.abox{width:48px;height:50px;text-align:center;font:700 28px var(--head-font);border:2.5px solid var(--purple);border-radius:10px;box-shadow:0 0 0 4px rgba(37,99,166,.2);padding:0}
+/* coach */
+.coach{margin-top:14px;border-radius:18px;padding:14px 16px;background:#fff8e6;border:2px solid #f1dcb0;display:flex;gap:12px;align-items:flex-start}
+.coach .face{flex:none;width:44px;height:44px}
+.coach p{margin:0 0 6px}
+.coach.ok{background:var(--okbg);border-color:#a9d8b8}
+.coach.no{background:var(--nobg);border-color:#f0b4ae}
+.coach-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.big-ans{font:700 26px var(--head-font)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+/* money picture */
+.money{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:0 0 6px}
+.bill{width:150px;height:72px;border-radius:8px;background:#9b7fd1;color:#fff;display:grid;place-items:center;font:800 30px var(--head-font);border:3px solid #6b4fa0}
+.coins{display:grid;grid-template-columns:repeat(5,30px);gap:6px}
+.coin{width:30px;height:30px;border-radius:50%;background:#f4c04e;border:3px solid #c98f1c;display:grid;place-items:center;font:800 13px var(--head-font)}
+.eq{font:800 30px var(--head-font)}
+.practice-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+@media (max-width:860px){.ws{grid-template-columns:1fr}}
+@media (max-width:520px){.cube{width:20px;height:20px}.rod{width:18px;height:100px}.flat{width:58px;height:58px;background-size:5.6px 5.6px}.mat{padding:6px 4px 10px}.mat-h{font-size:14px}}
+</style>
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><span class="soon" aria-disabled="true">Language Arts <small>soon</small></span></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Regrouping</div>
+  <h1>Regrouping in Subtraction</h1>
+  <p class="lead">"Borrowing" is really just <b>trading</b>: 1 ten for 10 ones. Use the blocks to see why it works, and watch the written problem change as you trade.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a question"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Regrouping lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: subtraction to 10,000 with regrouping, using base-ten blocks and place value.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script src="blocks.js"></script>
+<script>
+const ans = (big, more = '') => `<section class="box answer-box"><h3>How it works</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, words = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${words.length ? `<ul class="vocab">${words.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const money = `<div class="money" role="img" aria-label="One ten-dollar bill equals ten one-dollar coins"><div class="bill">$10</div><span class="eq">=</span><div class="coins">${'<span class="coin">$1</span>'.repeat(10)}</div></div>`;
+
+/* kind: 'try' = block activity, 'quiz' = multiple choice */
+const SLIDES = [
+  { kind: 'try', tag: 'Why regroup?', q: `What does it mean to regroup?`,
+    body: ans(`When there aren't enough ones to take away, you <mark>trade 1 ten for 10 ones</mark>. That's regrouping (some people call it borrowing).`, `<p>Leo has 32 stickers: <b>3 sheets of 10</b> and <b>2 single stickers</b>. His sister wants 7. He only has 2 singles, so he opens one sheet of 10. Now he has 2 sheets and 12 singles, and he can give her 7!</p>`),
+    top: 32, bot: 7, story: n => `Leo has <b>${n}</b> stickers left.`,
+    rem: remember(`Regrouping doesn't change how much you have. <b>3 tens + 2 ones</b> is the same as <b>2 tens + 12 ones</b>. Both make 32.`, ['Regroup', 'Trade', 'Borrow']) },
+  { kind: 'quiz', tag: 'Fair trades', q: `Is trading 1 ten for 10 ones fair?`,
+    body: ans(`Yes! <mark>1 ten = 10 ones</mark>, so trading never changes the amount.`, `<p>It's like trading a $10 bill for ten $1 coins (loonies). You still have $10, just in smaller pieces that are easier to give away.</p>${money}`),
+    rem: remember(`You can show the same number in different ways: 43 = 4 tens + 3 ones = 3 tens + 13 ones.`, ['Fair trade', 'Place value']),
+    test: { q: `Which is the same amount as 43?`, choices: ['4 tens and 13 ones', '3 tens and 13 ones', '3 tens and 3 ones', '13 tens and 3 ones'], a: 1,
+      right: `3 tens and 13 ones is 30 + 13 = 43. It's 43 with one ten traded for 10 ones.`,
+      hints: { 0: `4 tens and 13 ones is 40 + 13 = 53. Try again!`, 2: `3 tens and 3 ones is only 33. Where did the traded ten go? Try again!`, 3: `13 tens is 130, which is way too much. Try again!` } } },
+  { kind: 'quiz', tag: 'When to regroup', q: `How do you know when you need to regroup?`,
+    body: ans(`Look at each column. If the <mark>top digit is smaller</mark> than the bottom digit, you need to regroup.`, `<p>In 75 − 48, the ones column is 5 − 8. You can't take 8 away from 5, so you trade a ten. In 64 − 31, the ones are 4 − 1, so there's no need to trade.</p>`),
+    rem: remember(`Check <b>every column</b>, starting with the ones. Top smaller than bottom? Trade from the column on the left.`, ['Top digit', 'Bottom digit']),
+    test: { q: `Which problem needs regrouping?`, choices: ['58 − 23', '64 − 31', '75 − 48', '99 − 50'], a: 2,
+      right: `75 − 48 needs regrouping because the ones column is 5 − 8, and 5 is smaller than 8.`,
+      hints: { 0: `Ones: 8 − 3. Tens: 5 − 2. Both tops are bigger. Try again!`, 1: `Ones: 4 − 1. Tens: 6 − 3. No trade needed. Try again!`, 3: `Ones: 9 − 0. Tens: 9 − 5. No trade needed. Try again!` } } },
+  { kind: 'try', tag: 'Regroup a ten', q: `Try it: 52 − 28`,
+    body: ans(`The ones column is <mark>2 − 8</mark>. Not enough ones, so trade 1 ten for 10 ones.`, `<p>Watch the written problem: the 5 tens becomes 4, and the 2 ones becomes 12.</p>`),
+    top: 52, bot: 28,
+    rem: remember(`After a trade, the column on the left goes <b>down by 1</b> and the column you're working on goes <b>up by 10</b>.`, ['Cross out', 'Regroup']) },
+  { kind: 'try', tag: 'Regroup a ten', q: `Try it: 341 − 125`,
+    body: ans(`Only the ones need a trade here: <mark>1 − 5</mark>. The tens and hundreds have enough.`, `<p>Trade 1 ten for 10 ones, then keep going. You won't need to trade again.</p>`),
+    top: 341, bot: 125,
+    rem: remember(`Only trade when you need to. Each column gets its own check.`, ['Regroup', 'Hundreds']) },
+  { kind: 'try', tag: 'Regroup a hundred', q: `Try it: 325 − 182`,
+    body: ans(`This time the <mark>tens</mark> need the trade: 2 − 8. Trade 1 hundred for <mark>10 tens</mark>.`, `<p>It works the same way at every place: 1 hundred = 10 tens, and 1 thousand = 10 hundreds.</p>`),
+    top: 325, bot: 182,
+    rem: remember(`<b>1 hundred = 10 tens.</b> A flat is the same as 10 rods.`, ['Hundred', 'Ten', 'Trade']) },
+  { kind: 'try', tag: 'Regroup twice', q: `Try it: 423 − 158`,
+    body: ans(`Some problems need <mark>two trades</mark>: one for the ones and one for the tens.`, `<p>Ones first: 3 − 8, so trade a ten. Then the tens: 1 − 5, so trade a hundred.</p>`),
+    top: 423, bot: 158,
+    rem: remember(`Always start with the <b>ones</b> and move left. Check each column after any trade.`, ['Regroup twice']) },
+  { kind: 'try', tag: 'Zero in the middle', q: `Try it: 403 − 127`,
+    body: ans(`The ones need a trade, but there are <mark>0 tens</mark>! First trade a hundred for 10 tens, then trade a ten for 10 ones.`, `<p>In writing, the 4 becomes 3, the 0 becomes 10 and then 9, and the 3 becomes 13.</p>`),
+    top: 403, bot: 127,
+    rem: remember(`When the next column has 0, go further left. Trade down one place at a time.`, ['Zero', 'Regroup across zero']) },
+  { kind: 'quiz', tag: 'Spot the mistake', q: `What went wrong?`,
+    body: ans(`Sam wrote <mark>52 − 28 = 36</mark>. That's wrong!`, `<p>In the ones, Sam did 8 − 2 = 6, taking the <b>top</b> away from the <b>bottom</b>. But you always take the bottom number away from the top number. 2 − 8 needs a trade.</p>`),
+    rem: remember(`Never flip the digits! If the top is smaller, <b>trade</b>, don't switch. The right answer is 24.`, ['Mistake', 'Check']),
+    test: { q: `Why is 52 − 28 = 36 wrong?`, choices: ['Sam subtracted 2 from 8 instead of regrouping', 'Sam added instead of subtracting', 'Sam forgot to subtract the tens', 'It is actually right'], a: 0,
+      right: `Right! The ones column is 2 − 8, so Sam should have traded a ten: 12 − 8 = 4, and the answer is 24.`,
+      hints: { 1: `52 + 28 = 80, not 36. Try again!`, 2: `He did subtract the tens: 5 − 2 = 3. Look at the ones. Try again!`, 3: `Check: 36 + 28 = 64, not 52. Try again!` } } },
+  { kind: 'quiz', tag: 'Check your work', q: `How can you check a subtraction answer?`,
+    body: ans(`<mark>Add</mark> your answer to the number you took away. You should get the number you started with.`, `<p>For 423 − 158 = 265, check: 265 + 158 = 423. ✓ If you don't get the top number, look for a mistake.</p>`),
+    rem: remember(`Adding and subtracting are opposites, so each one checks the other.`, ['Check', 'Opposite', 'Inverse']),
+    test: { q: `How do you check that 403 − 127 = 276?`, choices: ['276 + 127 = 403', '403 + 127 = 530', '276 − 127 = 149', '403 − 276 = 127 only'], a: 0,
+      right: `276 + 127 = 403. It matches the top number, so the subtraction is right!`,
+      hints: { 1: `Add the answer, not the top number. Try again!`, 2: `To check subtraction, you add. Try again!`, 3: `That also works sometimes, but adding back is the easiest check. Try again!` } } },
+  { kind: 'try', tag: 'Two zeros', q: `Try it: 600 − 248`,
+    body: ans(`Both the tens and the ones are <mark>0</mark>. Trade a hundred for 10 tens, then a ten for 10 ones.`, `<p>The 6 becomes 5, the tens become 10 and then 9, and the ones become 10.</p>`),
+    top: 600, bot: 248,
+    rem: remember(`Numbers with zeros, like 600 or 4,000, often need trades in a row. Just go one step at a time.`, ['Zeros', 'Trade']) },
+  { kind: 'practice', tag: 'Practice', q: `Practice: as many as you like!`,
+    body: ans(`Each problem needs at least <mark>one trade</mark>. Tap <b>New problem</b> to get another one.`) },
+];
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), L = 'ABCD';
+const done = {}, quizState = {};
+const N = SLIDES.length;
+function slideHTML(s, i) {
+  let inner = '';
+  if (s.kind === 'quiz') inner = `${s.body}${s.rem}<section class="test" aria-labelledby="t${i}"><span class="ttab">Test your knowledge!</span>
+      <p class="tq" id="t${i}">${s.test.q}</p>
+      <ul class="choices" role="list">${s.test.choices.map((c, j) => `<li><button class="choice" data-l="${i}" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>
+      <div class="feedback" id="f${i}" aria-live="polite" style="margin-top:12px"><p class="hint">Tap an answer to check it.</p></div></section>`;
+  else inner = `${s.body}<section class="try"><span class="ttab">${s.kind === 'practice' ? 'Practice' : 'Try it with blocks!'}</span>
+      ${s.kind === 'practice' ? `<div class="practice-bar"><button class="btn primary" data-new>New problem</button><span id="pcount"></span></div>` : ''}
+      <div id="ws${i}"></div></section>${s.rem || ''}`;
+  return `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+    <article class="lesson" aria-labelledby="h${i}">
+      <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Math</span></div>
+      <h2 id="h${i}">${s.q}</h2>${inner}
+      <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+    </article></div>`;
+}
+const nav = DeckNav({
+  deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'),
+  dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1),
+});
+function score() {
+  const n = Object.keys(done).length;
+  document.getElementById('score').innerHTML = `<span>${n} of ${N} done</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] ? (done[i] === 'first' ? 'first' : 'done') : null));
+  document.getElementById('counter').textContent = `Step ${nav.cur + 1} of ${N}`;
+}
+deck.innerHTML = SLIDES.map(slideHTML).join('');
+SLIDES.forEach((s, i) => {
+  if (s.kind === 'try') BlockWorkspace.mount(document.getElementById('ws' + i), s.top, s.bot, { story: s.story, onDone: () => { if (!done[i]) done[i] = 'first'; score(); } });
+});
+
+/* practice: random problems that need at least one trade */
+let practiceWs = null, practiced = 0;
+function newPractice() {
+  const pi = SLIDES.findIndex(s => s.kind === 'practice');
+  let top, bot;
+  for (;;) {
+    const three = Math.random() < 0.65;
+    top = three ? 200 + Math.floor(Math.random() * 800) : 30 + Math.floor(Math.random() * 70);
+    bot = 10 + Math.floor(Math.random() * (top - 10));
+    const td = bwDigits(top), bd = bwDigits(bot);
+    if (td.some((d, k) => d < (bd[k] || 0)) && bot > 9) break;
+  }
+  practiceWs = BlockWorkspace.mount(document.getElementById('ws' + pi), top, bot, { onDone: () => { practiced++; document.getElementById('pcount').textContent = `Solved: ${practiced}`; done[pi] = 'first'; score(); } });
+}
+newPractice();
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-new]')) return newPractice();
+  const c = e.target.closest('.choice'); if (!c || c.disabled) return;
+  const i = +c.dataset.l, j = +c.dataset.c, t = SLIDES[i].test, st = quizState[i] || (quizState[i] = { tries: 0 });
+  st.tries++;
+  const fb = document.getElementById('f' + i);
+  if (j === t.a) {
+    c.classList.add('right'); deck.querySelectorAll(`.choice[data-l="${i}"]`).forEach(b => b.disabled = true);
+    fb.innerHTML = `<div class="v ok"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#2e7d4f"/><path d="M8,15 l5,5 l9,-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Correct!</div><p>${t.right}</p>`;
+    done[i] = st.tries === 1 ? 'first' : 'done'; score();
+  } else { c.classList.add('wrong'); c.disabled = true; fb.innerHTML = `<div class="v no">Not quite.</div><p>${t.hints[j] || 'Try again!'}</p>`; }
+});
+// keep the counter wording as "Step"
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+
+const m0 = location.hash.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+</script>
+</body>
+</html>

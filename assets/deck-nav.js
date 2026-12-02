@@ -89,5 +89,8 @@ function DeckNav(o) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); api.go(api.cur - 1); }
   });
   window.addEventListener('resize', () => { if (!paused()) { deck.scrollTo({ left: api.cur * deck.clientWidth }); fit(); } });
+  // the deck's width can change without a window resize (e.g. a scrollbar appears), so re-align when it does
+  let lastW = deck.clientWidth;
+  new ResizeObserver(() => { const w = deck.clientWidth; if (w !== lastW && !paused()) { lastW = w; deck.scrollTo({ left: api.cur * w }); } else lastW = w; }).observe(deck);
   return api;
 }
