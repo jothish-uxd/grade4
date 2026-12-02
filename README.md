@@ -7,7 +7,7 @@ Illustrated practice quizzes for students in BC, organised by subject. It covers
 | Social Studies | [`social-studies/`](social-studies/) | Regions of Canada, one question at a time, two versions: **Full quiz** (21 questions, `#q5` links) and **Landforms only** (19 questions, `#landforms` or `#landforms-q5`) |
 | Math | [`math/`](math/) | Topics menu. **Patterns** (`math/patterns/`): 22 lessons on pattern rules, tables, number lines and one-step equations. **Multiplication & Division** (`math/multiplication/`): 20 lessons on equal groups, arrays, fact strategies, remainders, and 2–3 digit × and ÷ by 1 digit. **Adding & Subtracting** (`math/add-subtract/`): interactive Story Problem Solver, 11 story problems plus "make my own". **Regrouping in Subtraction** (`math/regrouping/`): 12 steps with tappable base-ten blocks that trade 1 ten for 10 ones, mirrored by the written problem, plus endless practice. **Carrying in Addition** (`math/carrying/`): 12 steps where 10 blocks are bundled into 1 of the next place and carried left, mirrored by the written problem, plus endless practice |
 | Science | [`science/`](science/) | Topics menu. **Matter** (`science/matter/`): 30 lessons shown one at a time (arrows, trackpad swipe, ← → keys, `#q5` links), each with an answer, pictures, a "Remember this!" box and a test question |
-| Language Arts | — | Coming soon |
+| Language Arts | [`language-arts/`](language-arts/) | Topics menu. **Parts of Speech** (`language-arts/parts-of-speech/`): 8 lessons with sentence-board questions, an endless sentence board with points, and a circle word sort (tap or drag), matching the English trail in the Roblox game |
 
 ## Run it
 
@@ -48,6 +48,9 @@ math/
                         away, tap the next column to trade 1 for 10, chains across zeros, written view mirrors trades)
   carrying/             Carrying in Addition: index.html (slides) + addblocks.js (AddWorkspace: push a column
                         together, tap 10 to bundle, the bundle moves left as the carry, written view shows the 1)
+language-arts/
+  index.html            Language Arts topics menu
+  parts-of-speech/      Parts of Speech: SENTENCES (word|TAG) and SORT_WORDS banks in index.html
 assets/lesson.css       Shared styles for learn-then-test lesson pages (body.theme-math = blue)
 assets/deck-nav.js      Shared one-question-at-a-time navigation (arrows, swipe, ← → keys, dots, #qN links)
 assets/deck.css         Styles for that navigation (theme with --deck-accent, --deck-line, --deck-bg)

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Arts · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdfaf3;color:#1f2a37;font-family:var(--body-font);font-size:18px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-family:var(--head-font);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#6b4fa0}
+.kicker a{color:inherit;text-decoration:none}.kicker a:hover{text-decoration:underline}
+h1{font-family:var(--head-font);font-size:clamp(36px,6vw,56px);line-height:1.05;margin:6px 0 8px}
+.lead{font-size:20px;color:#5b6675;margin:0 0 28px;max-width:52ch}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.topic{display:flex;flex-direction:column;gap:8px;height:100%;border-radius:22px;padding:22px;text-decoration:none;color:#1f2a37;border:3px solid transparent;background:#efe1ff;transition:transform .15s}
+a.topic:hover{transform:translateY(-3px);border-color:#1f2a37}
+a.topic:focus-visible{outline:4px solid #1d4ed8;outline-offset:3px}
+.topic h2{font-family:var(--head-font);font-size:28px;margin:0}
+.topic p{margin:0;font-size:16px}
+.topic .meta{font-family:var(--head-font);font-weight:600;font-size:14px;color:#6b4fa0;text-transform:uppercase;letter-spacing:.06em}
+.topic .go{margin-top:auto;font-family:var(--head-font);font-weight:600}
+.topic svg{width:120px;height:72px}
+.topic.off{background:#f1efe9;border:3px dashed #d8d2c4;color:#5b6675}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../social-studies/">Social Studies</a></li>
+    <li><a href="../math/">Math</a></li>
+    <li><a href="../science/">Science</a></li>
+    <li><a href="./" aria-current="page">Language Arts</a></li>
+  </ul>
+</nav>
+<div class="wrap">
+  <div class="kicker"><a href="../">Home</a> › Grade 4 › Language Arts</div>
+  <h1>Language Arts</h1>
+  <p class="lead">Pick a topic. Each one has short lessons with pictures, one at a time, and a question to test yourself after each lesson.</p>
+  <ul class="topics">
+    <li><a class="topic" href="parts-of-speech/">
+      <svg viewBox="0 0 120 72" aria-hidden="true"><g font-family="var(--head-font)" font-weight="700"><rect x="2" y="14" width="34" height="26" rx="7" fill="#e3f4e6"/><text x="19" y="32" text-anchor="middle" font-size="12" fill="#2e7d4f">tall</text><rect x="40" y="14" width="34" height="26" rx="7" fill="#e6f0fb"/><text x="57" y="32" text-anchor="middle" font-size="12" fill="#2563a6">girl</text><rect x="78" y="14" width="40" height="26" rx="7" fill="#fde8e3"/><text x="98" y="32" text-anchor="middle" font-size="12" fill="#c8553d">kicked</text><text x="19" y="56" text-anchor="middle" font-size="9" fill="#2e7d4f">ADJ</text><text x="57" y="56" text-anchor="middle" font-size="9" fill="#2563a6">NOUN</text><text x="98" y="56" text-anchor="middle" font-size="9" fill="#c8553d">VERB</text></g></svg>
+      <span class="meta">Topic 1</span>
+      <h2>Parts of Speech</h2>
+      <p>Nouns, verbs, adjectives, adverbs, pronouns, prepositions and conjunctions, with a sentence board and a word sort game.</p>
+      <span class="go">Start learning →</span></a></li>
+    <li><div class="topic off">
+      <span class="meta">More topics</span>
+      <h2>Coming soon</h2>
+      <p>More Grade 4 Language Arts topics will be added here.</p></div></li>
+  </ul>
+</div>
+</body>
+</html>

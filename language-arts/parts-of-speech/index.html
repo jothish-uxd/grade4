@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts of Speech · Language Arts · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+:root{--pN:#2563a6;--bN:#e6f0fb;--pV:#c8553d;--bV:#fde8e3;--pA:#2e7d4f;--bA:#e3f4e6;--pD:#b45f06;--bD:#fdf0d6;--pP:#6b4fa0;--bP:#f1ebfb;--pR:#0f766e;--bR:#dcf3f0;--pC:#be185d;--bC:#fde4ef}
+.lesson h2{margin-bottom:12px}
+.ex{font-size:22px;line-height:2.4;margin:0 0 6px}
+.tag{display:inline-flex;flex-direction:column-reverse;align-items:center;line-height:1.1;border-radius:8px;padding:2px 6px 0;margin:0 1px}
+.tag small{font:700 11px var(--head-font);text-transform:uppercase;letter-spacing:.04em}
+.legend-pos{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 6px}
+.legend-pos li{font:600 14px var(--head-font);border-radius:999px;padding:2px 12px}
+/* sentence board */
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.prompt{font:600 22px var(--head-font);margin:0 0 12px}
+.prompt .need{border-radius:8px;padding:0 8px}
+.words{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;font-size:24px;margin:0 0 6px}
+.w{font:700 24px var(--body-font);border:2.5px solid #d6cfe6;background:#fff;border-radius:12px;padding:6px 12px;color:var(--ink);display:inline-flex;flex-direction:column-reverse;align-items:center;line-height:1.1;min-height:52px;justify-content:center}
+.w:hover:not([disabled]){border-color:var(--purple)}
+.w small{font:700 11px var(--head-font);text-transform:uppercase;letter-spacing:.04em}
+.w.found{cursor:default}
+.w.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.punct{font:700 24px var(--body-font);align-self:center;margin-left:-6px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:8px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+/* word sort circle */
+.sort{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:8px auto 0}
+.bucket{position:absolute;width:118px;height:84px;transform:translate(-50%,-50%);border-radius:18px;border:3px dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 16px var(--head-font);background:#fff;cursor:pointer;padding:4px;color:var(--ink)}
+.bucket small{font:400 11px var(--body-font);color:var(--muted);text-align:center;line-height:1.2}
+.bucket.over,.bucket:hover{border-style:solid;transform:translate(-50%,-50%) scale(1.06)}
+.bucket.good{animation:good .5s}
+.bucket.bad{animation:shake .3s}
+@keyframes good{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 32px var(--head-font);background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 22px;box-shadow:0 5px 0 var(--ink);cursor:grab;user-select:none;touch-action:none;text-align:center;min-width:150px}
+.card.picked{outline:4px solid var(--purple);outline-offset:4px}
+.card small{display:block;font:400 13px var(--body-font);color:var(--muted)}
+.sortfeed{text-align:center;min-height:52px;margin-top:6px}
+@media (max-width:620px){.bucket{width:88px;height:70px;font-size:13px}.bucket small{display:none}.card{font-size:24px;padding:10px 14px;min-width:110px}.w{font-size:20px;padding:4px 9px}.ex{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../../math/">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../" aria-current="page">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Language Arts</a> › Parts of Speech</div>
+  <h1>Parts of Speech</h1>
+  <p class="lead">Every word in a sentence has a job. Learn the jobs, then find them in sentences and sort words into the right buckets.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Parts of speech lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 English Language Arts curriculum: sentence structure and grammar. Practise the same skills on the English trail in the Grade 4 Roblox game.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+/* ---------- parts of speech ---------- */
+const POS = {
+  N: { name: 'noun', plural: 'nouns', job: 'names a person, place, thing or idea', c: 'N' },
+  M: { name: 'proper noun', plural: 'proper nouns', job: 'is the name of a special person, place or thing, and starts with a capital letter', c: 'N' },
+  P: { name: 'pronoun', plural: 'pronouns', job: 'takes the place of a noun', c: 'P' },
+  V: { name: 'verb', plural: 'verbs', job: 'shows an action or a state of being', c: 'V' },
+  A: { name: 'adjective', plural: 'adjectives', job: 'describes a noun', c: 'A' },
+  D: { name: 'adverb', plural: 'adverbs', job: 'tells how, when or where something happens', c: 'D' },
+  R: { name: 'preposition', plural: 'prepositions', job: 'shows where or when, like under, over or behind', c: 'R' },
+  C: { name: 'conjunction', plural: 'conjunctions', job: 'joins words or ideas together', c: 'C' },
+  X: { name: 'helper word', plural: 'helper words', job: 'is a small helper word, like "the" or "a"', c: '' },
+};
+const col = t => POS[t].c ? `background:var(--b${POS[t].c});color:var(--p${POS[t].c})` : '';
+
+/* sentences: word|TAG, punctuation stands alone */
+const SENTENCES = [
+  'The|X tall|A girl|N kicked|V the|X ball|N .',
+  'Maya|M and|C Leo|M walked|V slowly|D to|R school|N .',
+  'She|P quickly|D finished|V the|X puzzle|N .',
+  'A|X small|A brown|A bear|N slept|V under|R the|X tree|N .',
+  'We|P played|V hockey|N on|R the|X frozen|A pond|N .',
+  'The|X loud|A thunder|N scared|V the|X cat|N .',
+  'They|P sang|V happily|D at|R the|X concert|N .',
+  'Sam|M wanted|V pizza|N , but|C he|P ate|V soup|N .',
+  'The|X salmon|N swam|V up|R the|X cold|A river|N .',
+  'It|P rained|V loudly|D , so|C we|P read|V books|N .',
+  'Grandpa|N carefully|D painted|V the|X old|A fence|N .',
+  'The|X eagle|N flew|V over|R the|X mountains|N .',
+  'I|P like|V apples|N and|C oranges|N .',
+  'The|X kind|A teacher|N smiled|V warmly|D .',
+  'He|P hid|V the|X key|N behind|R a|X rock|N .',
+  'Vancouver|M is|V a|X busy|A city|N .',
+  'The|X fluffy|A puppy|N slept|V beside|R the|X fire|N .',
+  'Ella|M wrote|V a|X long|A letter|N to|R Jake|M .',
+];
+const parse = s => s.split(' ').map(t => { const [w, tag] = t.split('|'); return tag ? { w, t: tag } : { w, punct: true }; });
+const isTarget = (t, targets) => targets.includes(t);
+
+/* ---------- lessons ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What it is</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, words = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${words.length ? `<ul class="vocab">${words.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const example = (s, targets) => `<p class="ex">${parse(s).map(x => x.punct ? x.w : isTarget(x.t, targets) ? `<span class="tag" style="${col(x.t)}">${x.w}<small>${POS[x.t].name}</small></span>` : x.w).join(' ').replace(/ ([.,])/g, '$1')}</p>`;
+const examples = (title, list, targets) => `<section class="examples"><h3>${title}</h3>${list.map(s => example(s, targets)).join('')}</section>`;
+
+const SLIDES = [
+  { kind: 'lesson', tag: 'Nouns', q: `What is a noun?`, targets: ['N', 'M'],
+    body: ans(`A <mark>noun</mark> names a <mark>person, place, thing or idea</mark>.`, `<p>Person: girl, teacher. Place: park, school. Thing: ball, tree. Idea: fun, kindness. A quick test: can you put "the" in front of it? <i>The</i> ball, <i>the</i> park. Then it's probably a noun!</p>`),
+    ex: examples(`Find the nouns`, [SENTENCES[0], SENTENCES[11]], ['N', 'M']),
+    rem: remember(`Nouns are the <b>who</b> and the <b>what</b> of a sentence.`, ['Noun', 'Person', 'Place', 'Thing', 'Idea']),
+    test: { s: SENTENCES[3], targets: ['N', 'M'] } },
+  { kind: 'lesson', tag: 'Proper nouns', q: `What is a proper noun?`, targets: ['M'],
+    body: ans(`A <mark>proper noun</mark> is the name of a <mark>special</mark> person, place or thing. It always starts with a <mark>capital letter</mark>.`, `<p>"girl" is a common noun, but "Maya" is a proper noun. "city" is common, but "Vancouver" is proper. Days, months, countries and names are all proper nouns.</p>`),
+    ex: examples(`Find the proper nouns`, [SENTENCES[15], SENTENCES[17]], ['M']),
+    rem: remember(`<b>Common noun:</b> any one (a dog, a river). <b>Proper noun:</b> a special one, with a capital (Rover, the Fraser River).`, ['Proper noun', 'Common noun', 'Capital letter']),
+    test: { s: SENTENCES[1], targets: ['M'] } },
+  { kind: 'lesson', tag: 'Pronouns', q: `What is a pronoun?`, targets: ['P'],
+    body: ans(`A <mark>pronoun</mark> takes the place of a noun, so you don't have to keep repeating it.`, `<p>Instead of "Sam wanted pizza, but Sam ate soup," we say "Sam wanted pizza, but <b>he</b> ate soup." Common pronouns: I, you, he, she, it, we, they, me, him, her, us, them.</p>`),
+    ex: examples(`Find the pronouns`, [SENTENCES[7], SENTENCES[9]], ['P']),
+    rem: remember(`Pronouns are <b>stand-ins</b> for nouns.`, ['Pronoun', 'I', 'he', 'she', 'it', 'we', 'they']),
+    test: { s: SENTENCES[6], targets: ['P'] } },
+  { kind: 'lesson', tag: 'Verbs', q: `What is a verb?`, targets: ['V'],
+    body: ans(`A <mark>verb</mark> shows an <mark>action</mark> (run, kick, swim) or a <mark>state of being</mark> (is, am, are, was).`, `<p>Every sentence needs a verb. To find it, ask: "What is someone or something <b>doing</b>, or what <b>is</b> it?"</p>`),
+    ex: examples(`Find the verbs`, [SENTENCES[0], SENTENCES[15]], ['V']),
+    rem: remember(`If you can put "I" or "they" in front of it (I <b>swim</b>, they <b>laughed</b>), it's probably a verb.`, ['Verb', 'Action', 'Being']),
+    test: { s: SENTENCES[8], targets: ['V'] } },
+  { kind: 'lesson', tag: 'Adjectives', q: `What is an adjective?`, targets: ['A'],
+    body: ans(`An <mark>adjective</mark> describes a noun. It tells <mark>what kind</mark>, <mark>which one</mark> or <mark>how many</mark>.`, `<p>A <b>small brown</b> bear. A <b>frozen</b> pond. Adjectives usually come right before the noun they describe, or after a word like "is" (The city is <b>busy</b>).</p>`),
+    ex: examples(`Find the adjectives`, [SENTENCES[3], SENTENCES[16]], ['A']),
+    rem: remember(`Adjectives paint a picture of the noun: colour, size, shape, feeling.`, ['Adjective', 'Describe']),
+    test: { s: SENTENCES[10], targets: ['A'] } },
+  { kind: 'lesson', tag: 'Adverbs', q: `What is an adverb?`, targets: ['D'],
+    body: ans(`An <mark>adverb</mark> describes a verb. It tells <mark>how</mark>, <mark>when</mark> or <mark>where</mark> something happens.`, `<p>Many adverbs end in <b>-ly</b>: slowly, happily, carefully. "They sang <b>happily</b>" tells <i>how</i> they sang.</p>`),
+    ex: examples(`Find the adverbs`, [SENTENCES[6], SENTENCES[2]], ['D']),
+    rem: remember(`Adjectives describe <b>nouns</b>. Adverbs describe <b>verbs</b>. Look for -ly!`, ['Adverb', '-ly', 'How', 'When', 'Where']),
+    test: { s: SENTENCES[13], targets: ['D'] } },
+  { kind: 'lesson', tag: 'Prepositions', q: `What is a preposition?`, targets: ['R'],
+    body: ans(`A <mark>preposition</mark> shows <mark>where</mark> or <mark>when</mark> something is, like under, over, behind or beside.`, `<p>Think of a bear and a tree: the bear can be <b>under</b> the tree, <b>beside</b> the tree, <b>behind</b> the tree or <b>up</b> the tree. Those are prepositions!</p>`),
+    ex: examples(`Find the prepositions`, [SENTENCES[3], SENTENCES[11]], ['R']),
+    rem: remember(`If it fits in "The cat is ___ the box," it's probably a preposition: in, on, under, beside, behind.`, ['Preposition', 'Where', 'When']),
+    test: { s: SENTENCES[14], targets: ['R'] } },
+  { kind: 'lesson', tag: 'Conjunctions', q: `What is a conjunction?`, targets: ['C'],
+    body: ans(`A <mark>conjunction</mark> joins words or ideas together.`, `<p>The most common ones are <b>and</b>, <b>but</b>, <b>or</b> and <b>so</b>. "I like apples <b>and</b> oranges." "It rained, <b>so</b> we read books."</p>`),
+    ex: examples(`Find the conjunctions`, [SENTENCES[12], SENTENCES[9]], ['C']),
+    rem: remember(`Conjunctions are <b>glue words</b> that stick ideas together.`, ['Conjunction', 'and', 'but', 'or', 'so']),
+    test: { s: SENTENCES[7], targets: ['C'] } },
+  { kind: 'board', tag: 'Sentence board', q: `Sentence board challenge` },
+  { kind: 'sort', tag: 'Word sort', q: `Word sort: which bucket?` },
+];
+
+/* ---------- sentence board ---------- */
+let uid = 0;
+function makeBoard(el, s, targets, o = {}) {
+  const id = 'b' + (++uid), words = parse(s), need = words.filter(x => !x.punct && isTarget(x.t, targets)).length;
+  const st = { found: new Set(), wrong: 0, done: false };
+  const label = targets.includes('M') && targets.length === 1 ? POS.M : POS[targets[0]];
+  const render = (msg = '', kind = '') => {
+    el.innerHTML = `<div class="board"><span class="ttab">${o.title || 'Sentence board'}</span>
+      <p class="prompt">Tap all the <span class="need" style="${col(targets[0])}">${need === 1 ? label.name : label.plural}</span> in this sentence. <small style="font:400 15px var(--body-font);color:var(--muted)">(${need} to find)</small></p>
+      <div class="words">${words.map((x, i) => x.punct ? `<span class="punct">${x.w}</span>` : `<button class="w${st.found.has(i) ? ' found' : ''}" data-b="${id}" data-i="${i}" ${st.found.has(i) || st.done ? 'disabled' : ''} style="${st.found.has(i) ? col(x.t) + ';border-color:currentColor' : ''}">${x.w}${st.found.has(i) ? `<small>${POS[x.t].name}</small>` : ''}</button>`).join('')}</div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || `<p>${st.found.size} of ${need} found.</p>`}</div>
+      ${o.extra ? o.extra(st) : ''}</div>`;
+  };
+  makeBoard.all[id] = (i, btn) => {
+    if (st.done) return;
+    const x = words[i];
+    if (isTarget(x.t, targets)) {
+      st.found.add(i);
+      if (st.found.size === need) { st.done = true; o.onDone && o.onDone(st.wrong === 0); render(`<p><b>${need === 1 ? 'Found it!' : `All ${need} found!`}</b> ✓ ${need === 1 ? `"${words.find((y, k) => st.found.has(k)).w}" ${label.job}.` : `Each one ${label.job}.`}</p>`, 'ok'); return; }
+      return render(`<p>Yes! "${x.w}" is ${label.name === 'adjective' || label.name === 'adverb' ? 'an' : 'a'} ${label.name}. ✓ ${st.found.size} of ${need} found.</p>`, 'ok');
+    }
+    st.wrong++;
+    btn.classList.add('miss'); setTimeout(() => btn.classList.remove('miss'), 350);
+    const p = POS[x.t], a = /^[aeiou]/.test(p.name) ? 'an' : 'a';
+    el.querySelector('.bfeed').className = 'bfeed no';
+    el.querySelector('.bfeed').innerHTML = x.t === 'X' ? `<p>"${x.w}" is a little helper word called an article, not ${/^[aeiou]/.test(label.name) ? 'an' : 'a'} ${label.name}. Try another word!</p>`
+      : `<p>Not this one. "${x.w}" is ${a} <b>${p.name}</b>: it ${p.job}. Try again!</p>`;
+  };
+  render();
+  return st;
+}
+makeBoard.all = {};
+
+/* ---------- word sort (buckets in a circle) ---------- */
+const SORT_WORDS = { N: ['moose', 'teacher', 'pencil', 'river', 'friend', 'castle'], V: ['jump', 'swim', 'laughed', 'write', 'ate', 'is'], A: ['fluffy', 'tiny', 'purple', 'brave', 'shiny', 'noisy'],
+  D: ['quickly', 'softly', 'never', 'happily', 'loudly', 'carefully'], P: ['she', 'they', 'we', 'it', 'him', 'you'], R: ['under', 'beside', 'through', 'behind', 'above', 'between'], C: ['and', 'but', 'or', 'so', 'because'] };
+const BUCKETS = ['N', 'V', 'A', 'D', 'P', 'R', 'C'];
+function makeSort(el) {
+  const st = { points: 0, streak: 0, word: null, tag: null, picked: false, tries: 0 };
+  const pool = Object.entries(SORT_WORDS).flatMap(([t, ws]) => ws.map(w => ({ w, t })));
+  function next() { let n; do n = pool[Math.floor(Math.random() * pool.length)]; while (st.word && n.w === st.word); st.word = n.w; st.tag = n.t; st.tries = 0; draw(`<p>Tap a bucket, or drag the word into one.</p>`); }
+  function draw(msg, kind = '') {
+    const R = 40;
+    el.innerHTML = `<div class="board"><span class="ttab">Word sort</span>
+      <div class="row"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <div class="sort" role="group" aria-label="Sort the word into a bucket">
+        ${BUCKETS.map((t, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / BUCKETS.length; return `<button class="bucket" data-bucket="${t}" style="left:${50 + R * Math.cos(a)}%;top:${50 + R * Math.sin(a)}%;border-color:var(--p${t});color:var(--p${t});background:var(--b${t})" aria-label="${POS[t].name} bucket">${POS[t].name[0].toUpperCase() + POS[t].name.slice(1)}<small>${POS[t].job.split(',')[0]}</small></button>`; }).join('')}
+        <div class="card${st.picked ? ' picked' : ''}" id="sortcard" role="button" tabindex="0" aria-label="Word: ${st.word}. Then choose a bucket">${st.word}<small>which bucket?</small></div>
+      </div>
+      <div class="bfeed sortfeed ${kind}" aria-live="polite">${msg}</div></div>`;
+    wireDrag();
+  }
+  function drop(t, bucketEl) {
+    if (t === st.tag) {
+      st.points += st.tries === 0 ? 10 : 5; st.streak = st.tries === 0 ? st.streak + 1 : 0;
+      const w = st.word; next();
+      el.querySelector('.bfeed').className = 'bfeed sortfeed ok';
+      el.querySelector('.bfeed').innerHTML = `<p><b>"${w}" is ${/^[aeiou]/.test(POS[t].name) ? 'an' : 'a'} ${POS[t].name}!</b> ✓ It ${POS[t].job}.</p>`;
+      const b = el.querySelector(`[data-bucket="${t}"]`); b && b.classList.add('good');
+    } else {
+      st.tries++; st.streak = 0;
+      draw(`<p>Not ${/^[aeiou]/.test(POS[t].name) ? 'an' : 'a'} ${POS[t].name}. ${st.tries >= 2 ? `Hint: "${st.word}" ${POS[st.tag].job}.` : 'Try another bucket!'}</p>`, 'no');
+      const b = el.querySelector(`[data-bucket="${t}"]`); b && b.classList.add('bad');
+    }
+  }
+  function wireDrag() {
+    const card = el.querySelector('#sortcard'); if (!card) return;
+    let drag = null;
+    card.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: false }; card.setPointerCapture(e.pointerId); });
+    card.addEventListener('pointermove', e => {
+      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.hypot(dx, dy) > 6) drag.moved = true;
+      card.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+      el.querySelectorAll('.bucket').forEach(b => { const r = b.getBoundingClientRect(); b.classList.toggle('over', e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom); });
+    });
+    card.addEventListener('pointerup', e => {
+      if (!drag) return; const moved = drag.moved; drag = null; card.style.transform = '';
+      const over = el.querySelector('.bucket.over');
+      if (moved && over) return drop(over.dataset.bucket, over);
+      if (!moved) { st.picked = !st.picked; card.classList.toggle('picked', st.picked); }
+      el.querySelectorAll('.bucket').forEach(b => b.classList.remove('over'));
+    });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.querySelector('.bucket').focus(); } });
+  }
+  el.addEventListener('click', e => { const b = e.target.closest('[data-bucket]'); if (b) drop(b.dataset.bucket, b); });
+  next();
+  return st;
+}
+
+/* ---------- render the deck ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+function slideHTML(s, i) {
+  let inner = '';
+  if (s.kind === 'lesson') inner = `${s.body}${s.ex}${s.rem}<div id="t${i}"></div>`;
+  if (s.kind === 'board') inner = `${ans(`Find the job! Each sentence asks for a different part of speech.`, `<p><b>10 points</b> if you get them all with no mistakes, 5 points if you needed a retry.</p><ul class="legend-pos">${['N', 'V', 'A', 'D', 'P', 'R', 'C'].map(t => `<li style="${col(t)}">${POS[t].name}</li>`).join('')}</ul>`)}<div id="t${i}"></div>`;
+  if (s.kind === 'sort') inner = `${ans(`Sort each word into the bucket for its <mark>part of speech</mark>.`, `<p>Tap a bucket, or drag the word into one. 10 points for a first try!</p>`)}<div id="t${i}"></div>`;
+  return `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+    <article class="lesson" aria-labelledby="h${i}">
+      <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Language Arts</span></div>
+      <h2 id="h${i}">${s.q}</h2>${inner}
+      <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+    </article></div>`;
+}
+deck.innerHTML = SLIDES.map(slideHTML).join('');
+const nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${N - 2} lessons done · ⭐ ${boardPoints + (sortState ? sortState.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] ? (done[i] === 'first' ? 'first' : 'done') : null));
+}
+SLIDES.forEach((s, i) => {
+  if (s.kind === 'lesson') makeBoard(document.getElementById('t' + i), s.test.s, s.test.targets, { title: 'Test your knowledge!', onDone: clean => { done[i] = clean ? 'first' : 'done'; score(); } });
+});
+let boardPoints = 0, sortState = null;
+const bi = SLIDES.findIndex(s => s.kind === 'board'), si = SLIDES.findIndex(s => s.kind === 'sort');
+function newBoard() {
+  const s = SENTENCES[Math.floor(Math.random() * SENTENCES.length)], tags = [...new Set(parse(s).filter(x => !x.punct && x.t !== 'X').map(x => x.t === 'M' ? 'N' : x.t))];
+  const t = tags[Math.floor(Math.random() * tags.length)], targets = t === 'N' ? ['N', 'M'] : [t];
+  makeBoard(document.getElementById('t' + bi), s, targets, { title: 'Sentence board', onDone: clean => { boardPoints += clean ? 10 : 5; score(); },
+    extra: st => `<div class="row"><span class="points">⭐ ${boardPoints} points</span><button class="btn primary" data-newboard>${st.done ? 'Next sentence →' : 'Skip this one'}</button></div>` });
+}
+newBoard();
+sortState = makeSort(document.getElementById('t' + si));
+document.getElementById('t' + si).addEventListener('click', () => setTimeout(score, 0));
+document.addEventListener('click', e => {
+  const w = e.target.closest('.w[data-b]'); if (w && !w.disabled) return makeBoard.all[w.dataset.b](+w.dataset.i, w);
+  if (e.target.closest('[data-newboard]')) newBoard();
+});
+const m0 = location.hash.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
