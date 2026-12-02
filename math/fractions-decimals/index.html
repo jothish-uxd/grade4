@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions and Decimals · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}.bfeed p+p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.art{display:block;width:100%;max-width:300px;height:auto}
+.art.bar{max-width:440px}.art.line{max-width:560px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:700;margin:0 2px}
+.frac span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px}
+.stat{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.stat .lbl{font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .val{font:700 30px var(--head-font)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.steps .btn{padding:6px 12px}
+.seg{display:inline-flex;border:2px solid var(--purple-line);border-radius:12px;overflow:hidden}
+.seg button{font:600 17px var(--head-font);background:#fff;border:none;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.seg button+button{border-left:2px solid var(--purple-line)}
+.seg button[aria-pressed="true"]{background:var(--purple);color:#fff}
+.tin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tin input{font:700 28px ui-monospace,"SF Mono",Menlo,monospace;text-align:center;border:3px solid var(--purple-line);border-radius:12px;padding:3px}
+.tin input:focus{outline:none;border-color:var(--purple)}
+.tin input.dec{width:130px}
+.fin{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.fin input{width:84px}
+.fin hr{width:96px;border:none;border-top:3px solid var(--ink);margin:0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px;text-align:center}
+.cmp b{display:block;font:700 19px var(--head-font)}
+.strips{display:grid;gap:4px;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.mcard{font:700 26px var(--head-font);background:#fff;border:3px solid var(--purple-line);border-radius:16px;min-height:84px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.mcard:hover:not([disabled]){border-color:var(--purple)}
+.mcard.sel{border-color:var(--purple);background:var(--purple-bg);box-shadow:0 0 0 3px var(--purple-line)}
+.mcard.done{border-color:#a9d8b8;background:var(--okbg);color:#2e7d4f;cursor:default}
+.mcard.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (max-width:620px){.qgrid{grid-template-columns:1fr}.prompt{font-size:19px}.art{margin:0 auto}.cards{grid-template-columns:repeat(3,1fr)}.mcard{font-size:21px;min-height:70px}}
+</style>
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../../language-arts/">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Fractions and Decimals</div>
+  <h1>How Fractions and Decimals Relate</h1>
+  <p class="lead">A fraction and a decimal can name the very same amount. Switch between them, find the decimals for halves, quarters and fifths, and match pairs in a game.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Fractions and decimals lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: decimals to hundredths and how they relate to fractions. See also <a href="../decimals/">Decimals to Hundredths</a>.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const FILL = '#5a95d6', EMPTY = '#fff', LINE = '#9fb8d6', INK = '#1f2a37', RED = '#c8553d', PURP = '#9b7fd1';
+const fr = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const h2s = n => (n / 100).toFixed(2);
+const dstr = n => n % 10 === 0 ? (n / 100).toFixed(1) : h2s(n);   // nicest decimal for n hundredths
+const hund = (n, d) => n * 100 / d;                               // fraction → hundredths
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const parseDec = s => { s = s.trim().replace(/^\./, '0.'); return /^\d+(\.\d{1,2})?$/.test(s) ? Math.round(parseFloat(s) * 100) : null; };
+
+/* ---------- pictures ---------- */
+function gridSVG(n, o = {}) {
+  const S = o.s || 24, P = 4; let cells = '';
+  for (let k = 0; k < 100; k++) { const c = Math.floor(k / 10), r = k % 10; cells += `<rect x="${P + c * S}" y="${P + r * S}" width="${S}" height="${S}" fill="${k < n ? FILL : EMPTY}" stroke="${LINE}" stroke-width="1"/>`; }
+  let cols = ''; for (let c = 1; c < 10; c++) cols += `<line x1="${P + c * S}" y1="${P}" x2="${P + c * S}" y2="${P + 10 * S}" stroke="#2563a6" stroke-width="2"/>`;
+  return `<svg class="art" viewBox="0 0 ${10 * S + 2 * P} ${10 * S + 2 * P}" role="img" aria-label="A hundredths grid with ${n} squares shaded">${cells}${cols}<rect x="${P}" y="${P}" width="${10 * S}" height="${10 * S}" fill="none" stroke="#2563a6" stroke-width="3"/></svg>`;
+}
+function stripSVG(n, d, o = {}) {        // a bar cut into d equal parts, n shaded
+  const W = 400, H = o.h || 44, P = 4, w = W / d; let parts = '';
+  for (let k = 0; k < d; k++) parts += `<rect x="${P + k * w}" y="${P}" width="${w}" height="${H}" fill="${k < n ? (o.col || FILL) : EMPTY}" stroke="#2563a6" stroke-width="2"/>`;
+  const lab = o.label ? `<text x="${P + W + 12}" y="${P + H / 2 + 7}" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="${INK}">${o.label}</text>` : '';
+  return `<svg class="art bar" viewBox="0 0 ${W + 2 * P + (o.label ? 90 : 0)} ${H + 2 * P}" role="img" aria-label="A bar in ${d} equal parts with ${n} shaded">${parts}<rect x="${P}" y="${P}" width="${W}" height="${H}" fill="none" stroke="#2563a6" stroke-width="3"/>${lab}</svg>`;
+}
+function lineSVG(o = {}) {               // 0..1, fractions on top, decimals below; o.arrow in hundredths, o.d = top denominator
+  const X0 = 30, X1 = 530, X = v => X0 + (X1 - X0) * v / 100, d = o.d || 4; let t = '';
+  for (let k = 0; k <= 10; k++) t += `<line x1="${X(k * 10)}" y1="66" x2="${X(k * 10)}" y2="84" stroke="${INK}" stroke-width="2"/><text x="${X(k * 10)}" y="106" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#2563a6">${k === 0 ? '0' : k === 10 ? '1' : (k / 10).toFixed(1)}</text>`;
+  for (let k = 0; k <= d; k++) { const v = k * 100 / d; t += `<line x1="${X(v)}" y1="54" x2="${X(v)}" y2="75" stroke="${PURP}" stroke-width="3"/>${o.topLabels !== false && k > 0 && k < d && v !== o.arrow ? `<text x="${X(v)}" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="15" fill="#6b4fa0">${k}/${d}</text>` : ''}`; }
+  const arrow = o.arrow == null ? '' : `<path d="M${X(o.arrow)} 52 l-8 -14 h16 z" fill="${RED}"/><line x1="${X(o.arrow)}" y1="16" x2="${X(o.arrow)}" y2="39" stroke="${RED}" stroke-width="4"/>`;
+  return `<svg class="art line" viewBox="0 0 560 114" role="img" aria-label="A number line from 0 to 1 with fractions above and decimals below"><line x1="${X0}" y1="75" x2="${X1}" y2="75" stroke="${INK}" stroke-width="3"/>${t}${arrow}<text x="${X0 - 6}" y="44" text-anchor="end" font-family="Fredoka, sans-serif" font-size="12" fill="#6b4fa0"></text></svg>`;
+}
+
+/* ---------- linked model: fraction ↔ decimal ---------- */
+let nav = null;
+function makeLink(host, o = {}) {
+  const dens = o.dens || [10, 100, 2, 4, 5], st = { d: o.d || 4, n: o.n == null ? 1 : o.n };
+  const draw = () => { const h = hund(st.n, st.d);
+    host.innerHTML = `<div class="row" style="margin-top:0"><span class="lbl" style="font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Cut into</span><span class="seg" role="group" aria-label="Number of equal parts">${dens.map(d => `<button data-den="${d}" aria-pressed="${d === st.d}">${d}</button>`).join('')}</span>
+      <span class="steps"><button class="btn" data-num="-1" aria-label="One less part">−</button><button class="btn" data-num="1" aria-label="One more part">+</button></span></div>
+      <div class="qgrid" style="margin-top:10px"><div><div class="strips">${st.d === 100 ? '' : stripSVG(st.n, st.d, { label: `${st.n}/${st.d}` })}${st.d === 10 || !Number.isInteger(h / 10) ? '' : stripSVG(h / 10, 10, { col: '#8ab8ea', label: `${h / 10}/10` })}</div>${gridSVG(h, { s: 18 })}</div>
+      <div aria-live="polite"><div class="stat"><span class="lbl">Fraction</span><span class="val">${fr(st.n, st.d)}</span></div>
+      <div class="stat"><span class="lbl">Out of 100</span><span class="val">${fr(h, 100)}</span></div>
+      <div class="stat"><span class="lbl">Decimal</span><span class="val">${st.n === st.d ? '1.00' : h2s(h)}</span></div></div></div>`;
+    nav && nav.refresh(); };
+  host.addEventListener('click', e => { const dd = e.target.closest('[data-den]'), nn = e.target.closest('[data-num]');
+    if (dd) { const d = +dd.dataset.den; st.n = Math.round(st.n * d / st.d); st.d = d; if (st.n > d) st.n = d; draw(); }
+    if (nn) { st.n = Math.max(0, Math.min(st.d, st.n + +nn.dataset.num)); draw(); } });
+  draw();
+}
+
+/* ---------- lesson pieces ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What to know</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, wds = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${wds.length ? `<ul class="vocab">${wds.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const L = 'ABCD';
+const mc = (q, choices, a, why, hints, art) => ({ type: 'mc', q, choices, a, why, hints, art });
+const toDec = (n, d, why, hint, special, art) => ({ type: 'dec', q: `Write ${fr(n, d)} as a decimal.`, ans: hund(n, d), why, hint, special, art });
+const toFrac = (q, n, d, why, hint, art, special) => ({ type: 'frac', q, ans: hund(n, d), n, d, why, hint, art, special });
+
+const SLIDES = [
+  { tag: 'Two names', q: 'One amount, two names', link: { d: 10, n: 3, dens: [10, 100] },
+    body: ans(`A fraction out of <mark>10</mark> or <mark>100</mark> and a decimal can name the <mark>same amount</mark>. They're like two names for one thing.`, `<p>${fr(3, 10)} and <b>0.3</b> both mean "three tenths." ${fr(47, 100)} and <b>0.47</b> both mean "forty-seven hundredths." Say it out loud, and you'll hear the fraction! Use the buttons below to try different amounts.</p>`),
+    rem: remember(`Read the decimal out loud, then write what you hear: 0.47 → "forty-seven <b>hundredths</b>" → ${fr(47, 100)}.`, ['Fraction', 'Decimal', 'Same amount']),
+    test: [toDec(3, 10, fr(3, 10) + ' is three tenths = <b>0.3</b>.', 'Out of 10 means tenths: one digit after the point.'),
+      toDec(47, 100, fr(47, 100) + ' is forty-seven hundredths = <b>0.47</b>.', 'Out of 100 means hundredths: two digits after the point.', { 4700: '47 would be 47 wholes! Put a decimal point in front: 0._ _' }),
+      toDec(6, 100, fr(6, 100) + ' is six hundredths = <b>0.06</b>.', 'Hundredths need two digits after the point.', { 60: '0.6 is six tenths. Six hundredths needs a 0 in the tenths place: 0.0_' })] },
+  { tag: 'Decimal to fraction', q: 'Turn a decimal into a fraction',
+    body: ans(`To change a decimal into a fraction, look at the <mark>last place</mark>. One digit after the point → out of <mark>10</mark>. Two digits → out of <mark>100</mark>.`, `<div class="cmp"><div><b>0.7 = ${fr(7, 10)}</b>seven tenths</div><div><b>0.07 = ${fr(7, 100)}</b>seven hundredths</div><div><b>0.35 = ${fr(35, 100)}</b>thirty-five hundredths</div><div><b>1.5 = 1 ${fr(5, 10)}</b>one and five tenths</div></div>`),
+    rem: remember(`The digits after the point go on <b>top</b>. The place name (tenths or hundredths) tells you the <b>bottom</b>.`, ['Numerator (top)', 'Denominator (bottom)']),
+    test: [toFrac('Write <b>0.7</b> as a fraction.', 7, 10, '0.7 is seven tenths = ' + fr(7, 10) + '.', 'One digit after the point means tenths, so the bottom number is 10.'),
+      toFrac('Write <b>0.35</b> as a fraction.', 35, 100, '0.35 is thirty-five hundredths = ' + fr(35, 100) + '.', 'Two digits after the point means hundredths, so the bottom number is 100.'),
+      toFrac('Write <b>0.09</b> as a fraction.', 9, 100, '0.09 is nine hundredths = ' + fr(9, 100) + '.', 'Two digits after the point means hundredths.', null, { '9/10': `${fr(9, 10)} is 0.9. Look again: 0.09 has two digits after the point.` })] },
+  { tag: 'Tenths = hundredths', q: 'Tenths and hundredths fractions can match',
+    body: ans(`${fr(3, 10)} = ${fr(30, 100)}. Each tenth is 10 hundredths, so <mark>multiply the top and bottom by 10</mark>.`, `<div class="strips">${stripSVG(3, 10, { label: '3/10' })}${stripSVG(30, 100, { label: '30/100', h: 30 })}</div><p>Same length shaded, so they're the same amount: <b>0.3 = 0.30</b>.</p>`),
+    rem: remember(`${fr('□', 10)} = ${fr('□0', 100)}. Just add a zero to the top!`, ['Equivalent fractions', '× 10']),
+    test: [{ type: 'num', q: `${fr(6, 10)} = ${fr('?', 100)}`, ans: 60, why: `6 tenths = 60 hundredths, so ${fr(6, 10)} = ${fr(60, 100)}.`, hint: 'Each tenth is 10 hundredths. 6 × 10 = ?' },
+      { type: 'num', q: `${fr(80, 100)} = ${fr('?', 10)}`, ans: 8, why: `80 hundredths = 8 tenths, so ${fr(80, 100)} = ${fr(8, 10)}.`, hint: 'Every 10 hundredths make 1 tenth. 80 ÷ 10 = ?' },
+      mc('Which decimal equals both ' + fr(4, 10) + ' and ' + fr(40, 100) + '?', ['0.04', '0.4', '4.0'], 1, fr(4, 10) + ' = ' + fr(40, 100) + ' = <b>0.4</b> (or 0.40).', ['0.04 is only 4 hundredths.', '', '4.0 is four wholes.'])] },
+  { tag: 'Halves and quarters', q: 'Halves and quarters as decimals', link: { d: 4, n: 1, dens: [2, 4, 10, 100] },
+    body: ans(`Some fractions aren't out of 10 or 100, but you can <mark>change them</mark> so they are.`, `<div class="cmp"><div><b>${fr(1, 2)} = ${fr(50, 100)} = 0.5</b>half a dollar is 50¢</div><div><b>${fr(1, 4)} = ${fr(25, 100)} = 0.25</b>a quarter is 25¢</div><div><b>${fr(3, 4)} = ${fr(75, 100)} = 0.75</b>3 quarters is 75¢</div></div><p>Try ½ and ¼ below and watch the hundredths grid.</p>`),
+    rem: remember(`Think money! A <b>quarter</b> is ¼ of a dollar: $0.25. <b>Half</b> a dollar is $0.50.`, ['½ = 0.5', '¼ = 0.25', '¾ = 0.75']),
+    test: [mc('What decimal is ' + fr(1, 2) + '?', ['0.2', '0.12', '0.5', '1.2'], 2, 'Half of 100 is 50, so ' + fr(1, 2) + ' = ' + fr(50, 100) + ' = <b>0.5</b>.', ['The 2 on the bottom means 2 equal parts, not 2 tenths.', 'A fraction isn\'t a decimal made from its digits!', '', 'That\'s more than 1 whole. Half is less than 1.']),
+      toDec(3, 4, fr(3, 4) + ' = ' + fr(75, 100) + ' = <b>0.75</b>, like 3 quarters = 75¢.', 'Think of quarters: each one is 25¢. How much are 3 quarters?', { 34: '0.34 just copies the digits. ¾ means 3 out of 4 equal parts. Think: 3 quarters = ?¢' }),
+      toFrac('Write <b>0.25</b> as a fraction.', 25, 100, '0.25 = ' + fr(25, 100) + ', which is also ' + fr(1, 4) + '.', 'Two digits after the point means out of 100.')] },
+  { tag: 'Fifths', q: 'Fifths as decimals', link: { d: 5, n: 2, dens: [5, 10, 100] },
+    body: ans(`A <mark>fifth</mark> is 1 of 5 equal parts. Each fifth is the same as <mark>2 tenths</mark>.`, `<div class="strips">${stripSVG(2, 5, { label: '2/5' })}${stripSVG(4, 10, { label: '4/10' })}</div><p>${fr(1, 5)} = ${fr(2, 10)} = 0.2, ${fr(2, 5)} = ${fr(4, 10)} = 0.4, ${fr(3, 5)} = 0.6, ${fr(4, 5)} = 0.8.</p>`),
+    rem: remember(`Fifths → <b>double</b> the top to get tenths: ${fr(3, 5)} = ${fr(6, 10)} = 0.6.`, ['Fifths', 'Double']),
+    test: [toDec(1, 5, fr(1, 5) + ' = ' + fr(2, 10) + ' = <b>0.2</b>.', 'Each fifth is 2 tenths.', { 15: '0.15 just copies the digits. 1 fifth = 2 tenths.', 50: '0.5 is one half. A fifth is smaller: 5 fifths make a whole.' }),
+      toDec(4, 5, fr(4, 5) + ' = ' + fr(8, 10) + ' = <b>0.8</b>.', 'Double the top to get tenths: 4 × 2 = ?'),
+      mc('Which fraction equals <b>0.6</b>?', [fr(6, 100), fr(3, 5), fr(1, 6)], 1, '0.6 = ' + fr(6, 10) + ' = ' + fr(3, 5) + '. Each fifth is 2 tenths, and 3 fifths = 6 tenths.', ['That\'s 0.06, six hundredths.', '', fr(1, 6) + ' isn\'t 0.6! The 6 means 6 equal parts.'])] },
+  { tag: 'Number line', q: 'Fractions and decimals on one number line',
+    body: ans(`On a number line, a fraction and a decimal that are equal land on the <mark>same point</mark>.`, `${lineSVG({ d: 4 })}<p>Quarters on top, tenths underneath: ${fr(1, 2)} sits right on 0.5, and ${fr(1, 4)} is halfway between 0.2 and 0.3, at 0.25.</p>`),
+    rem: remember(`Same spot on the line = same amount.`, ['Number line', 'Same point']),
+    test: [mc('The arrow points to ' + fr(3, 4) + '. Which decimal names the same point?', ['0.34', '0.7', '0.75', '0.8'], 2, fr(3, 4) + ' and <b>0.75</b> are the same point, halfway between 0.7 and 0.8.', ['Don\'t just copy the digits! Look at where the arrow is.', 'Close, but the arrow is a bit past 0.7.', '', 'Not quite as far as 0.8.'], () => lineSVG({ d: 4, arrow: 75 })),
+      mc('The arrow points to 0.4. Which fraction names the same point?', [fr(1, 4), fr(2, 5), fr(4, 100)], 1, '0.4 = ' + fr(4, 10) + ' = ' + fr(2, 5) + '. On the line, 2 fifths lands on 0.4.', [fr(1, 4) + ' is 0.25, a bit to the left.', '', fr(4, 100) + ' is 0.04, very close to 0.'], () => lineSVG({ d: 5, arrow: 40, topLabels: false }))] },
+  { tag: 'Money', q: 'Money makes it make sense',
+    body: ans(`A dollar is one whole. Each <mark>dime</mark> is ${fr(1, 10)} of a dollar, and each <mark>cent</mark> is ${fr(1, 100)} of a dollar.`, `<div class="cmp"><div><b>3 dimes</b>${fr(3, 10)} of a dollar = $0.30</div><div><b>1 quarter</b>${fr(1, 4)} of a dollar = $0.25</div><div><b>85 cents</b>${fr(85, 100)} of a dollar = $0.85</div></div>`),
+    rem: remember(`Dollars and cents are decimals: $0.85 means 85 hundredths of a dollar.`, ['Dime = 1/10', 'Cent = 1/100', 'Quarter = 1/4']),
+    test: [mc('What fraction of a dollar is <b>$0.70</b>?', [fr(7, 100), fr(7, 10), fr(1, 7)], 1, '$0.70 is 7 dimes = ' + fr(7, 10) + ' (or ' + fr(70, 100) + ') of a dollar.', ['That\'s only 7 cents.', '', 'That\'s not how fractions work: the 7 would mean 7 equal parts.']),
+      mc('Ana has 3 quarters. What fraction of a dollar is that?', [fr(3, 4), fr(3, 10), fr(1, 3)], 0, '4 quarters make a dollar, so 3 quarters = ' + fr(3, 4) + ' of a dollar = $0.75.', ['', 'That would be 3 dimes.', 'How many quarters make a whole dollar?'])] },
+  { tag: 'Comparing', q: 'Compare a fraction and a decimal',
+    body: ans(`To compare a fraction and a decimal, <mark>change one so they match</mark>, then compare.`, `<p>Which is more, ${fr(3, 4)} or 0.7? Change ${fr(3, 4)} to a decimal: 0.75. Then 0.75 > 0.70, so <b>${fr(3, 4)} is more</b>.</p>`),
+    rem: remember(`Change the fraction into hundredths, then compare: ${fr(3, 4)} = 0.75 vs 0.70.`, ['Compare', 'Greater than', 'Less than']),
+    test: [mc('Which is greater: ' + fr(3, 4) + ' or <b>0.7</b>?', [fr(3, 4), '0.7', 'They are equal'], 0, fr(3, 4) + ' = 0.75, and 0.75 > 0.70. So <b>' + fr(3, 4) + ' is greater</b>.', ['', 'Change ' + fr(3, 4) + ' to a decimal first. Think quarters!', fr(3, 4) + ' is 0.75, not 0.7.']),
+      mc('Which is greater: ' + fr(1, 2) + ' or <b>0.45</b>?', [fr(1, 2), '0.45', 'They are equal'], 0, fr(1, 2) + ' = 0.50, and 0.50 > 0.45.', ['', fr(1, 2) + ' is 0.50. Compare 50 and 45.', fr(1, 2) + ' is 0.50, not 0.45.']),
+      mc('Which is greater: ' + fr(2, 5) + ' or <b>0.4</b>?', [fr(2, 5), '0.4', 'They are equal'], 2, fr(2, 5) + ' = ' + fr(4, 10) + ' = 0.4. They\'re <b>equal</b>!', ['Change ' + fr(2, 5) + ' to tenths: double the top.', 'Change ' + fr(2, 5) + ' to tenths: double the top.', ''])] },
+  { tag: 'Match game', q: 'Match the pairs', kind: 'match',
+    body: ans(`Tap a fraction, then tap the decimal that names the <b>same amount</b>. Match all the pairs to finish the round. <b>5 points</b> per pair on a first try.`) },
+  { tag: 'Switch it', q: 'Fraction and decimal challenge', kind: 'quiz',
+    body: ans(`Switch between fractions and decimals, and compare them. <b>10 points</b> on a first try, 5 on a second.`) },
+];
+
+/* ---------- question set ---------- */
+const decBox = () => `<div class="tin"><input class="dec" inputmode="decimal" maxlength="6" aria-label="Decimal" placeholder="0.00"><button class="btn primary" data-check>Check</button></div>`;
+const fracBox = () => `<div class="tin"><span class="fin"><input class="fn" inputmode="numeric" maxlength="3" aria-label="Top number (numerator)"><hr><input class="fd" inputmode="numeric" maxlength="3" aria-label="Bottom number (denominator)"></span><button class="btn primary" data-check>Check</button></div>`;
+const numBox = () => `<div class="tin"><input class="dec" inputmode="numeric" maxlength="3" aria-label="Answer"><button class="btn primary" data-check>Check</button></div>`;
+const choicesHTML = x => `<ul class="choices" role="list">${x.choices.map((c, j) => `<li><button class="choice" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>`;
+const inputFor = x => x.type === 'mc' ? choicesHTML(x) : x.type === 'dec' ? decBox() : x.type === 'frac' ? fracBox() : numBox();
+function judge(el, x) {                 // → {ok} | {err} | {wrong, key}
+  if (x.type === 'dec') { const v = parseDec(el.querySelector('input.dec').value); if (v == null) return { err: 'Type a decimal, like <b>0.4</b> or <b>0.25</b>.' }; return v === x.ans ? { ok: true } : { wrong: true, key: v }; }
+  if (x.type === 'num') { const s = el.querySelector('input.dec').value.trim(); if (!/^\d+$/.test(s)) return { err: 'Type a number in the box.' }; return +s === x.ans ? { ok: true } : { wrong: true, key: +s }; }
+  const n = el.querySelector('.fn').value.trim(), d = el.querySelector('.fd').value.trim();
+  if (!/^\d+$/.test(n) || !/^\d+$/.test(d) || +d === 0) return { err: 'Type a number on top and a number on the bottom.' };
+  if (+n * 100 === x.ans * +d) return { ok: true, note: +n === x.n && +d === x.d ? '' : ` (${fr(n, d)} works too: it's the same amount as ${fr(x.n, x.d)}.)` };
+  return { wrong: true, key: `${+n}/${+d}` };
+}
+function makeSet(el, qs, onDone) {
+  const st = { i: 0, clean: true, done: false, tries: 0 };
+  const draw = () => { const x = qs[st.i]; st.tries = 0;
+    el.innerHTML = `<div class="board"><span class="ttab">Test your knowledge!</span>${qs.length > 1 ? `<p class="qcount">Question ${st.i + 1} of ${qs.length}</p>` : ''}<p class="prompt">${x.q}</p>
+      ${x.art ? `<div>${x.art()}</div>` : ''}${inputFor(x)}
+      <div class="bfeed" aria-live="polite"><p>${x.type === 'mc' ? 'Tap an answer to check it.' : x.type === 'frac' ? 'Type the top and bottom numbers, then press Check.' : 'Type your answer, then press Check.'}</p></div></div>`;
+    nav && nav.refresh(); };
+  const ok = msg => { const last = st.i === qs.length - 1, fb = el.querySelector('.bfeed'); fb.className = 'bfeed ok';
+    fb.innerHTML = `<p><b>Yes!</b> ✓ ${msg}</p>${last ? (qs.length > 1 ? '<p><b>All done!</b> Great job.</p>' : '') : '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>'}`;
+    el.querySelectorAll('input,.choice,[data-check]').forEach(b => b.disabled = true);
+    if (last && !st.done) { st.done = true; onDone && onDone(st.clean); } nav && nav.refresh(); };
+  const bad = msg => { st.clean = false; st.tries++; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = msg; nav && nav.refresh(); };
+  const check = () => { const x = qs[st.i], r = judge(el, x);
+    if (r.err) return bad(`<p>${r.err}</p>`); if (r.ok) return ok(x.why + (r.note || ''));
+    if (x.special && x.special[r.key]) return bad(`<p>Not quite. ${x.special[r.key]}</p>`);
+    bad(st.tries >= 1 ? `<p>Not quite. Here's how: ${x.why}</p><p>Type it in to keep going.</p>` : `<p>Not quite. ${x.hint}</p>`); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-nextq]')) { st.i++; return draw(); }
+    if (e.target.closest('[data-check]')) return check();
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return;
+    const x = qs[st.i], j = +b.dataset.c;
+    if (j === x.a) { b.classList.add('right'); ok(x.why); } else { b.classList.add('wrong'); b.disabled = true; bad(`<p>Not quite. ${x.hints[j] || 'Try again!'}</p>`); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  draw();
+}
+
+/* ---------- match game ---------- */
+const PAIRS = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10], [9, 100], [45, 100], [63, 100], [8, 100], [27, 100], [5, 100], [99, 100]];
+function makeMatch(el, onPoint) {
+  const st = { points: 0, round: 0, cards: [], sel: null, misses: {} };
+  const deal = () => { st.round++; st.sel = null; st.misses = {}; const used = new Set(), pairs = [];
+    for (const p of shuffle(PAIRS)) { const h = hund(...p); if (used.has(h)) continue; used.add(h); pairs.push(p); if (pairs.length === 6) break; }
+    st.cards = shuffle(pairs.flatMap(([n, d], k) => [{ k, kind: 'f', html: fr(n, d), h: hund(n, d) }, { k, kind: 'd', html: dstr(hund(n, d)), h: hund(n, d) }]).map(c => ({ ...c, done: false })));
+    draw('<p>Tap a fraction, then its matching decimal.</p>'); };
+  const draw = (msg, kind = '') => { const left = st.cards.filter(c => !c.done).length / 2;
+    el.innerHTML = `<div class="board"><span class="ttab">Match game</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>Round ${st.round} · ${left} pair${left === 1 ? '' : 's'} left</span></div>
+      <div class="cards">${st.cards.map((c, i) => `<button class="mcard${c.done ? ' done' : ''}${st.sel === i ? ' sel' : ''}" data-card="${i}" ${c.done ? 'disabled' : ''} aria-label="${c.kind === 'f' ? 'Fraction' : 'Decimal'} ${c.html.replace(/<[^>]+>/g, ' ').trim()}">${c.html}</button>`).join('')}</div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div>${left === 0 ? '<div class="row"><button class="btn primary" data-deal>Next round →</button></div>' : ''}</div>`;
+    nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-deal]')) return deal();
+    const b = e.target.closest('[data-card]'); if (!b) return; const i = +b.dataset.card, c = st.cards[i]; if (c.done) return;
+    if (st.sel == null || st.sel === i) { st.sel = st.sel === i ? null : i; return draw(st.sel == null ? '<p>Tap a card to start.</p>' : `<p>Now tap the ${c.kind === 'f' ? 'decimal' : 'fraction'} that matches.</p>`); }
+    const a = st.cards[st.sel];
+    if (a.kind === c.kind) { st.sel = i; return draw(`<p>Pick one fraction and one decimal. Now tap the ${c.kind === 'f' ? 'decimal' : 'fraction'} that matches.</p>`); }
+    if (a.h === c.h) { a.done = c.done = true; const got = st.misses[a.k] ? 2 : 5; st.points += got; onPoint(); st.sel = null;
+      const f = a.kind === 'f' ? a : c, left = st.cards.filter(x => !x.done).length;
+      return draw(`<p><b>+${got}!</b> ✓ ${f.html} = ${dstr(f.h)}.${left ? '' : ' <b>Round complete!</b>'}</p>`, 'ok'); }
+    st.misses[a.k] = true; const f = a.kind === 'f' ? a : c, dd = a.kind === 'd' ? a : c; st.sel = null;
+    draw(`<p>Not a match: ${f.html} is <b>${dstr(f.h)}</b>, not ${dd.html}. Try again!</p>`, 'no');
+    el.querySelectorAll(`[data-card="${i}"]`).forEach(x => x.classList.add('miss'));
+  });
+  deal(); return st;
+}
+
+/* ---------- challenge ---------- */
+const POOL = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5]];
+function quizQ() {
+  const kind = pick(['toDec', 'toFrac', 'cmp', 'toDec', 'toFrac']);
+  const tenOrHund = () => Math.random() < .4 ? [ri(1, 9), 10] : [ri(1, 99), 100];
+  if (kind === 'toDec') { const [n, d] = Math.random() < .4 ? pick(POOL) : tenOrHund(), h = hund(n, d);
+    return toDec(n, d, `${fr(n, d)} = ${d === 100 ? '' : fr(h, 100) + ' = '}<b>${dstr(h)}</b>.`, d === 10 ? 'Out of 10: one digit after the point.' : d === 100 ? 'Out of 100: two digits after the point.' : `Change it to hundredths first: ${fr(n, d)} = ${fr('?', 100)}.`, h < 10 ? { [h * 10]: `That's ${h} tenths. ${h} hundredths needs a 0 in the tenths place.` } : null); }
+  if (kind === 'toFrac') { const [n, d] = tenOrHund(), s = d === 10 ? (n / 10).toFixed(1) : h2s(n);
+    return toFrac(`Write <b>${s}</b> as a fraction.`, n, d, `${s} = ${fr(n, d)}.`, d === 10 ? 'One digit after the point → out of 10.' : 'Two digits after the point → out of 100.', null, d === 100 && n < 10 ? { [`${n}/10`]: `${fr(n, 10)} is ${(n / 10).toFixed(1)}. Two digits after the point means out of 100.` } : null); }
+  const [n, d] = pick(POOL), h = hund(n, d); let o; do o = Math.random() < .25 ? h : ri(1, 19) * 5; while (o === 100);
+  const a = h > o ? 0 : h < o ? 1 : 2;
+  return mc(`Which is greater: ${fr(n, d)} or <b>${dstr(o)}</b>?`, [fr(n, d), dstr(o), 'They are equal'], a, `${fr(n, d)} = ${h2s(h)}, and ${h2s(o)}: ${a === 2 ? 'they\'re <b>equal</b>' : `<b>${a === 0 ? fr(n, d) : dstr(o)}</b> is greater`}.`, [0, 1, 2].map(() => `Change ${fr(n, d)} to hundredths first: it's ${fr(h, 100)}.`));
+}
+function makeQuiz(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, x: null };
+  const next = (msg = '', kind = '') => { st.x = quizQ(); st.tries = 0; const x = st.x;
+    el.innerHTML = `<div class="board"><span class="ttab">Switch it</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">${x.q}</p>${inputFor(x)}<div class="row"><button class="btn" data-qskip>Skip</button></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || '<p>' + (x.type === 'mc' ? 'Tap an answer.' : 'Type your answer, then press Check.') + '</p>'}</div></div>`; nav && nav.refresh(); };
+  const win = note => { const got = st.tries === 0 ? 10 : st.tries === 1 ? 5 : 0; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+    next(`<p>${got ? `<b>+${got}!</b> ` : ''}✓ ${st.x.why}${note || ''} Here's the next one.</p>`, 'ok'); };
+  const miss = m => { st.tries++; st.streak = 0; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = `<p>${m}</p>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-qskip]')) return next();
+    const x = st.x;
+    if (e.target.closest('[data-check]')) { const r = judge(el, x); if (r.err) { const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = `<p>${r.err}</p>`; return; }
+      if (r.ok) return win(r.note); return miss(x.special && x.special[r.key] ? x.special[r.key] : st.tries >= 1 ? `Here's how: ${x.why} Type it in.` : `Not quite. ${x.hint}`); }
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return;
+    if (+b.dataset.c === x.a) return win(); b.classList.add('wrong'); b.disabled = true; miss(`Not quite. ${x.hints[+b.dataset.c] || 'Try again!'}`);
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); el.querySelector('[data-check]').click(); } });
+  next(); return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Math</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.body}${s.link ? `<div class="board"><span class="ttab">Try it!</span><div id="x${i}"></div></div>` : ''}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let match = null, quiz = null;
+const lessonsN = SLIDES.filter(s => s.test).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${(match ? match.points : 0) + (quiz ? quiz.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  if (s.link) makeLink(document.getElementById('x' + i), s.link);
+  const el = document.getElementById('t' + i);
+  if (s.test) makeSet(el, s.test, clean => { done[i] = clean ? 'first' : 'done'; score(); });
+  if (s.kind === 'match') match = makeMatch(el, score);
+  if (s.kind === 'quiz') quiz = makeQuiz(el, score);
+});
+const m0 = START_HASH.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
