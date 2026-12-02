@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money and Making Change · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}.bfeed p+p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+/* money art */
+.m{display:inline-block;vertical-align:middle;line-height:0}
+.m svg{display:block}
+.pile{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:60px}
+.palette{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mbtn{background:none;border:2px solid transparent;border-radius:12px;padding:3px;cursor:pointer;line-height:0}
+.mbtn:hover{border-color:var(--purple);background:var(--purple-bg)}
+.mbtn:focus-visible{outline:3px solid #1d4ed8}
+.tray{border:3px dashed var(--purple-line);border-radius:16px;padding:10px;min-height:76px;background:#fbfdff}
+.tray .mbtn:hover{border-color:var(--no);background:var(--nobg)}
+.lbl{font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px;display:block}
+.total{font:700 26px var(--head-font)}
+.chain{font:600 18px var(--head-font);color:var(--purple);min-height:26px}
+.tin{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tin input{font:700 30px ui-monospace,"SF Mono",Menlo,monospace;text-align:center;border:3px solid var(--purple-line);border-radius:12px;padding:4px}
+.tin input.d{width:84px}.tin input.c{width:66px}
+.tin input:focus{outline:none;border-color:var(--purple)}
+.tin .sym{font:800 30px var(--head-font)}
+.price{display:inline-flex;flex-direction:column;align-items:center;background:#fff8e6;border:2px solid #f1dcb0;border-radius:14px;padding:6px 14px;margin-right:8px}
+.price b{font:700 26px var(--head-font)}
+.price small{font:600 12px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ident{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.ident button{background:#fff;border:2px solid var(--purple-line);border-radius:14px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 15px var(--head-font);color:var(--ink)}
+.ident button:hover,.ident button.on{border-color:var(--purple);background:var(--purple-bg)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px}
+.cmp b{display:block;font:700 17px var(--head-font)}
+.jars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.jar{display:flex;flex-direction:column;align-items:center;gap:6px}
+.jar svg{width:100%;max-width:120px;height:auto}
+.jar .btns{display:flex;gap:6px}
+.jar .btns .btn{padding:4px 12px}
+.jar b{font:700 18px var(--head-font)}
+@media (max-width:620px){.prompt{font-size:19px}.jars{gap:6px}.jar .btns .btn{padding:4px 8px}}
+</style>
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../../language-arts/">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Money</div>
+  <h1>Money and Making Change</h1>
+  <p class="lead">Count Canadian coins and bills, make amounts up to $100, give change like a cashier, and plan how to spend, save and give.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Money lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: making change up to $100, and financial literacy (spending, saving and giving). Coins and bills are simple drawings, not the real designs.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const pad = n => String(n).padStart(2, '0');
+const $ = c => `$${Math.floor(c / 100)}.${pad(c % 100)}`;
+const round5 = c => Math.round(c / 5) * 5;
+
+/* ---------- coins and bills (cents) ---------- */
+const DENOMS = [5, 10, 25, 100, 200, 500, 1000, 2000, 5000, 10000];
+const INFO = {
+  5: { name: 'nickel', say: '5¢' }, 10: { name: 'dime', say: '10¢' }, 25: { name: 'quarter', say: '25¢' }, 100: { name: 'loonie', say: '$1' }, 200: { name: 'toonie', say: '$2' },
+  500: { name: '$5 bill', say: '$5', c: '#4a90d9', d: '#2b6cb0' }, 1000: { name: '$10 bill', say: '$10', c: '#9b7fd1', d: '#6b4fa0' }, 2000: { name: '$20 bill', say: '$20', c: '#5fae6b', d: '#2e7d4f' },
+  5000: { name: '$50 bill', say: '$50', c: '#e07a6e', d: '#b3261e' }, 10000: { name: '$100 bill', say: '$100', c: '#c49a6c', d: '#8a5a2b' } };
+function art(v, s = 1) {
+  const I = INFO[v];
+  if (v >= 500) { const w = 92 * s, h = 46 * s;
+    return `<span class="m" title="${I.name}"><svg width="${w}" height="${h}" viewBox="0 0 92 46" aria-label="${I.name}" role="img"><rect x="1.5" y="1.5" width="89" height="43" rx="5" fill="${I.c}" stroke="${I.d}" stroke-width="3"/><rect x="8" y="8" width="76" height="30" rx="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><circle cx="66" cy="23" r="10" fill="#fff" fill-opacity=".35"/><text x="30" y="31" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fff">${I.say}</text></svg></span>`; }
+  const R = { 5: 19, 10: 16, 25: 22, 100: 24, 200: 26 }[v], D = (R + 3) * 2 * s;
+  let body;
+  if (v === 100) { const pts = [...Array(11)].map((_, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 11; return `${30 + R * Math.cos(a)},${30 + R * Math.sin(a)}`; }).join(' ');
+    body = `<polygon points="${pts}" fill="#e8b83a" stroke="#a87b12" stroke-width="2.5"/><text x="30" y="36" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="#6b4a05">$1</text>`; }
+  else if (v === 200) body = `<circle cx="30" cy="30" r="${R}" fill="#cfd5dc" stroke="#7d8793" stroke-width="2.5"/><circle cx="30" cy="30" r="16" fill="#e8b83a" stroke="#a87b12" stroke-width="2"/><text x="30" y="36" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="15" fill="#6b4a05">$2</text>`;
+  else body = `<circle cx="30" cy="30" r="${R}" fill="#d9dee4" stroke="#7d8793" stroke-width="2.5"/><circle cx="30" cy="30" r="${R - 4}" fill="none" stroke="#9aa3ad" stroke-width="1"/><text x="30" y="${v === 10 ? 35 : 36}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="${v === 10 ? 13 : 15}" fill="#3a434d">${I.say}</text>`;
+  return `<span class="m" title="${I.name}"><svg width="${D}" height="${D}" viewBox="${30 - R - 3} ${30 - R - 3} ${(R + 3) * 2} ${(R + 3) * 2}" aria-label="${I.name}" role="img">${body}</svg></span>`;
+}
+const pileHTML = list => `<div class="pile">${[...list].sort((a, b) => b - a).map(v => art(v)).join('')}</div>`;
+const sum = a => a.reduce((s, v) => s + v, 0);
+function fewest(c) { const out = []; for (const d of [...DENOMS].reverse()) while (c >= d) { out.push(d); c -= d; } return out; }
+const say = list => { const g = {}; list.forEach(v => g[v] = (g[v] || 0) + 1); return Object.keys(g).map(Number).sort((a, b) => b - a).map(v => `${g[v]} × ${INFO[v].name}${g[v] > 1 && v < 500 ? 's' : ''}`).join(', '); };
+function countUp(price, paid) {             // cashier's count-up: coins to the next dollar, loonies/toonies to the next $5, then bills
+  const out = []; let t = price;
+  for (const step of [100, 500]) { const a = Math.min((step - t % step) % step, paid - t); out.push(...fewest(a).reverse()); t += a; }
+  out.push(...fewest(paid - t).reverse());
+  return out;
+}
+
+/* ---------- lesson pieces ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What to know</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, wds = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${wds.length ? `<ul class="vocab">${wds.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const L = 'ABCD';
+const countQ = list => ({ type: 'money', art: pileHTML(list), q: 'How much money is this?', ans: sum(list), h1: 'Start with the biggest bills and coins, then count up the smaller ones.', show: `${[...list].sort((a, b) => b - a).map(v => INFO[v].say).join(' + ')} = <b>${$(sum(list))}</b>` });
+const makeQ = amt => ({ type: 'build', q: `Make <b>${$(amt)}</b>. Tap coins and bills to put them in the tray.`, ans: amt, showTotal: true });
+const changeQ = (price, paid, story) => ({ type: 'money', q: story || `The price is <b>${$(price)}</b>. You pay <b>${$(paid)}</b>. How much change do you get back?`, ans: paid - price,
+  h1: `Count up from ${$(price)} to ${$(paid)}, or subtract: ${$(paid)} − ${$(price)}.`, show: `${$(paid)} − ${$(price)} = <b>${$(paid - price)}</b>` });
+
+const SLIDES = [
+  { tag: 'Coins and bills', q: 'Canadian coins and bills', ident: true,
+    body: ans(`Canada uses <mark>coins</mark> for small amounts and <mark>bills</mark> for bigger ones. 100 cents (¢) = <mark>1 dollar</mark> ($1).`, `<p>Canada stopped using pennies in 2013, so the smallest coin is the <b>nickel</b>. Tap each one below to learn its name and value.</p>`),
+    rem: remember(`<b>Loonie</b> = $1 (it has a loon on it). <b>Toonie</b> = $2 (two loonies!). 4 quarters make $1.`, ['Nickel 5¢', 'Dime 10¢', 'Quarter 25¢', 'Loonie $1', 'Toonie $2']),
+    test: [{ type: 'mc', q: 'Which coin is worth 25¢?', choices: ['Nickel', 'Dime', 'Quarter', 'Loonie'], a: 2, why: 'A <b>quarter</b> is 25¢, a quarter of a dollar.', hints: ['A nickel is only 5¢.', 'A dime is 10¢, even though it\'s the smallest coin!', '', 'A loonie is $1, which is 100¢.'] },
+      { type: 'mc', q: 'How many quarters make $1?', choices: ['2', '4', '5', '10'], a: 1, why: '25¢ + 25¢ + 25¢ + 25¢ = 100¢ = <b>$1</b>. That\'s <b>4 quarters</b>.', hints: ['2 quarters is 50¢. Keep going!', '', '5 quarters would be $1.25.', '10 dimes make $1, not 10 quarters.'] },
+      { type: 'mc', q: 'A toonie is worth the same as…', choices: ['2 loonies', '2 quarters', '20 dimes and a nickel', 'A $5 bill'], a: 0, why: 'A toonie is <b>$2</b>, the same as <b>2 loonies</b>.', hints: ['', '2 quarters is only 50¢.', '20 dimes is $2, but the extra nickel makes it too much.', 'A $5 bill is worth more than a toonie.'] }] },
+  { tag: 'Counting money', q: 'Count a pile of money',
+    body: ans(`To count money, start with the <mark>biggest</mark> bills and coins, then <mark>count up</mark> the smaller ones.`, `<p>$5 bill, loonie, quarter, quarter, dime: say <b>$5 … $6 … $6.25 … $6.50 … $6.60</b>. We write dollars, then a dot (the decimal point), then 2 digits for the cents: <b>$6.60</b>.</p>`),
+    rem: remember(`Cents always get <b>two digits</b>: 5 cents is written <b>$0.05</b>, and 50 cents is <b>$0.50</b>.`, ['Count up', 'Decimal point', 'Cents']),
+    test: [countQ([500, 100, 25, 25, 10]), countQ([1000, 200, 200, 25, 5]), countQ([2000, 500, 100, 25, 25, 25, 10, 10])] },
+  { tag: 'Make an amount', q: 'Make an amount with coins and bills',
+    body: ans(`There are many ways to <mark>make the same amount</mark>. Using the biggest pieces first uses the <mark>fewest</mark> coins and bills.`, `<p>$3.75 could be 3 loonies and 3 quarters, or a toonie, a loonie, 3 quarters, or even 15 quarters! Tap a piece in the tray to take it back out.</p>`),
+    rem: remember(`Biggest first: bills, then toonies and loonies, then quarters, dimes and nickels.`, ['Fewest coins', 'Biggest first']),
+    test: [makeQ(375), makeQ(1240), makeQ(5685)] },
+  { tag: 'Cash rounding', q: 'Rounding cash with no pennies',
+    body: ans(`Prices can still end in any number of cents, but when you <mark>pay with cash</mark>, the total is <mark>rounded to the nearest 5¢</mark>.`,
+      `<div class="cmp"><div><b>Ends in 1 or 2</b>Round down to 0: $4.92 → $4.90</div><div><b>Ends in 3 or 4</b>Round up to 5: $4.93 → $4.95</div><div><b>Ends in 6 or 7</b>Round down to 5: $4.97 → $4.95</div><div><b>Ends in 8 or 9</b>Round up to 0: $4.98 → $5.00</div></div><p>Paying with a card? Then there's no rounding; you pay the exact price.</p>`),
+    rem: remember(`Cash totals always end in <b>0 or 5</b>.`, ['Round', 'Nearest 5¢', 'Cash', 'Card']),
+    test: [{ type: 'mc', q: 'Your total is <b>$3.62</b> and you pay cash. What do you pay?', choices: ['$3.60', '$3.65', '$3.70', '$3.62'], a: 0, why: 'It ends in 2, so round <b>down</b> to <b>$3.60</b>.', hints: ['', '2 is closer to 0 than to 5. Round down.', 'That\'s too far! The nearest 5¢ is closer.', 'With cash you can\'t pay 2 cents. There are no pennies!'] },
+      { type: 'mc', q: 'Your total is <b>$8.48</b> and you pay cash. What do you pay?', choices: ['$8.45', '$8.40', '$8.50', '$8.48'], a: 2, why: 'It ends in 8, so round <b>up</b> to <b>$8.50</b>.', hints: ['8 is closer to 10 than to 5. Round up!', 'That\'s going the wrong way. 8 is closer to 10.', '', 'With cash you can\'t pay 3 cents. There are no pennies!'] },
+      { type: 'mc', q: 'Your total is <b>$12.24</b> and you pay with a card. What do you pay?', choices: ['$12.20', '$12.25', '$12.24'], a: 2, why: 'Cards pay the <b>exact</b> amount: <b>$12.24</b>. Only cash gets rounded.', hints: ['Cards don\'t round. Only cash does.', 'That\'s the cash amount. Cards pay exactly.', ''] }] },
+  { tag: 'Count up change', q: 'Making change by counting up',
+    body: ans(`Cashiers make change by <mark>counting up</mark> from the price to the amount paid.`, `<p>Price $3.65, paid with a $5 bill. Count up: <b>$3.65</b> + dime = <b>$3.75</b>, + quarter = <b>$4.00</b>, + loonie = <b>$5.00</b>. The change is what you added: 10¢ + 25¢ + $1 = <b>$1.35</b>.</p>`),
+    rem: remember(`Count up with small coins to a <b>round number</b>, then use bigger coins and bills.`, ['Change', 'Count up', 'Cashier']),
+    test: [{ type: 'countup', price: 365, paid: 500 }, { type: 'countup', price: 740, paid: 1000 }, { type: 'countup', price: 1255, paid: 2000 }] },
+  { tag: 'Subtract for change', q: 'Making change by subtracting',
+    body: ans(`You can also find change by <mark>subtracting</mark>: <mark>amount paid − price = change</mark>.`, `<p>Line up the decimal points and subtract like whole numbers, regrouping when you need to: $20.00 − $12.45 = <b>$7.55</b>. Check it by adding back: $12.45 + $7.55 = $20.00 ✓</p>`),
+    rem: remember(`Check your change by <b>adding</b> it to the price. You should get the amount paid.`, ['Subtract', 'Line up the decimals', 'Check by adding']),
+    test: [changeQ(1245, 2000), changeQ(2380, 5000), changeQ(135, 500)] },
+  { tag: 'Story problems', q: 'Money story problems',
+    body: ans(`Read carefully: some problems need you to <mark>add</mark> prices first, then <mark>subtract</mark> to find the change.`, `<p>Look for clue words: <b>total</b> or <b>altogether</b> means add, <b>change</b> or <b>left</b> means subtract, and <b>each</b> might mean multiply.</p>`),
+    rem: remember(`Underline the numbers. Ask: <b>add</b> first? Then <b>subtract</b>?`, ['Total', 'Change', 'Left over']),
+    test: [changeQ(785, 1000, 'Maya buys a book for <b>$7.85</b> and pays with a <b>$10</b> bill. How much change does she get?'),
+      { type: 'money', q: 'Leo buys a hot chocolate for <b>$2.75</b> and a muffin for <b>$1.95</b>. How much does he spend altogether?', ans: 470, h1: '"Altogether" means add: $2.75 + $1.95.', show: '$2.75 + $1.95 = <b>$4.70</b>' },
+      { type: 'money', q: 'Ana has <b>$20</b>. She buys 2 toys that cost <b>$6.50 each</b>. How much money does she have left?', ans: 700, h1: 'First find the cost of 2 toys: $6.50 + $6.50. Then subtract from $20.', show: '$6.50 + $6.50 = $13.00, and $20.00 − $13.00 = <b>$7.00</b>' }] },
+  { tag: 'Spend, save, give', q: 'Spending, saving and giving', jars: true,
+    body: ans(`Money can be <mark>spent</mark> on things you need or want, <mark>saved</mark> for later, or <mark>given</mark> to help others.`, `<div class="cmp"><div><b>Needs</b>Things you must have: food, a warm coat, a home</div><div><b>Wants</b>Nice to have, but not needed: toys, games, treats</div></div><p>Try splitting $20 of allowance into three jars below. There's no wrong answer, but a plan helps you reach your goals!</p>`),
+    rem: remember(`<b>Saving</b> a little every week adds up. Saving $3 a week for 5 weeks gives you $15!`, ['Spend', 'Save', 'Give', 'Need', 'Want', 'Goal']),
+    test: [{ type: 'mc', q: 'Is a warm winter coat a need or a want?', choices: ['Need', 'Want'], a: 0, why: 'A warm coat keeps you safe in the cold, so it\'s a <b>need</b>.', hints: ['', 'Could you go outside safely in a Canadian winter without one?'] },
+      { type: 'mc', q: 'Is a new video game a need or a want?', choices: ['Need', 'Want'], a: 1, why: 'A video game is fun, but you don\'t need it to be safe and healthy. It\'s a <b>want</b>.', hints: ['Would you be safe and healthy without it?', ''] },
+      { type: 'num', q: 'Ella saves <b>$3 every week</b>. How many weeks until she has <b>$15</b> for a book?', ans: 5, unit: 'weeks', h1: 'Count by 3s until you reach 15: 3, 6, 9…', show: '3, 6, 9, 12, 15: that\'s <b>5 weeks</b> (15 ÷ 3 = 5).' },
+      { type: 'mc', q: 'Which one is an example of <b>giving</b>?', choices: ['Buying candy', 'Putting money in a piggy bank', 'Donating to the food bank'], a: 2, why: 'Donating helps other people. That\'s <b>giving</b>.', hints: ['That\'s spending.', 'That\'s saving.', ''] }] },
+  { tag: 'Cashier challenge', q: 'Cashier challenge', kind: 'cashier',
+    body: ans(`You're the cashier! Tap coins and bills to give the right change, then press <b>Check</b>. <b>10 points</b> for exact change on a first try.`, `<p>Bonus ⭐: give the change with the <b>fewest</b> coins and bills for 5 extra points.</p>`) },
+  { tag: 'Change challenge', q: 'How much change?', kind: 'quiz',
+    body: ans(`Work out the change for each purchase. <b>10 points</b> on a first try, 5 on a second.`) },
+];
+
+/* ---------- inputs ---------- */
+let nav = null;
+const moneyBox = () => `<div class="tin"><span class="sym">$</span><input class="d" inputmode="numeric" maxlength="3" aria-label="Dollars" placeholder="0"><span class="sym">.</span><input class="c" inputmode="numeric" maxlength="2" aria-label="Cents" placeholder="00"><button class="btn primary" data-check>Check</button></div>`;
+const numBox = unit => `<div class="tin"><input class="d" inputmode="numeric" maxlength="3" aria-label="Answer"><span class="sym" style="font-size:22px">${unit}</span><button class="btn primary" data-check>Check</button></div>`;
+function readMoney(el) {
+  const d = el.querySelector('input.d').value.trim(), c = el.querySelector('input.c').value.trim();
+  if (!/^\d{0,3}$/.test(d) || !/^\d{2}$/.test(c)) return { err: c.length === 1 ? 'Use two digits for the cents, like <b>05</b> or <b>50</b>.' : 'Type the dollars, then two digits for the cents.' };
+  return { v: (+d || 0) * 100 + +c };
+}
+function makeTray(host, o) {         // o: {base, paid, showTotal, chain, onChange}
+  const st = { items: [] };
+  const draw = () => {
+    const t = sum(st.items);
+    host.innerHTML = `<span class="lbl">Tap to add</span><div class="palette">${DENOMS.map(v => `<button class="mbtn" data-add="${v}" aria-label="Add a ${INFO[v].name}">${art(v, v < 500 ? 1.1 : .9)}</button>`).join('')}</div>
+      <span class="lbl">${o.base != null ? 'Change you give (tap one to take it back)' : 'Your tray (tap one to take it back)'}</span>
+      <div class="tray pile">${[...st.items].map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).map(([v, i]) => `<button class="mbtn" data-rm="${i}" aria-label="Remove ${INFO[v].name}">${art(v)}</button>`).join('') || '<span style="color:var(--muted)">Empty</span>'}</div>
+      ${o.showTotal ? `<span class="lbl">Total</span><div class="total">${$(t)}</div>` : ''}
+      ${o.chain ? `<span class="lbl">Counting up</span><div class="chain">${[o.base, ...st.items.map((_, k) => o.base + sum(st.items.slice(0, k + 1)))].map($).join(' → ')}${o.base + t === o.paid ? ' ✓' : ''}</div>` : ''}`;
+    nav && nav.refresh();
+  };
+  host.addEventListener('click', e => {
+    const a = e.target.closest('[data-add]'), r = e.target.closest('[data-rm]');
+    if (a) { st.items.push(+a.dataset.add); draw(); o.onChange && o.onChange(); }
+    if (r) { st.items.splice(+r.dataset.rm, 1); draw(); o.onChange && o.onChange(); }
+  });
+  draw();
+  return { items: () => [...st.items], clear: () => { st.items = []; draw(); } };
+}
+
+/* ---------- question set ---------- */
+function makeSet(el, qs, onDone) {
+  const st = { i: 0, clean: true, done: false, tries: 0 }; let tray = null;
+  const draw = () => { const x = qs[st.i]; st.tries = 0; tray = null;
+    let body;
+    if (x.type === 'mc') body = `<ul class="choices" role="list">${x.choices.map((c, j) => `<li><button class="choice" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>`;
+    else if (x.type === 'money') body = `${x.art || ''}${moneyBox()}`;
+    else if (x.type === 'num') body = numBox(x.unit);
+    else if (x.type === 'build') body = `<div data-tray></div><div class="row"><button class="btn primary" data-check>Check</button></div>`;
+    else body = `<p style="margin:0 0 6px"><span class="price"><small>Price</small><b>${$(x.price)}</b></span><span class="price"><small>Paid</small><b>${$(x.paid)}</b></span></p><div data-tray></div><div class="row"><button class="btn primary" data-check>Check</button></div>`;
+    const q = x.type === 'countup' ? `Count up from the price to the amount paid. Tap coins and bills to give the change.` : x.q;
+    el.innerHTML = `<div class="board"><span class="ttab">Test your knowledge!</span>${qs.length > 1 ? `<p class="qcount">Question ${st.i + 1} of ${qs.length}</p>` : ''}<p class="prompt">${q}</p>${body}
+      <div class="bfeed" aria-live="polite"><p>${x.type === 'mc' ? 'Tap an answer to check it.' : x.type === 'money' || x.type === 'num' ? 'Type your answer, then press Check.' : 'Tap coins and bills, then press Check.'}</p></div></div>`;
+    if (x.type === 'build') tray = makeTray(el.querySelector('[data-tray]'), { showTotal: true });
+    if (x.type === 'countup') tray = makeTray(el.querySelector('[data-tray]'), { base: x.price, paid: x.paid, chain: true });
+    nav && nav.refresh();
+  };
+  const ok = msg => { const last = st.i === qs.length - 1, fb = el.querySelector('.bfeed'); fb.className = 'bfeed ok';
+    fb.innerHTML = `<p><b>Yes!</b> ✓ ${msg}</p>${last ? (qs.length > 1 ? '<p><b>All done!</b> Great job.</p>' : '') : '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>'}`;
+    el.querySelectorAll('input,.choice,[data-check],.mbtn').forEach(b => b.disabled = true);
+    if (last && !st.done) { st.done = true; onDone && onDone(st.clean); } nav && nav.refresh(); };
+  const bad = msg => { st.clean = false; st.tries++; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = msg; nav && nav.refresh(); };
+  const check = () => { const x = qs[st.i];
+    if (x.type === 'money' || x.type === 'num') {
+      let v; if (x.type === 'money') { const r = readMoney(el); if (r.err) return bad(`<p>${r.err}</p>`); v = r.v; }
+      else { const s = el.querySelector('input.d').value.trim(); if (!/^\d+$/.test(s)) return bad('<p>Type a number in the box.</p>'); v = +s; }
+      if (v === x.ans) return ok(x.show);
+      return bad(st.tries >= 1 ? `<p>Not quite. Here's how: ${x.show}</p><p>Type it in to keep going.</p>` : `<p>Not quite. ${x.h1}</p>`);
+    }
+    const items = tray.items(), t = sum(items);
+    if (x.type === 'build') {
+      if (t === x.ans) return ok(`${say(items)} = <b>${$(t)}</b>.${items.length === fewest(x.ans).length ? ' And that\'s the fewest pieces possible! 🌟' : ` The fewest pieces would be: ${say(fewest(x.ans))}.`}`);
+      return bad(`<p>Your tray has <b>${$(t)}</b>. ${t < x.ans ? `You need <b>${$(x.ans - t)}</b> more.` : `That's <b>${$(t - x.ans)}</b> too much. Tap a piece to take it out.`}</p>`);
+    }
+    const need = x.paid - x.price;
+    if (t === need) return ok(`You counted up from ${$(x.price)} to ${$(x.paid)}. The change is <b>${$(need)}</b>.`);
+    if (!items.length) return bad('<p>Tap coins and bills to add them, starting with small coins to reach a round number.</p>');
+    return bad(`<p>You counted up to <b>${$(x.price + t)}</b>. ${t < need ? `Keep going until you reach ${$(x.paid)}!` : `That's past ${$(x.paid)}. Take something out.`}</p>${st.tries >= 1 ? `<p>Try: ${countUp(x.price, x.paid).map(v => INFO[v].name).join(', ')}.</p>` : ''}`);
+  };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-nextq]')) { st.i++; return draw(); }
+    if (e.target.closest('[data-check]')) return check();
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return;
+    const x = qs[st.i], j = +b.dataset.c;
+    if (j === x.a) { b.classList.add('right'); ok(x.why); } else { b.classList.add('wrong'); b.disabled = true; bad(`<p>Not quite. ${x.hints[j] || 'Try again!'}</p>`); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  el.addEventListener('input', e => { if (e.target.matches('input.d') && el.querySelector('input.c') && e.target.value.length === 3) el.querySelector('input.c').focus(); });
+  draw();
+}
+
+/* ---------- identify coins ---------- */
+function makeIdent(el) {
+  const facts = { 5: '5 cents. 20 nickels make $1.', 10: '10 cents. It\'s the smallest coin but worth more than a nickel! 10 dimes make $1.', 25: '25 cents. 4 quarters make $1.', 100: '$1, or 100 cents. It\'s gold-coloured with 11 sides.', 200: '$2. It has a silver ring around a gold centre.',
+    500: '5 dollars. Blue.', 1000: '10 dollars. Purple.', 2000: '20 dollars. Green.', 5000: '50 dollars. Red.', 10000: '100 dollars. Brown.' };
+  el.innerHTML = `<div class="board"><span class="ttab">Try it!</span><p class="prompt">Tap a coin or bill.</p><div class="ident">${DENOMS.map(v => `<button data-id="${v}">${art(v)}<span>${INFO[v].name[0].toUpperCase() + INFO[v].name.slice(1)}</span></button>`).join('')}</div><div class="bfeed" aria-live="polite"><p>Which one is worth the most? Tap to find out.</p></div></div>`;
+  el.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; el.querySelectorAll('[data-id]').forEach(x => x.classList.toggle('on', x === b));
+    const v = +b.dataset.id; el.querySelector('.bfeed').innerHTML = `<p><b>${INFO[v].name[0].toUpperCase() + INFO[v].name.slice(1)}:</b> ${facts[v]}</p>`; nav && nav.refresh(); });
+}
+
+/* ---------- jars ---------- */
+function makeJars(el) {
+  const st = { spend: 0, save: 0, give: 0 }, TOTAL = 20;
+  const jar = (k, label, col) => { const f = st[k] / TOTAL, h = 100 * f;
+    return `<div class="jar"><svg viewBox="0 0 100 130" aria-hidden="true"><rect x="22" y="4" width="56" height="12" rx="4" fill="#c9d6e6"/><path d="M18 18 h64 a6 6 0 0 1 6 6 v94 a8 8 0 0 1 -8 8 h-60 a8 8 0 0 1 -8 -8 v-94 a6 6 0 0 1 6 -6z" fill="#f4f8fc" stroke="#9fb3c8" stroke-width="3"/>
+      <clipPath id="cj${k}"><path d="M18 18 h64 a6 6 0 0 1 6 6 v94 a8 8 0 0 1 -8 8 h-60 a8 8 0 0 1 -8 -8 v-94 a6 6 0 0 1 6 -6z"/></clipPath><rect clip-path="url(#cj${k})" x="10" y="${126 - h}" width="80" height="${h}" fill="${col}" opacity=".8"/>
+      <text x="50" y="80" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1f2a37">$${st[k]}</text></svg><b>${label}</b><div class="btns"><button class="btn" data-j="${k}" data-d="-1" aria-label="Take $1 from ${label}">−</button><button class="btn" data-j="${k}" data-d="1" aria-label="Add $1 to ${label}">+</button></div></div>`; };
+  const draw = () => { const left = TOTAL - st.spend - st.save - st.give;
+    el.innerHTML = `<div class="board"><span class="ttab">Try it!</span><p class="prompt">Split your $20 allowance. <span style="color:var(--muted)">Left to share: <b>$${left}</b></span></p>
+      <div class="jars">${jar('spend', 'Spend', '#e8b83a')}${jar('save', 'Save', '#5fae6b')}${jar('give', 'Give', '#e07a6e')}</div>
+      <div class="bfeed ${left === 0 ? 'ok' : ''}" aria-live="polite"><p>${left === 0 ? `Nice plan! You'll spend $${st.spend}, save $${st.save} and give $${st.give}.${st.save ? ` If you save $${st.save} every week, in 4 weeks you'll have <b>$${st.save * 4}</b>!` : ' Try saving a little too.'}` : 'Tap + to put $1 in a jar.'}</p></div></div>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; const k = b.dataset.j, d = +b.dataset.d, left = TOTAL - st.spend - st.save - st.give;
+    if (d > 0 && left === 0) return; if (d < 0 && st[k] === 0) return; st[k] += d; draw(); });
+  draw();
+}
+
+/* ---------- challenges ---------- */
+const ITEMS = ['a hockey puck', 'a sketchbook', 'a bag of apples', 'a soccer ball', 'a library tote bag', 'a box of crayons', 'a jigsaw puzzle', 'a water bottle', 'a pair of mittens', 'a board game', 'a kite', 'a skipping rope'];
+function randomSale(level) {
+  const maxP = level < 3 ? 1000 : level < 6 ? 2000 : 9500;
+  const price = ri(7, maxP / 5) * 5;
+  const options = [100, 200, 500, 1000, 2000, 5000, 10000].filter(b => b > price);
+  let paid = options[0]; if (Math.random() < .35 && price % 100) paid = Math.ceil(price / 100) * 100 + (Math.random() < .5 ? 0 : 100);
+  if (paid <= price) paid = options[0];
+  return { price, paid, item: pick(ITEMS) };
+}
+function makeCashier(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, n: 0, s: null }; let tray;
+  const next = (msg, kind = '') => { st.n++; st.tries = 0; st.s = randomSale(st.n);
+    el.innerHTML = `<div class="board"><span class="ttab">Cashier</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">A customer buys ${st.s.item}.</p><p style="margin:0 0 6px"><span class="price"><small>Price</small><b>${$(st.s.price)}</b></span><span class="price"><small>They pay</small><b>${$(st.s.paid)}</b></span></p>
+      <div data-tray></div><div class="row"><button class="btn primary" data-ccheck>Check</button><button class="btn" data-cskip>Next customer</button></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || '<p>Give the right change. Count up from the price!</p>'}</div></div>`;
+    tray = makeTray(el.querySelector('[data-tray]'), { base: st.s.price, paid: st.s.paid }); nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-cskip]')) return next();
+    if (!e.target.closest('[data-ccheck]')) return;
+    const items = tray.items(), t = sum(items), need = st.s.paid - st.s.price, fb = el.querySelector('.bfeed');
+    if (t === need) { const best = items.length === fewest(need).length, got = (st.tries === 0 ? 10 : 5) + (best ? 5 : 0); st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      return next(`<p><b>+${got}!</b> ✓ ${$(need)} in change.${best ? ' Fewest pieces bonus! 🌟' : ` (Fewest pieces: ${say(fewest(need))}.)`} Here's the next customer.</p>`, 'ok'); }
+    st.tries++; st.streak = 0; fb.className = 'bfeed no';
+    fb.innerHTML = `<p>That's <b>${$(t)}</b> in change. ${t < need ? `It needs to be <b>${$(need - t)}</b> more.` : `That's <b>${$(t - need)}</b> too much.`} ${st.tries >= 2 ? `Hint: ${$(st.s.paid)} − ${$(st.s.price)} = ${$(need)}.` : ''}</p>`; nav && nav.refresh();
+  });
+  next(); return st;
+}
+function makeQuiz(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, n: 0, s: null };
+  const next = (msg = '<p>Type your answer, then press Check.</p>', kind = '') => { st.n++; st.tries = 0; st.s = randomSale(st.n + 2);
+    el.innerHTML = `<div class="board"><span class="ttab">How much change?</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">You buy ${st.s.item} for <b>${$(st.s.price)}</b> and pay with <b>${$(st.s.paid)}</b>. How much change do you get?</p>${moneyBox()}<div class="row"><button class="btn" data-qskip>Skip</button></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div></div>`; nav && nav.refresh(); };
+  const check = () => { const r = readMoney(el), fb = el.querySelector('.bfeed'), need = st.s.paid - st.s.price;
+    if (r.err) { fb.className = 'bfeed no'; fb.innerHTML = `<p>${r.err}</p>`; return; }
+    if (r.v === need) { const got = st.tries === 0 ? 10 : st.tries === 1 ? 5 : 0; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      return next(`<p>${got ? `<b>+${got}!</b> ` : ''}✓ ${$(st.s.paid)} − ${$(st.s.price)} = ${$(need)}. Here's the next one.</p>`, 'ok'); }
+    st.tries++; st.streak = 0; fb.className = 'bfeed no';
+    fb.innerHTML = st.tries >= 2 ? `<p>Here's how: ${$(st.s.paid)} − ${$(st.s.price)} = <b>${$(need)}</b>. Type it in to keep going.</p>` : `<p>Not quite. Check by adding: ${$(st.s.price)} + ${$(r.v)} = ${$(st.s.price + r.v)}, but it should be ${$(st.s.paid)}.</p>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => { if (e.target.closest('[data-check]')) check(); if (e.target.closest('[data-qskip]')) next(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  next(); return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Math</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.body}${s.ident || s.jars ? `<div id="x${i}"></div>` : ''}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let cashier = null, quiz = null;
+const lessonsN = SLIDES.filter(s => s.test).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${(cashier ? cashier.points : 0) + (quiz ? quiz.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  if (s.ident) makeIdent(document.getElementById('x' + i));
+  if (s.jars) makeJars(document.getElementById('x' + i));
+  const el = document.getElementById('t' + i);
+  if (s.test) makeSet(el, s.test, clean => { done[i] = clean ? 'first' : 'done'; score(); });
+  if (s.kind === 'cashier') cashier = makeCashier(el, score);
+  if (s.kind === 'quiz') quiz = makeQuiz(el, score);
+});
+const m0 = START_HASH.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
