@@ -57,7 +57,8 @@ function DeckNav(o) {
     const d = o.dots.querySelectorAll('.dot')[i]; if (!d) return;
     d.classList.remove('first', 'done', 'miss'); if (cls) d.classList.add(cls);
   };
-  api.refresh = () => { if (paused()) { [...deck.children].forEach(s => s.inert = false); deck.style.height = ''; } else api.go(api.cur, false); };
+  // re-fit after content changes; never scrolls the page or touches the link (a tap mid-slide must not jump to the top)
+  api.refresh = () => { if (paused()) { [...deck.children].forEach(s => s.inert = false); deck.style.height = ''; } else { setCur(api.cur, { updateHash: false }); deck.scrollTo({ left: api.cur * deck.clientWidth }); } };
 
   /* keep in sync after a touch swipe (scroll-snap) */
   let scrollTimer;

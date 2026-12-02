@@ -775,7 +775,7 @@ function render(start = 0, opts){
   document.getElementById('legend').innerHTML = Object.entries(RC).map(([k,r])=>`<li><span class="sw" style="background:${r.c}">${r.n}</span><span><b>${r.name}</b>${ver.land?LEGEND_LAND[k]:r.d}</span></li>`).join('');
   const key = document.getElementById('key');
   deck.innerHTML = Q.map((x,i)=>`<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Question ${i+1} of ${Q.length}">
-    <article class="card" id="q${i}" aria-labelledby="qt${i}">
+    <article class="card" id="card${i}" aria-labelledby="qt${i}">
       <div class="qhead"><span class="qnum">Question ${i+1} of ${Q.length}</span><span class="topic">${x.topic}</span></div>
       <p class="qtext" id="qt${i}">${x.q}</p>
       <figure class="fig${x.qart().startsWith('<div class="scene">')?' scene':''}">${x.qart()}</figure>
@@ -806,7 +806,7 @@ function answerHTML(i, picked){
 function reveal(i, picked){
   if (state[i]!==undefined && picked!=null) return;
   if (picked!=null) state[i]=picked; else if (state[i]===undefined) state[i]=null;
-  const card = document.getElementById('q'+i);
+  const card = document.getElementById('card'+i);
   card.querySelectorAll('.choice').forEach(b=>{
     const c=+b.dataset.c; b.disabled=true;
     if (c===Q[i].a) b.classList.add('right'); else if (c===picked) b.classList.add('wrong');
@@ -836,7 +836,7 @@ document.addEventListener('click', e=>{
 });
 document.getElementById('showall').onclick = ()=>Q.forEach((_,i)=>{ if(state[i]===undefined) reveal(i,null); });
 document.getElementById('reset').onclick = ()=>{ for (const k in state) delete state[k]; render(0, { updateHash: true }); score(); };
-document.getElementById('print').onclick = e=>{ const on=document.body.classList.toggle('ws'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent = on?'Back to quiz':'Worksheet view'; nav.refresh(); if(on) window.scrollTo({top:0}); };
+document.getElementById('print').onclick = e=>{ const on=document.body.classList.toggle('ws'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent = on?'Back to quiz':'Worksheet view'; if(on){ nav.refresh(); window.scrollTo({top:0}); } else nav.go(nav.cur,false); };
 </script>
 </body>
 </html>
