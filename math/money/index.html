@@ -45,7 +45,7 @@
 .ident button:hover,.ident button.on{border-color:var(--purple);background:var(--purple-bg)}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
 .cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px}
-.cmp b{display:block;font:700 17px var(--head-font)}
+.cmp > div > b:first-child{display:block;font:700 17px var(--head-font)}
 .jars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
 .jar{display:flex;flex-direction:column;align-items:center;gap:6px}
 .jar svg{width:100%;max-width:120px;height:auto}

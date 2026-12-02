@@ -48,9 +48,10 @@
 .tin .sym{font:800 28px var(--head-font)}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
 .cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px}
-.cmp b{display:block;font:700 18px var(--head-font);margin-bottom:4px}
+.cmp div .wrongset{display:block;margin:6px 0 8px}
+.cmp > div > b:first-child{display:block;font:700 18px var(--head-font);margin-bottom:4px}
 .num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700}
-.wrongset{font:700 28px ui-monospace,"SF Mono",Menlo,monospace;line-height:1.15;display:inline-block;text-align:right;background:#fff;border:2px solid var(--purple-line);border-radius:12px;padding:8px 14px;margin:0 8px 8px 0}
+.wrongset{width:max-content;font:700 28px ui-monospace,"SF Mono",Menlo,monospace;line-height:1.15;display:inline-block;text-align:right;background:#fff;border:2px solid var(--purple-line);border-radius:12px;padding:8px 14px;margin:0 8px 8px 0}
 @media (max-width:620px){.cols{font-size:28px}.cols .d,.cols input{width:36px}.cols input{height:46px;font-size:26px}.cols input.carry{width:28px}.prompt{font-size:19px}.art{max-width:160px}}
 </style>
 </head>
@@ -186,7 +187,7 @@ const setRight = (a, b) => `<span class="wrongset">${a}<br>+ ${b}</span>`;
 const SLIDES = [
   { tag: 'Line them up', q: 'Line up the decimal points',
     body: ans(`To add or subtract decimals, write the numbers so their <mark>decimal points line up</mark>. Then ones are under ones, tenths under tenths and hundredths under hundredths.`,
-      `<div class="cmp"><div><b>✗ Not lined up</b><span class="wrongset" style="text-align:left">2.5<br>+ 1.25</span>The 5 tenths is sitting over the 2 tenths' neighbour. Wrong!</div><div><b>✓ Lined up</b><span class="wrongset">2.50<br>+ 1.25</span>Add a <b>0</b> so both have hundredths: 2.5 = 2.50.</div></div>`),
+      `<div class="cmp"><div><b>✗ Not lined up</b><span class="wrongset" style="text-align:left">2.5<br>+ 1.25</span>The 5 tenths ends up over the 2 hundredths, so the wrong places get added.</div><div><b>✓ Lined up</b><span class="wrongset">2.50<br>+ 1.25</span>Add a <b>0</b> so both have hundredths: 2.5 = 2.50.</div></div>`),
     rem: remember(`<b>Point under point.</b> Fill empty places with zeros so the numbers are the same length.`, ['Decimal point', 'Line up', 'Place value']),
     test: [mc('Which one is set up correctly for 3.4 + 1.25?', [setRight('&nbsp;3.4', '1.25').replace('&nbsp;3.4', '3.4&nbsp;'), setRight('3.40', '1.25'), setRight('34', '125')], 1, 'The decimal points line up, and 3.4 = <b>3.40</b>, so the tenths and hundredths match up.', ['The 4 tenths isn\'t lined up with the 2 tenths. Line up the points!', '', 'Don\'t drop the decimal points! 3.4 isn\'t 34.']),
       mc('What can you write so 6.3 has hundredths too?', ['6.03', '6.30', '63.0'], 1, '6.3 = <b>6.30</b>. A zero at the end doesn\'t change the value.', ['That moves the 3 to the hundredths place, so it\'s a different number!', '', 'That moves the decimal point. It\'s ten times bigger!'])] },
