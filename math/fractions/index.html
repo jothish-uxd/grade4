@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing and Ordering Fractions · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}.bfeed p+p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.art{display:block;width:100%;height:auto}
+.art.bar{max-width:460px}.choice .art.pie{max-width:72px}.art.line{max-width:560px}.art.pie{max-width:130px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:700;margin:0 2px}
+.frac span:first-child{border-bottom:2.5px solid currentColor;padding:0 4px 3px}.frac span:last-child{padding:3px 4px 0}
+.big .frac{font-size:34px}
+/* compare tool */
+.cmpbox{display:grid;grid-template-columns:auto auto auto;gap:14px 26px;align-items:center;justify-content:start}
+.picker{display:grid;grid-template-columns:auto auto;gap:6px 10px;align-items:center}
+.picker .frac{font:700 36px var(--head-font);grid-row:span 2}
+.picker .steps{display:flex;gap:6px}
+.picker .steps .btn{padding:3px 12px}
+.picker small{display:inline-block;min-width:64px;font:600 12px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sign{font:800 54px var(--head-font);color:var(--purple);min-width:60px;text-align:center}
+.strips{display:grid;gap:8px;margin-top:12px}
+.verdict{font:600 20px var(--head-font);margin:8px 0 0}
+/* sign answer */
+.signq{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.signq .frac{font:700 38px var(--head-font)}
+.signbtns{display:flex;gap:8px}
+.sbtn{font:800 32px var(--head-font);width:64px;height:58px;border:3px solid var(--purple-line);border-radius:14px;background:#fff;cursor:pointer;color:var(--ink)}
+.sbtn:hover:not([disabled]){border-color:var(--purple)}
+.sbtn.right{border-color:var(--ok);background:var(--okbg)}.sbtn.wrong{border-color:var(--no);background:var(--nobg)}
+.tin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tin input{width:84px;font:700 28px ui-monospace,"SF Mono",Menlo,monospace;text-align:center;border:3px solid var(--purple-line);border-radius:12px;padding:3px}
+.tin input:focus{outline:none;border-color:var(--purple)}
+/* ordering */
+.slots{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.slot{min-width:72px;min-height:80px;border:3px dashed var(--purple-line);border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 28px var(--head-font)}
+.slot.filled{border-style:solid;border-color:#a9d8b8;background:var(--okbg)}
+.lt{font:800 26px var(--head-font);color:var(--muted)}
+.ocards{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ocard{font:700 28px var(--head-font);min-width:72px;min-height:80px;background:#fff;border:3px solid var(--purple-line);border-radius:14px;cursor:pointer;color:var(--ink)}
+.ocard:hover{border-color:var(--purple)}
+.ocard.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px;text-align:center}
+.cmp b{display:block;font:700 19px var(--head-font);margin-bottom:4px}
+.pies{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.pies figure{margin:0;text-align:center;font:600 16px var(--head-font)}
+@media (max-width:620px){.verdict{font-size:17px}.cmpbox{grid-template-columns:auto;justify-items:start}.sign{text-align:left}.prompt{font-size:19px}.signq .frac{font-size:32px}}
+</style>
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../../language-arts/">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Comparing Fractions</div>
+  <h1>Comparing and Ordering Fractions</h1>
+  <p class="lead">Which is bigger, ⅜ or ⅝? ⅓ or ⅕? Learn quick strategies to compare fractions, find equal fractions, and put fractions in order.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Comparing fractions lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: ordering and comparing fractions. See also <a href="../fractions-decimals/">Fractions and Decimals</a>.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
+const C1 = '#5a95d6', C2 = '#9b7fd1', INK = '#1f2a37', RED = '#c8553d';
+const fr = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = f => fr(f[0], f[1]);
+const val = f => f[0] / f[1];
+const cmp = (a, b) => Math.sign(a[0] * b[1] - b[0] * a[1]);      // exact
+const SIGN = { '-1': '<', '0': '=', '1': '>' };
+const NAME = { 1: 'whole', 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 7: 'sevenths', 8: 'eighths', 9: 'ninths', 10: 'tenths', 12: 'twelfths' };
+
+/* ---------- pictures ---------- */
+function stripSVG(f, o = {}) {
+  const [n, d] = f, W = 420, H = o.h || 40, P = 4, w = W / d; let parts = '';
+  for (let k = 0; k < d; k++) parts += `<rect x="${P + k * w}" y="${P}" width="${w}" height="${H}" fill="${k < n ? (o.col || C1) : '#fff'}" stroke="#2563a6" stroke-width="2"/>`;
+  const lab = `<text x="${P + W + 14}" y="${P + H / 2 + 8}" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="${INK}">${n}/${d}</text>`;
+  return `<svg class="art bar" viewBox="0 0 ${W + 2 * P + 70} ${H + 2 * P}" role="img" aria-label="${n} out of ${d} equal parts shaded">${parts}<rect x="${P}" y="${P}" width="${W}" height="${H}" fill="none" stroke="#2563a6" stroke-width="3"/>${o.label === false ? '' : lab}</svg>`;
+}
+function pieSVG(f, col = C1) {
+  const [n, d] = f, R = 54, c = 60; let s = '';
+  for (let k = 0; k < d; k++) { const a0 = -Math.PI / 2 + k * 2 * Math.PI / d, a1 = a0 + 2 * Math.PI / d, x0 = c + R * Math.cos(a0), y0 = c + R * Math.sin(a0), x1 = c + R * Math.cos(a1), y1 = c + R * Math.sin(a1);
+    s += d === 1 ? `<circle cx="${c}" cy="${c}" r="${R}" fill="${n ? col : '#fff'}" stroke="#2563a6" stroke-width="2"/>` : `<path d="M${c} ${c} L${x0} ${y0} A${R} ${R} 0 ${d === 2 ? 0 : 0} 1 ${x1} ${y1} Z" fill="${k < n ? col : '#fff'}" stroke="#2563a6" stroke-width="2"/>`; }
+  return `<svg class="art pie" viewBox="0 0 120 120" role="img" aria-label="A circle cut into ${d} equal parts with ${n} shaded">${s}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#2563a6" stroke-width="3"/></svg>`;
+}
+function lineSVG(d, marks = []) {       // 0..1 cut into d, marks: [{f, col, label}]
+  const X0 = 30, X1 = 530, X = v => X0 + (X1 - X0) * v; let t = '';
+  for (let k = 0; k <= d; k++) t += `<line x1="${X(k / d)}" y1="56" x2="${X(k / d)}" y2="74" stroke="${INK}" stroke-width="${k === 0 || k === d ? 3 : 2}"/>`;
+  t += `<text x="${X0}" y="98" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="${INK}">0</text><text x="${X1}" y="98" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="${INK}">1</text>`;
+  t += `<line x1="${X(.5)}" y1="50" x2="${X(.5)}" y2="80" stroke="#b7cfe9" stroke-width="2" stroke-dasharray="3 3"/><text x="${X(.5)}" y="98" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" fill="#6b7b8f">½</text>`;
+  const m = marks.map(({ f, col = RED, label = true }) => { const x = X(val(f)); return `<path d="M${x} 52 l-8 -14 h16 z" fill="${col}"/>${label ? `<text x="${x}" y="30" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="17" fill="${col}">${f[0]}/${f[1]}</text>` : ''}`; }).join('');
+  return `<svg class="art line" viewBox="0 0 560 106" role="img" aria-label="A number line from 0 to 1 in ${d} equal parts"><line x1="${X0}" y1="65" x2="${X1}" y2="65" stroke="${INK}" stroke-width="3"/>${t}${m}</svg>`;
+}
+
+/* ---------- explaining a comparison ---------- */
+function explain(a, b) {
+  const c = cmp(a, b), big = c > 0 ? a : b, small = c > 0 ? b : a;
+  if (c === 0) { const [s, g] = a[1] < b[1] ? [a, b] : [b, a], k = g[1] / s[1]; return k === 1 ? `They're the <b>same fraction</b>, so they're equal!` : Number.isInteger(k) ? `They're <b>equal</b>! ${F(s)} × ${fr(k, k)} = ${F(g)}.` : `They're <b>equal</b>! Both are the same amount: ${F(a)} = ${F(b)}.`; }
+  if (a[1] === b[1]) return `Same-size pieces (${NAME[a[1]] || a[1] + 'ths'}), so compare the tops: ${big[0]} pieces is more than ${small[0]}. ${F(big)} is greater.`;
+  if (a[0] === b[0]) return `Same number of pieces (${a[0]}). The whole cut into ${big[1]} parts has <b>bigger</b> pieces than one cut into ${small[1]} parts, so ${F(big)} is greater.`;
+  const side = f => Math.sign(2 * f[0] - f[1]);
+  if (side(a) !== side(b) && side(a) && side(b)) return `Compare with ½: ${F(big)} is <b>more</b> than half, but ${F(small)} is <b>less</b> than half. So ${F(big)} is greater.`;
+  const L = lcm(a[1], b[1]);
+  return `Change them to the same-size pieces (${L}): ${F(a)} = ${fr(a[0] * L / a[1], L)} and ${F(b)} = ${fr(b[0] * L / b[1], L)}. So ${F(big)} is greater.`;
+}
+
+/* ---------- compare tool ---------- */
+let nav = null;
+function makeTool(host, o = {}) {
+  const st = { a: o.a || [3, 8], b: o.b || [5, 8] };
+  const picker = (k, f, col) => `<div class="picker"><span class="frac" style="color:${col}"><span>${f[0]}</span><span>${f[1]}</span></span>
+    <span class="steps"><small>Top</small><button class="btn" data-p="${k}0-" aria-label="Top number down">−</button><button class="btn" data-p="${k}0+" aria-label="Top number up">+</button></span>
+    <span class="steps"><small>Bottom</small><button class="btn" data-p="${k}1-" aria-label="Bottom number down">−</button><button class="btn" data-p="${k}1+" aria-label="Bottom number up">+</button></span></div>`;
+  const draw = () => { const c = cmp(st.a, st.b);
+    host.innerHTML = `<div class="cmpbox">${picker('a', st.a, C1)}<span class="sign" aria-hidden="true">${SIGN[c]}</span>${picker('b', st.b, '#6b4fa0')}</div>
+      <div class="strips">${stripSVG(st.a, { col: C1 })}${stripSVG(st.b, { col: C2 })}</div>
+      <p class="verdict" aria-live="polite">${F(st.a)} ${SIGN[c]} ${F(st.b)}. ${explain(st.a, st.b)}</p>`; nav && nav.refresh(); };
+  host.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const [k, i, s] = [b.dataset.p[0], +b.dataset.p[1], b.dataset.p[2]], f = st[k];
+    f[i] += s === '+' ? 1 : -1; f[1] = Math.max(1, Math.min(12, f[1])); f[0] = Math.max(0, Math.min(f[1], f[0])); draw(); });
+  draw();
+}
+
+/* ---------- lesson pieces ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What to know</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, wds = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${wds.length ? `<ul class="vocab">${wds.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const L = 'ABCD';
+const mc = (q, choices, a, why, hints, art) => ({ type: 'mc', q, choices, a, why, hints, art });
+const signQ = (a, b, hint, art) => ({ type: 'sign', a, b, hint, art });
+const orderQ = fs => ({ type: 'order', fs });
+
+const SLIDES = [
+  { tag: 'What fractions mean', q: 'What does a fraction tell you?', tool: { a: [3, 8], b: [5, 8] },
+    body: ans(`A fraction has two numbers. The <mark>bottom</mark> number (denominator) tells how many <mark>equal parts</mark> the whole is cut into. The <mark>top</mark> number (numerator) tells how many parts you <mark>have</mark>.`, `<p>${fr(3, 8)} means the whole is cut into 8 equal parts, and you have 3 of them. To compare fractions fairly, the wholes must be the <b>same size</b>. Change the fractions below and watch the bars.</p>`),
+    rem: remember(`<b>Bottom</b> = how many parts in the whole. <b>Top</b> = how many parts you have.`, ['Numerator (top)', 'Denominator (bottom)', 'Equal parts']),
+    test: [mc('Which picture shows ' + fr(3, 5) + '?', [pieSVG([3, 8]), pieSVG([3, 5]), pieSVG([2, 5])], 1, '5 equal parts in the whole, and <b>3</b> of them shaded.', ['Count the parts in the whole. The bottom number says there should be 5.', '', 'It has 5 parts, but count the shaded ones: you need 3.']),
+      mc('In ' + fr(2, 6) + ', what does the 6 mean?', ['You have 6 parts', 'The whole is cut into 6 equal parts', 'There are 6 wholes'], 1, 'The bottom number is the <b>number of equal parts</b> in one whole.', ['The top number tells how many you have. Here that\'s 2.', '', 'There\'s just one whole here, cut into parts.'])] },
+  { tag: 'Same bottom', q: 'Same denominator: compare the tops',
+    body: ans(`When the <mark>bottom numbers are the same</mark>, the pieces are the same size. The fraction with <mark>more pieces</mark> (the bigger top) is greater.`, `<div class="strips">${stripSVG([3, 8])}${stripSVG([5, 8], { col: C2 })}</div><p>${fr(3, 8)} < ${fr(5, 8)}, because 3 eighths is less than 5 eighths. The symbol <b>&lt;</b> means "is less than." The open mouth always faces the bigger number!</p>`),
+    rem: remember(`Same bottom → <b>bigger top wins</b>.`, ['Less than <', 'Greater than >', 'Equal =']),
+    test: [signQ([3, 8], [5, 8], 'Same-size pieces. Who has more pieces?'), signQ([7, 10], [4, 10], 'Both are tenths. Compare the tops.'), signQ([2, 6], [2, 6], 'Look closely at both fractions!')] },
+  { tag: 'Same top', q: 'Same numerator: compare the pieces',
+    body: ans(`When the <mark>top numbers are the same</mark>, look at the size of the pieces. A <mark>bigger bottom number</mark> means the whole is cut into more parts, so each piece is <mark>smaller</mark>.`, `<div class="pies"><figure>${pieSVG([1, 3])}${fr(1, 3)}</figure><figure>${pieSVG([1, 5], C2)}${fr(1, 5)}</figure><figure>${pieSVG([1, 8], '#e8b83a')}${fr(1, 8)}</figure></div><p>Sharing a pizza with 3 people gives bigger slices than sharing it with 8 people! So ${fr(1, 3)} > ${fr(1, 5)} > ${fr(1, 8)}.</p>`),
+    rem: remember(`Same top → <b>smaller bottom wins</b> (bigger pieces).`, ['Unit fraction', 'Bigger pieces']),
+    test: [signQ([1, 3], [1, 5], 'Same number of pieces. Which whole is cut into bigger pieces?'), signQ([3, 10], [3, 4], 'Both have 3 pieces. Are tenths or fourths bigger?'), mc('Which fraction is the <b>greatest</b>?', [fr(1, 2), fr(1, 6), fr(1, 10)], 0, fr(1, 2) + ' has the biggest pieces: the whole is only cut in 2!', ['', 'Sixths are small pieces. Is there a bigger one?', 'Tenths are tiny pieces!'])] },
+  { tag: 'Benchmark ½', q: 'Compare with one half',
+    body: ans(`A quick trick: decide if each fraction is <mark>more or less than ½</mark>. A fraction is exactly half when the top is <mark>half of the bottom</mark>.`, `<div class="cmp"><div><b>${fr(3, 8)}</b>Half of 8 is 4. 3 is less than 4 → <b>less than ½</b></div><div><b>${fr(4, 8)}</b>4 is half of 8 → <b>exactly ½</b></div><div><b>${fr(4, 6)}</b>Half of 6 is 3. 4 is more than 3 → <b>more than ½</b></div></div><p>So ${fr(3, 8)} < ${fr(4, 6)}, because one is under half and one is over!</p>`),
+    rem: remember(`Double the top. If it's <b>bigger</b> than the bottom, the fraction is more than ½.`, ['Benchmark', 'One half', 'More than', 'Less than']),
+    test: [mc('Is ' + fr(2, 5) + ' more or less than ½?', ['More than ½', 'Exactly ½', 'Less than ½'], 2, 'Half of 5 is 2½. 2 is less than 2½, so ' + fr(2, 5) + ' is <b>less than ½</b>.', ['Half of 5 is 2½. Is 2 more than that?', 'Exactly half would need the top to be 2½.', '']),
+      mc('Is ' + fr(5, 8) + ' more or less than ½?', ['More than ½', 'Exactly ½', 'Less than ½'], 0, 'Half of 8 is 4. 5 is more than 4, so ' + fr(5, 8) + ' is <b>more than ½</b>.', ['', 'Exactly half of 8 would be 4 eighths.', 'Half of 8 is 4. Is 5 less than 4?']),
+      signQ([3, 7], [5, 9], 'Is each one more or less than ½?')] },
+  { tag: 'Close to 0 or 1', q: 'Close to 0 or close to 1?',
+    body: ans(`A fraction with a <mark>tiny top</mark> is close to 0. A fraction where the top is <mark>almost the bottom</mark> is close to 1 whole.`, `${lineSVG(8, [{ f: [1, 8] }, { f: [7, 8], col: '#6b4fa0' }])}<p>${fr(7, 8)} is just 1 piece away from a whole. ${fr(1, 8)} is just 1 piece away from nothing. When the top equals the bottom, like ${fr(5, 5)}, it's <b>exactly 1 whole</b>.</p>`),
+    rem: remember(`How many pieces are <b>missing</b> from a whole? Fewer missing (and bigger pieces) means closer to 1.`, ['Close to 0', 'Close to 1', 'One whole']),
+    test: [mc('Which fraction is closest to <b>1 whole</b>?', [fr(1, 4), fr(5, 10), fr(9, 10)], 2, fr(9, 10) + ' is only 1 tenth away from a whole.', [fr(1, 4) + ' is close to 0.', fr(5, 10) + ' is exactly half.', '']),
+      mc('Which fraction is equal to 1 whole?', [fr(6, 6), fr(1, 6), fr(6, 1)], 0, 'When the top and bottom match, you have <b>all</b> the pieces: ' + fr(6, 6) + ' = 1.', ['', 'That\'s just one small piece.', fr(6, 1) + ' would be 6 wholes!']),
+      signQ([7, 8], [5, 6], 'Each is 1 piece away from a whole. Which missing piece is smaller?')] },
+  { tag: 'Equal fractions', q: 'Equivalent fractions',
+    body: ans(`Different fractions can name the <mark>same amount</mark>. These are called <mark>equivalent fractions</mark>.`, `<div class="strips">${stripSVG([1, 2])}${stripSVG([2, 4])}${stripSVG([3, 6])}${stripSVG([4, 8])}</div><p>All four bars are shaded the same length: ${fr(1, 2)} = ${fr(2, 4)} = ${fr(3, 6)} = ${fr(4, 8)}. To make an equivalent fraction, <b>multiply the top and bottom by the same number</b>.</p>`),
+    rem: remember(`${fr(1, 3)} × ${fr(2, 2)} = ${fr(2, 6)}. Multiplying top <b>and</b> bottom by the same number keeps the amount the same.`, ['Equivalent', 'Same amount', 'Multiply top and bottom']),
+    test: [{ type: 'num', q: `${fr(1, 2)} = ${fr('?', 8)}`, ans: 4, why: `${fr(1, 2)} = ${fr(4, 8)}. Half of 8 is 4.`, hint: 'The bottom went from 2 to 8 (× 4). Do the same to the top.' },
+      { type: 'num', q: `${fr(2, 3)} = ${fr('?', 6)}`, ans: 4, why: `${fr(2, 3)} = ${fr(4, 6)} (× 2 on top and bottom).`, hint: 'The bottom went from 3 to 6 (× 2). Do the same to the top.' },
+      mc('Which fraction is equivalent to ' + fr(3, 4) + '?', [fr(3, 8), fr(6, 8), fr(4, 3)], 1, fr(3, 4) + ' × ' + fr(2, 2) + ' = ' + fr(6, 8) + '.', ['Only the bottom changed. You have to multiply both!', '', 'That flips the fraction. It\'s more than 1!'])] },
+  { tag: 'Number line', q: 'Fractions on a number line',
+    body: ans(`On a number line, fractions further to the <mark>right</mark> are <mark>greater</mark>.`, `${lineSVG(4, [{ f: [1, 4] }, { f: [3, 4], col: '#6b4fa0' }])}<p>${fr(3, 4)} is to the right of ${fr(1, 4)}, so ${fr(3, 4)} > ${fr(1, 4)}. Each tick is one fourth.</p>`),
+    rem: remember(`Further right = greater. The line from 0 to 1 is cut into as many parts as the <b>bottom</b> number.`, ['Number line', 'Right = greater']),
+    test: [mc('The arrow points to which fraction?', [fr(2, 6), fr(4, 6), fr(5, 6)], 1, 'The line is cut into 6 parts. The arrow is on the 4th tick: ' + fr(4, 6) + '.', ['Count the ticks from 0 again.', '', 'Count the ticks from 0 again.'], () => lineSVG(6, [{ f: [4, 6], label: false }])),
+      mc('Which is greater, the red arrow or the purple arrow?', ['Red: ' + fr(2, 5), 'Purple: ' + fr(3, 10)], 0, fr(2, 5) + ' = ' + fr(4, 10) + ', which is to the right of ' + fr(3, 10) + '.', ['', 'Which arrow is further to the right?'], () => lineSVG(10, [{ f: [2, 5] }, { f: [3, 10], col: '#6b4fa0' }]))] },
+  { tag: 'Ordering', q: 'Put fractions in order',
+    body: ans(`To order fractions, <mark>compare two at a time</mark> using your strategies: same bottom, same top, compare to ½, or make equal-size pieces.`, `<p>Order ${fr(1, 2)}, ${fr(1, 8)} and ${fr(3, 4)}: ${fr(1, 8)} is close to 0, ${fr(1, 2)} is half, and ${fr(3, 4)} is more than half. So: <b>${fr(1, 8)} < ${fr(1, 2)} < ${fr(3, 4)}</b>.</p>`),
+    rem: remember(`Find the <b>smallest</b> first, then the next smallest. "Least to greatest" means smallest first.`, ['Least to greatest', 'Greatest to least']),
+    test: [orderQ([[3, 5], [1, 5], [4, 5]]), orderQ([[1, 3], [1, 10], [1, 2]]), orderQ([[3, 4], [1, 6], [1, 2]])] },
+  { tag: 'Compare challenge', q: 'Compare challenge', kind: 'cmp',
+    body: ans(`Choose <b>&lt;</b>, <b>=</b> or <b>&gt;</b> for each pair. <b>10 points</b> on a first try, 5 on a second. After each one you'll see the bars.`) },
+  { tag: 'Order challenge', q: 'Order challenge', kind: 'ord',
+    body: ans(`Tap the fractions from <b>least to greatest</b>. <b>10 points</b> for a perfect order, 5 if you needed a retry.`) },
+];
+
+/* ---------- widgets used by questions ---------- */
+const signHTML = (a, b) => `<div class="signq">${F(a)}<span class="signbtns" role="group" aria-label="Choose less than, equal or greater than">${['<', '=', '>'].map(s => `<button class="sbtn" data-s="${s}" aria-label="${{ '<': 'less than', '=': 'equal to', '>': 'greater than' }[s]}">${s.replace('<', '&lt;').replace('>', '&gt;')}</button>`).join('')}</span>${F(b)}</div>`;
+const choicesHTML = x => `<ul class="choices" role="list">${x.choices.map((c, j) => `<li><button class="choice" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>`;
+const numBox = () => `<div class="tin"><input inputmode="numeric" maxlength="3" aria-label="Missing number"><button class="btn primary" data-check>Check</button></div>`;
+function makeOrder(host, fs, o) {      // tap from least to greatest
+  const sorted = [...fs].sort((a, b) => cmp(a, b)), st = { placed: [], misses: 0, order: shuffle(fs.map((_, i) => i)) };
+  const draw = (msg = `<p>Tap the <b>smallest</b> fraction first.</p>`, kind = '') => { const left = st.order.filter(i => !st.placed.includes(i)), done = !left.length;
+    host.innerHTML = `<div class="slots">${sorted.map((_, k) => `${k ? '<span class="lt">&lt;</span>' : ''}<span class="slot${k < st.placed.length ? ' filled' : ''}">${k < st.placed.length ? F(fs[st.placed[k]]) : ''}</span>`).join('')}</div>
+      ${done ? `<div class="strips">${sorted.map((f, k) => stripSVG(f, { col: [C1, C2, '#e8b83a', '#5fae6b'][k % 4], h: 30 })).join('')}</div>` : `<div class="ocards">${left.map(i => `<button class="ocard" data-o="${i}">${F(fs[i])}</button>`).join('')}</div>`}
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div>${o.extra ? o.extra(done) : ''}`; nav && nav.refresh(); };
+  host.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; const i = +b.dataset.o, want = sorted[st.placed.length];
+    if (cmp(fs[i], want) === 0) { st.placed.push(i); if (st.placed.length === fs.length) { o.onDone && o.onDone(st.misses === 0); return draw(`<p><b>In order!</b> ✓ ${st.placed.map(k => F(fs[k])).join(' &lt; ')}. The bars show it too.</p>`, 'ok'); } return draw(`<p>Yes! ✓ Now tap the next smallest.</p>`, 'ok'); }
+    st.misses++; b.classList.add('miss'); setTimeout(() => b.classList.remove('miss'), 350);
+    const fb = host.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = `<p>Not yet: ${F(fs[i])} isn't the smallest one left. ${explain(fs[i], want)}</p>`; nav && nav.refresh(); });
+  draw();
+}
+
+/* ---------- question set ---------- */
+function makeSet(el, qs, onDone) {
+  const st = { i: 0, clean: true, done: false, tries: 0 };
+  const draw = () => { const x = qs[st.i]; st.tries = 0;
+    const head = `<div class="board"><span class="ttab">Test your knowledge!</span>${qs.length > 1 ? `<p class="qcount">Question ${st.i + 1} of ${qs.length}</p>` : ''}`;
+    if (x.type === 'order') { el.innerHTML = `${head}<p class="prompt">Put these in order from <b>least to greatest</b>.</p><div data-ord></div></div>`;
+      makeOrder(el.querySelector('[data-ord]'), x.fs, { onDone: clean => { if (!clean) st.clean = false; finish(); }, extra: d => d && st.i < qs.length - 1 ? '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>' : d && qs.length > 1 ? '<p style="margin:8px 0 0"><b>All done!</b> Great job.</p>' : '' });
+      return nav && nav.refresh(); }
+    const body = x.type === 'mc' ? choicesHTML(x) : x.type === 'sign' ? signHTML(x.a, x.b) : numBox();
+    el.innerHTML = `${head}<p class="prompt">${x.type === 'sign' ? 'Which sign makes this true?' : x.q}</p>${x.art ? `<div>${x.art()}</div>` : ''}${body}<div data-after></div>
+      <div class="bfeed" aria-live="polite"><p>${x.type === 'num' ? 'Type the missing number, then press Check.' : 'Tap your answer.'}</p></div></div>`;
+    nav && nav.refresh(); };
+  const finish = () => { if (st.i === qs.length - 1 && !st.done) { st.done = true; onDone && onDone(st.clean); } };
+  const ok = msg => { const last = st.i === qs.length - 1, fb = el.querySelector('.bfeed'); fb.className = 'bfeed ok';
+    fb.innerHTML = `<p><b>Yes!</b> ✓ ${msg}</p>${last ? (qs.length > 1 ? '<p><b>All done!</b> Great job.</p>' : '') : '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>'}`;
+    el.querySelectorAll('input,.choice,[data-check],.sbtn').forEach(b => b.disabled = true); finish(); nav && nav.refresh(); };
+  const bad = msg => { st.clean = false; st.tries++; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = msg; nav && nav.refresh(); };
+  const check = () => { const x = qs[st.i], v = el.querySelector('.tin input').value.trim();
+    if (!/^\d+$/.test(v)) return bad('<p>Type a number in the box.</p>'); if (+v === x.ans) return ok(x.why);
+    bad(st.tries >= 1 ? `<p>Not quite. Here's how: ${x.why}</p><p>Type it in to keep going.</p>` : `<p>Not quite. ${x.hint}</p>`); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-nextq]')) { st.i++; return draw(); }
+    if (e.target.closest('[data-check]')) return check();
+    const x = qs[st.i], s = e.target.closest('.sbtn');
+    if (s && !s.disabled) { const want = SIGN[cmp(x.a, x.b)];
+      if (s.dataset.s === want) { s.classList.add('right'); el.querySelector('[data-after]').innerHTML = `<div class="strips">${stripSVG(x.a, { h: 30 })}${stripSVG(x.b, { col: C2, h: 30 })}</div>`; return ok(explain(x.a, x.b)); }
+      s.classList.add('wrong'); s.disabled = true; return bad(`<p>Not quite. ${st.tries >= 1 ? explain(x.a, x.b) : x.hint}</p>`); }
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return; const j = +b.dataset.c;
+    if (j === x.a) { b.classList.add('right'); ok(x.why); } else { b.classList.add('wrong'); b.disabled = true; bad(`<p>Not quite. ${x.hints[j] || 'Try again!'}</p>`); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  draw();
+}
+
+/* ---------- challenges ---------- */
+const DENS = [2, 3, 4, 5, 6, 8, 10, 12];
+const randF = (dens = DENS) => { const d = pick(dens); return [ri(1, d - 1), d]; };
+function pairFor(level) {
+  const kind = level < 3 ? pick(['sameD', 'sameN']) : level < 6 ? pick(['sameD', 'sameN', 'half', 'equal']) : pick(['sameD', 'sameN', 'half', 'equal', 'any', 'any']);
+  if (kind === 'sameD') { const d = pick(DENS.filter(x => x > 2)); let a, b; do { a = ri(1, d - 1); b = ri(1, d - 1); } while (a === b); return [[a, d], [b, d]]; }
+  if (kind === 'sameN') { let d1, d2; do { d1 = pick(DENS); d2 = pick(DENS); } while (d1 === d2); const n = ri(1, Math.min(d1, d2) - 1); return [[n, d1], [n, d2]]; }
+  if (kind === 'equal') { const f = randF([2, 3, 4, 5]), k = pick([2, 3]); const g = [f[0] * k, f[1] * k]; return Math.random() < .5 ? [f, g] : [g, f]; }
+  if (kind === 'half') { let a, b; do { a = randF(); b = randF(); } while (!((2 * a[0] - a[1]) * (2 * b[0] - b[1]) < 0) || a[1] === b[1]); return [a, b]; }
+  let a, b; do { a = randF(); b = randF(); } while (cmp(a, b) === 0 || a[1] === b[1]); return [a, b];
+}
+function makeCmp(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, n: 0, p: null };
+  const next = (msg, kind = '') => { st.n++; st.tries = 0; st.p = pairFor(st.n);
+    el.innerHTML = `<div class="board"><span class="ttab">Compare</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">Which sign makes this true?</p>${signHTML(...st.p)}<div class="row"><button class="btn" data-cskip>Skip</button></div><div data-after></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || '<p>Tap &lt;, = or &gt;.</p>'}</div></div>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-cskip]') || e.target.closest('[data-cnext]')) return next();
+    const s = e.target.closest('.sbtn'); if (!s || s.disabled) return; const [a, b] = st.p, want = SIGN[cmp(a, b)], fb = el.querySelector('.bfeed');
+    if (s.dataset.s === want) { const got = st.tries === 0 ? 10 : st.tries === 1 ? 5 : 0; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      s.classList.add('right'); el.querySelectorAll('.sbtn').forEach(x => x.disabled = true);
+      el.querySelector('[data-after]').innerHTML = `<div class="strips">${stripSVG(a, { h: 30 })}${stripSVG(b, { col: C2, h: 30 })}</div>`;
+      el.querySelector('.points').textContent = `⭐ ${st.points} points`;
+      fb.className = 'bfeed ok'; fb.innerHTML = `<p>${got ? `<b>+${got}!</b> ` : ''}✓ ${explain(a, b)}</p><div class="row"><button class="btn primary" data-cnext>Next pair →</button></div>`; return nav && nav.refresh(); }
+    st.tries++; st.streak = 0; s.classList.add('wrong'); s.disabled = true; fb.className = 'bfeed no';
+    fb.innerHTML = `<p>Not quite. ${st.tries >= 2 ? explain(a, b) : a[1] === b[1] ? 'Same bottom: compare the tops.' : a[0] === b[0] ? 'Same top: which has bigger pieces?' : 'Try comparing each one to ½, or make the pieces the same size.'}</p>`; nav && nav.refresh();
+  });
+  next(); return st;
+}
+function makeOrd(el, onPoint) {
+  const st = { points: 0, n: 0 };
+  const next = () => { st.n++; const k = st.n < 3 ? 3 : 4, same = st.n % 3 === 1; const fs = [];
+    const d = pick([5, 6, 8, 10, 12]);
+    while (fs.length < k) { const f = same ? [ri(1, d - 1), d] : st.n % 3 === 2 ? [1, pick(DENS)] : randF(); if (!fs.some(g => cmp(f, g) === 0)) fs.push(f); }
+    el.innerHTML = `<div class="board"><span class="ttab">Order</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>Round ${st.n}</span></div><p class="prompt">Tap from <b>least to greatest</b>.</p><div data-ord></div></div>`;
+    makeOrder(el.querySelector('[data-ord]'), fs, { onDone: clean => { const got = clean ? 10 : 5; st.points += got; onPoint(); el.querySelector('.points').textContent = `⭐ ${st.points} points`; },
+      extra: d => d ? '<div class="row"><button class="btn primary" data-onext>Next round →</button></div>' : '<div class="row"><button class="btn" data-onext>Skip</button></div>' });
+    nav && nav.refresh(); };
+  el.addEventListener('click', e => { if (e.target.closest('[data-onext]')) next(); });
+  next(); return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Math</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.body}${s.tool ? `<div class="board"><span class="ttab">Try it!</span><div id="x${i}"></div></div>` : ''}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let cmpC = null, ordC = null;
+const lessonsN = SLIDES.filter(s => s.test).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${(cmpC ? cmpC.points : 0) + (ordC ? ordC.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  if (s.tool) makeTool(document.getElementById('x' + i), s.tool);
+  const el = document.getElementById('t' + i);
+  if (s.test) makeSet(el, s.test, clean => { done[i] = clean ? 'first' : 'done'; score(); });
+  if (s.kind === 'cmp') cmpC = makeCmp(el, score);
+  if (s.kind === 'ord') ordC = makeOrd(el, score);
+});
+const m0 = START_HASH.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
