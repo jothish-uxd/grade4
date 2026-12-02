@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Elements · Language Arts · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.story{background:#fffdf6;border:2px solid #eadfbf;border-radius:18px;padding:14px 18px;margin:0 0 14px}
+.story .shead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.story h3{margin:0;font:700 22px var(--head-font)}
+.story p{font-size:19px;line-height:1.6;margin:10px 0 0}
+details.story>summary{cursor:pointer;font:600 18px var(--head-font);color:var(--purple)}
+details.story[open]>summary{margin-bottom:4px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.quote{display:block;font:700 22px var(--body-font);background:var(--purple-bg);border-radius:12px;padding:10px 14px;margin:6px 0 0}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+/* plot mountain */
+.mountain{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:16px;align-items:start}
+.mountain svg{width:100%;height:auto}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.slots li{border:2px dashed var(--purple-line);border-radius:12px;padding:6px 10px;min-height:48px}
+.slots li b{display:block;font:700 13px var(--head-font);text-transform:uppercase;letter-spacing:.05em;color:var(--purple)}
+.slots li.filled{border-style:solid;background:var(--okbg);border-color:#a9d8b8}
+.slots li.next{border-color:var(--purple);background:var(--purple-bg)}
+.cards{display:grid;gap:8px;margin-top:12px}
+.ecard{text-align:left;font:600 18px var(--body-font);color:var(--ink);background:#fff;border:2.5px solid #d6cfe6;border-radius:14px;padding:10px 14px;cursor:pointer}
+.ecard:hover{border-color:var(--purple)}
+.ecard.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.devices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.dev{font:700 18px var(--head-font);border:3px solid var(--purple-line);background:#fff;border-radius:14px;padding:12px 8px;cursor:pointer;color:var(--ink)}
+.dev small{display:block;font:400 13px var(--body-font);color:var(--muted)}
+.dev:hover{border-color:var(--purple)}
+.dev.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
+.dev.hit{border-color:var(--ok);background:var(--okbg)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.types div{background:var(--purple-bg);border-radius:14px;padding:10px 12px}
+.types b{display:block;font:700 17px var(--head-font)}
+@media (max-width:620px){.mountain{grid-template-columns:1fr}.devices,.types{grid-template-columns:1fr 1fr}.story p{font-size:17px}.ecard{font-size:16px;padding:8px 12px}.slots li{min-height:40px;font-size:15px}.prompt{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../../math/">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../" aria-current="page">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Language Arts</a> › Story Elements</div>
+  <h1>Story Elements</h1>
+  <p class="lead">Every story is built from the same parts: characters, a setting, a plot, a problem and a lesson. Read a story, find its parts, then spot the tricks authors use to make writing come alive.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Story elements lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 English Language Arts curriculum: story elements, plot and literary devices. Both stories were written for the Learning Hub.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+/* ---------- stories ---------- */
+const STORIES = {
+  kite: { title: 'The Runaway Kite', paras: [
+    `On a windy Saturday morning in October, Leo carried his brand-new red kite to Bear Creek Park. His little sister Ana skipped beside him. Leo let out the string, and the kite climbed higher and higher.`,
+    `Then a gust of wind howled through the park. <i>Whoosh!</i> The string ripped out of Leo's hands, and the kite crashed into the top of a tall cedar tree.`,
+    `Leo jumped. He threw his jacket. He even tried climbing, but the branches were too high. The old tree held the kite in its arms and would not let go. Leo's eyes filled with tears. "I'll never get it back," he said.`,
+    `"Look!" said Ana, pointing. Their neighbour, Mr. Singh, was picking apples over his fence with a long pole. Leo felt shy, but he took a deep breath and walked over. "Excuse me, Mr. Singh. Could you please help us?"`,
+    `Mr. Singh smiled and reached up with his pole. Gently, he unhooked the kite, and it floated down like a red leaf.`,
+    `"Thank you!" said Leo. All afternoon, Leo and Ana flew the kite together, holding the string tight. Leo grinned. Asking for help hadn't been so scary after all.`] },
+  mila: { title: "Mila's Big Jump", paras: [
+    `It was a hot summer afternoon at the community pool. Mila's cousin Jay climbed the high diving board and jumped. <i>Splash!</i> "Your turn, Mila!" he called.`,
+    `Mila climbed the tall ladder one step at a time. At the top, she looked down. The water seemed a mile away, and her legs shook like jelly. She turned around and climbed back down, her cheeks burning.`,
+    `Her swim coach, Ms. Park, sat beside her. "You swim the whole pool every week," she said. "You're stronger than you think. Count to three, and go."`,
+    `Mila climbed up again. She took a breath. "One... two... three!" She jumped. <i>SPLASH!</i>`,
+    `She popped up out of the water, laughing. Jay cheered from the side of the pool.`,
+    `"Again!" Mila shouted, and she raced back to the ladder.`] },
+};
+const plain = h => h.replace(/<[^>]+>/g, '');
+const storyBox = (k, folded) => { const s = STORIES[k];
+  const body = `${s.paras.map(p => `<p>${p}</p>`).join('')}`;
+  const btn = `<button class="btn read" data-read="${k}" aria-label="Read ${s.title} aloud">🔊 Read aloud</button>`;
+  return folded ? `<details class="story"><summary>📖 Read "${s.title}" again</summary><div class="shead"><span></span>${btn}</div>${body}</details>`
+    : `<section class="story"><div class="shead"><h3>📖 ${s.title}</h3>${btn}</div>${body}</section>`; };
+
+/* ---------- plot events ---------- */
+const STAGES = [
+  ['Beginning', 'you meet the characters and the setting'],
+  ['Rising action', 'the problem starts and gets bigger'],
+  ['Climax', 'the most exciting moment, where things turn around'],
+  ['Falling action', 'things calm down after the climax'],
+  ['Ending', 'the problem is solved and the story wraps up']];
+const PLOTS = [
+  { title: 'The Runaway Kite', ev: ['Leo and Ana take a new red kite to Bear Creek Park on a windy Saturday.', 'A gust of wind rips the string away, and the kite gets stuck high in a cedar tree.', 'Leo feels shy, but he takes a deep breath and asks Mr. Singh for help.', "Mr. Singh's long pole gently unhooks the kite, and it floats down.", 'Leo and Ana fly the kite together all afternoon.'] },
+  { title: "Mila's Big Jump", ev: ['Mila and her cousin Jay are at the community pool on a hot summer afternoon.', 'Mila climbs the high diving board, gets scared and climbs back down.', 'Mila climbs up again, counts to three and jumps.', 'She pops up out of the water, laughing, as Jay cheers.', 'Mila shouts "Again!" and races back to the ladder.'] },
+  { title: 'The Little Salmon', ev: ['A little salmon named Coho lives in the ocean near BC.', 'Coho swims up the Fraser River, but a huge waterfall blocks the way.', 'With one mighty leap, Coho flies over the waterfall.', 'Tired but happy, Coho rests in a calm pool above the falls.', 'Coho reaches the quiet stream where it was born.'] },
+  { title: 'The Rainy Lemonade Stand', ev: ['Sam and Priya set up a lemonade stand on their street.', 'Dark clouds roll in, and rain chases all their customers away.', 'Priya has a big idea: switch to selling hot chocolate!', 'Neighbours with umbrellas line up for warm cups.', 'The friends count their money and plan their next stand.'] },
+];
+
+/* ---------- literary devices ---------- */
+const DEV = {
+  simile: { name: 'Simile', tip: 'compares using "like" or "as"' },
+  metaphor: { name: 'Metaphor', tip: 'says one thing IS another' },
+  person: { name: 'Personification', tip: 'gives a thing human actions' },
+  allit: { name: 'Alliteration', tip: 'repeats the same first sound' },
+  onom: { name: 'Onomatopoeia', tip: 'a word that sounds like the sound' },
+  hyper: { name: 'Hyperbole', tip: 'a huge exaggeration' },
+};
+const DEV_BANK = [
+  ['Her smile was as bright as the sun.', 'simile'], ['He ran like a cheetah to catch the bus.', 'simile'], ['The new snow was as soft as a pillow.', 'simile'], ['The puppy was as quiet as a mouse.', 'simile'],
+  ['The classroom was a zoo before the bell.', 'metaphor'], ['My brother is a night owl.', 'metaphor'], ['The stars were diamonds in the sky.', 'metaphor'], ['Her heart was a drum, beating fast.', 'metaphor'],
+  ['The wind whispered through the trees.', 'person'], ['The sun smiled down on the picnic.', 'person'], ['The old car coughed and groaned up the hill.', 'person'], ['The leaves danced in the breeze.', 'person'],
+  ['Silly Sally sells seashells.', 'allit'], ['Big brown bears bounce blue balls.', 'allit'], ['Peter picked purple plums.', 'allit'], ['Wild winds whipped the wet window.', 'allit'],
+  ['Buzz! A bee zoomed past my ear.', 'onom'], ['The door creaked open.', 'onom'], ['Splash! Maya jumped into the lake.', 'onom'], ['The bacon sizzled in the pan.', 'onom'],
+  ["I'm so hungry I could eat a horse.", 'hyper'], ['This backpack weighs a ton.', 'hyper'], ["I've told you a million times!", 'hyper'], ['We waited forever for the bus.', 'hyper'],
+];
+const devChoices = keys => keys.map(k => DEV[k].name);
+const devQ = (s, k, keys) => ({ q: `Which device is in this sentence?<span class="quote">"${s}"</span>`, choices: devChoices(keys), a: keys.indexOf(k),
+  why: `It's ${/^[AEIOU]/.test(DEV[k].name) ? 'an' : 'a'} <b>${DEV[k].name.toLowerCase()}</b>: it ${DEV[k].tip}.`,
+  hints: keys.map(j => j === k ? '' : `${/^[AEIOU]/.test(DEV[j].name) ? 'An' : 'A'} ${DEV[j].name.toLowerCase()} ${DEV[j].tip}. Does this sentence do that? Look again!`) });
+
+/* ---------- helpers ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What it is</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, words = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${words.length ? `<ul class="vocab">${words.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const L = 'ABCD';
+
+/* ---------- slides ---------- */
+const SLIDES = [
+  { tag: 'Characters', q: 'Who are the characters?', story: ['kite', false],
+    body: ans(`<mark>Characters</mark> are the people or animals a story is about. The <mark>main character</mark> is the one the story follows most.`, `<p>You learn about characters from what they <b>say</b>, what they <b>do</b> and how they <b>feel</b>. Words that describe a character, like brave, shy or kind, are called <b>character traits</b>.</p>`),
+    rem: remember(`Ask: <b>Who</b> is this story mostly about? That's the main character.`, ['Character', 'Main character', 'Character trait']),
+    test: { kind: 'set', title: 'Test your knowledge!', qs: [
+      { q: 'Who is the main character in "The Runaway Kite"?', choices: ['Ana', 'Leo', 'Mr. Singh', 'The kite'], a: 1, why: 'The story follows <b>Leo</b>: it\'s his kite, his problem and his choice to ask for help.', hints: ['Ana helps, but the story follows someone else more.', '', 'Mr. Singh only comes in near the end.', 'The kite is a thing, not who the story is about.'] },
+      { q: 'Leo felt shy, but he asked Mr. Singh for help anyway. Which character trait fits Leo here?', choices: ['Lazy', 'Mean', 'Brave', 'Bored'], a: 2, why: 'Doing something even when you feel shy or scared is <b>brave</b>.', hints: ['Leo tried lots of things, so he isn\'t lazy.', 'Leo is polite, not mean. He says "please."', '', 'Leo cares a lot about his kite, so he isn\'t bored.'] }] } },
+  { tag: 'Setting', q: 'What is the setting?', story: ['kite', true],
+    body: ans(`The <mark>setting</mark> is <mark>where</mark> and <mark>when</mark> a story happens.`, `<p>Where: a park, a school, a spaceship. When: the time of day, the season, the year, even long ago or in the future. Authors often tell you the setting in the very first sentence.</p>`),
+    rem: remember(`Setting = <b>where</b> + <b>when</b>.`, ['Setting', 'Where', 'When']),
+    test: { kind: 'set', title: 'Test your knowledge!', qs: [
+      { q: 'What is the setting of "The Runaway Kite"?', choices: ['At school on a rainy Monday', 'Bear Creek Park on a windy Saturday in October', 'At the beach on a summer night', "In Mr. Singh's kitchen"], a: 1, why: 'The first sentence says it: <b>"On a windy Saturday morning in October, Leo carried his kite to Bear Creek Park."</b>', hints: ['Look at the first sentence of the story. Is there a school?', '', "It's not summer and not at night. Check the first sentence.", "Mr. Singh is outside, picking apples over his fence."] },
+      { q: 'Which words tell you <b>when</b> the story happens?', choices: ['"a tall cedar tree"', '"his little sister Ana"', '"a Saturday morning in October"', '"a long pole"'], a: 2, why: '<b>Saturday morning</b> and <b>October</b> are times, so they tell you when.', hints: ['That tells you something about where, not when.', "That's a character.", '', "That's a thing in the story."] }] } },
+  { tag: 'Plot', q: 'What is the plot?', story: ['kite', true],
+    body: ans(`The <mark>plot</mark> is what happens in a story, in order: the <mark>beginning</mark>, <mark>middle</mark> and <mark>end</mark>.`, `<p>Many stories follow a <b>plot mountain</b>. You climb up as the problem gets bigger, reach the top at the most exciting part, then come back down to the ending.</p><ol>${STAGES.map(s => `<li><b>${s[0]}</b>: ${s[1]}</li>`).join('')}</ol>`),
+    rem: remember(`Climb the mountain: <b>beginning</b> → <b>rising action</b> → <b>climax</b> (the top!) → <b>falling action</b> → <b>ending</b>.`, ['Plot', 'Rising action', 'Climax', 'Falling action', 'Resolution']),
+    test: { kind: 'order', title: 'Build the plot mountain!', plot: 0 } },
+  { tag: 'Conflict', q: 'What is the conflict?', story: ['kite', true],
+    body: ans(`The <mark>conflict</mark> is the <mark>problem</mark> the main character has to solve. Without a problem, there's no story!`, `<div class="types"><div><b>Character vs. character</b>Two characters disagree or fight.</div><div><b>Character vs. nature</b>Weather, animals or the land cause trouble.</div><div><b>Character vs. self</b>A character battles a feeling, like fear.</div></div>`),
+    rem: remember(`Ask: What does the main character <b>want</b>, and what's <b>in the way</b>?`, ['Conflict', 'Problem', 'Solution']),
+    test: { kind: 'set', title: 'Test your knowledge!', qs: [
+      { q: 'What is the conflict in "The Runaway Kite"?', choices: ['Leo and Ana fight over the kite.', "Leo's kite is stuck high in a tall tree.", 'Mr. Singh loses his apples.', 'It is a sunny day.'], a: 1, why: 'Leo wants his kite back, but it\'s <b>stuck in the tree</b>. That\'s the problem he has to solve.', hints: ['Leo and Ana get along the whole time.', '', "Mr. Singh's apples are fine.", 'Weather isn\'t a problem by itself, and it was windy, not just sunny.'] },
+      { q: 'Mila is scared to jump off the high diving board. What kind of conflict is that?', choices: ['Character vs. character', 'Character vs. nature', 'Character vs. self'], a: 2, why: "Mila's battle is with her own <b>fear</b>, so it's character vs. self.", hints: ['Nobody is fighting Mila. Jay is cheering her on!', 'The water isn\'t attacking her. The problem is inside Mila.', ''] },
+      { q: 'A snowstorm knocks out the power at camp. What kind of conflict is that?', choices: ['Character vs. character', 'Character vs. nature', 'Character vs. self'], a: 1, why: 'A <b>snowstorm</b> is weather, so it\'s character vs. nature.', hints: ['Is a person causing the trouble?', '', 'Is the problem a feeling inside a character?'] },
+      { q: 'Two friends argue over who gets the last swing. What kind of conflict is that?', choices: ['Character vs. character', 'Character vs. nature', 'Character vs. self'], a: 0, why: 'Two <b>characters</b> want the same thing, so it\'s character vs. character.', hints: ['', 'Is weather or nature causing the problem?', 'Is it a fight inside one person\'s head?'] }] } },
+  { tag: 'Theme', q: 'What is the theme?', story: ['kite', true],
+    body: ans(`The <mark>theme</mark> is the big <mark>lesson</mark> or <mark>message</mark> of a story. It's an idea you can use in your own life.`, `<p>Authors usually don't say the theme out loud. You figure it out by asking: What did the main character <b>learn</b>? A theme is never just one detail, like "kites are red." It's a big idea that could fit many different stories.</p>`),
+    rem: remember(`Theme = <b>the lesson</b>. Try finishing this sentence: "This story teaches us that…"`, ['Theme', 'Lesson', 'Message']),
+    test: { kind: 'set', title: 'Test your knowledge!', qs: [
+      { q: 'What is the theme of "The Runaway Kite"?', choices: ['Kites are red.', "It's okay to ask for help when you're stuck.", 'Parks are windy in October.', 'Mr. Singh has a long pole.'], a: 1, why: 'Leo learned that <b>asking for help</b> wasn\'t so scary. That\'s a lesson anyone can use.', hints: ["That's just a detail from the story, not a lesson.", '', "That's part of the setting, not a lesson.", "That's a detail. What did Leo learn?"] },
+      { q: 'Which other story could have the same theme?', choices: ['A girl asks her teacher for help with a hard math problem.', 'A boy eats a sandwich for lunch.', 'A dog chases a ball at the park.'], a: 0, why: 'The girl is stuck and <b>asks for help</b>, just like Leo.', hints: ['', 'Is anyone stuck or asking for help?', 'Is anyone stuck or asking for help?'] }] } },
+  { tag: 'Story map', q: 'Make a story map', story: ['mila', false],
+    body: ans(`A <mark>story map</mark> puts all the elements of a story together: characters, setting, problem, solution and theme.`),
+    rem: remember(`Good readers make a story map in their heads every time they read.`, ['Story map', 'Solution']),
+    test: { kind: 'set', title: "Map Mila's story", qs: [
+      { q: 'Who is the main character?', choices: ['Jay', 'Ms. Park', 'Mila'], a: 2, why: 'The story follows <b>Mila</b> and her big jump.', hints: ['Jay is her cousin. He jumps first, but the story is about someone else.', 'Ms. Park helps, but the story follows someone else.', ''] },
+      { q: 'What is the setting?', choices: ['A community pool on a hot summer afternoon', 'A frozen pond in winter', 'A swimming lesson at night'], a: 0, why: 'The first sentence says: <b>"It was a hot summer afternoon at the community pool."</b>', hints: ['', 'Check the first sentence. Is it winter?', 'Check the first sentence. Is it night?'] },
+      { q: 'What is the problem?', choices: ['Mila forgot her swimsuit.', 'Mila is scared to jump off the high diving board.', 'The pool is closed.'], a: 1, why: 'Mila wants to jump, but her <b>fear</b> gets in the way.', hints: ["She's already at the pool, ready to swim.", '', 'Jay is jumping, so the pool is open.'] },
+      { q: 'How is the problem solved?', choices: ['Jay pushes her in.', 'She goes home.', "Ms. Park cheers her on, and Mila counts to three and jumps."], a: 2, why: 'With <b>Ms. Park\'s</b> words, Mila finds her courage and jumps.', hints: ['Nobody pushes Mila. She does it herself!', 'She stays and tries again.', ''] },
+      { q: 'What is the theme?', choices: ['Pools are wet.', 'Being brave means trying even when you feel scared.', 'Cousins are fun.'], a: 1, why: 'Mila was scared and <b>tried anyway</b>. That\'s the big lesson.', hints: ["That's a detail, not a lesson.", '', "That's a detail. What did Mila learn?"] }] } },
+  { tag: 'Literary devices', q: 'Similes, metaphors and personification',
+    body: ans(`Authors use <mark>literary devices</mark> to help you picture things. These three compare things or bring them to life.`,
+      `<div class="types"><div><b>Simile</b>Compares with <b>like</b> or <b>as</b>.<br><i>Her legs shook like jelly.</i></div><div><b>Metaphor</b>Says one thing <b>is</b> another.<br><i>The classroom was a zoo.</i></div><div><b>Personification</b>Gives a thing <b>human</b> actions.<br><i>The old tree held the kite in its arms.</i></div></div>`),
+    rem: remember(`Spot "<b>like</b>" or "<b>as</b>"? It's a simile. No "like" or "as"? It might be a metaphor.`, ['Simile', 'Metaphor', 'Personification']),
+    test: { kind: 'set', title: 'Test your knowledge!', qs: [
+      devQ("Leo's kite floated down like a red leaf.", 'simile', ['simile', 'metaphor', 'person']),
+      devQ('My brother is a night owl.', 'metaphor', ['simile', 'metaphor', 'person']),
+      devQ('The wind whispered through the trees.', 'person', ['simile', 'metaphor', 'person'])] } },
+  { tag: 'Literary devices', q: 'Alliteration, onomatopoeia and hyperbole',
+    body: ans(`These three devices play with <mark>sounds</mark> and <mark>size</mark>.`,
+      `<div class="types"><div><b>Alliteration</b>Words start with the <b>same sound</b>.<br><i>Big brown bears bounce balls.</i></div><div><b>Onomatopoeia</b>A word that <b>sounds like</b> the sound.<br><i>Whoosh! Splash! Buzz!</i></div><div><b>Hyperbole</b>A <b>huge exaggeration</b>.<br><i>The water seemed a mile away.</i></div></div>`),
+    rem: remember(`Say it out loud! Alliteration and onomatopoeia are easiest to hear.`, ['Alliteration', 'Onomatopoeia', 'Hyperbole']),
+    test: { kind: 'set', title: 'Test your knowledge!', qs: [
+      devQ('Peter picked purple plums.', 'allit', ['allit', 'onom', 'hyper']),
+      devQ('Splash! Maya jumped into the lake.', 'onom', ['allit', 'onom', 'hyper']),
+      devQ('This backpack weighs a ton.', 'hyper', ['allit', 'onom', 'hyper'])] } },
+  { tag: 'Device detective', q: 'Device detective challenge', kind: 'detect',
+    body: ans(`Read each sentence and tap the device the author used. <b>10 points</b> for a first try, 5 for a second.`) },
+  { tag: 'Plot challenge', q: 'Plot mountain challenge', kind: 'plots',
+    body: ans(`Put each story's events in order on the plot mountain. <b>10 points</b> for a perfect story, 5 if you needed a retry.`) },
+];
+
+/* ---------- multiple-choice set ---------- */
+function makeSet(el, t, onDone) {
+  const st = { i: 0, clean: true, done: false };
+  const draw = () => { const x = t.qs[st.i];
+    el.innerHTML = `<div class="board"><span class="ttab">${t.title}</span>
+      ${t.qs.length > 1 ? `<p class="qcount">Question ${st.i + 1} of ${t.qs.length}</p>` : ''}<p class="prompt">${x.q}</p>
+      <ul class="choices" role="list">${x.choices.map((c, j) => `<li><button class="choice" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>
+      <div class="bfeed" aria-live="polite"><p>Tap an answer to check it.</p></div></div>`; };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.choice'); const nx = e.target.closest('[data-nextq]');
+    if (nx) { st.i++; draw(); return; }
+    if (!b || b.disabled) return;
+    const x = t.qs[st.i], j = +b.dataset.c, fb = el.querySelector('.bfeed');
+    if (j === x.a) {
+      b.classList.add('right'); el.querySelectorAll('.choice').forEach(c => c.disabled = true);
+      const last = st.i === t.qs.length - 1;
+      fb.className = 'bfeed ok';
+      fb.innerHTML = `<p><b>Yes!</b> ✓ ${x.why}</p>${last ? (t.qs.length > 1 ? '<p><b>All done!</b> Great reading.</p>' : '') : '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>'}`;
+      if (last && !st.done) { st.done = true; onDone && onDone(st.clean); }
+    } else {
+      st.clean = false; b.classList.add('wrong'); b.disabled = true;
+      fb.className = 'bfeed no'; fb.innerHTML = `<p>Not quite. ${x.hints[j] || 'Try again!'}</p>`;
+    }
+    nav && nav.refresh();
+  });
+  draw();
+}
+
+/* ---------- plot mountain ---------- */
+const MTN = [[18, 150], [100, 105], [180, 22], [262, 105], [342, 150]];
+const mountainSVG = filled => `<svg viewBox="0 0 360 170" aria-hidden="true"><path d="M0 165 L18 150 L100 105 L180 22 L262 105 L342 150 L360 165 Z" fill="#efe1ff" stroke="#6b4fa0" stroke-width="3" stroke-linejoin="round"/>
+  ${MTN.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="15" fill="${i < filled ? '#2e7d4f' : '#fff'}" stroke="${i < filled ? '#2e7d4f' : '#6b4fa0'}" stroke-width="3"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="${i < filled ? '#fff' : '#6b4fa0'}">${i + 1}</text>`).join('')}
+  <text x="180" y="12" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#6b4fa0">CLIMAX</text></svg>`;
+function makeOrder(el, title, getPlot, o = {}) {
+  let p, st;
+  const reset = () => { p = getPlot(); const n = p.ev.length; let ord;
+    do ord = [...Array(n).keys()].sort(() => Math.random() - .5); while (ord.every((v, k) => v === k));
+    st = { next: 0, clean: true, ord }; draw(`<p>Tap the event that happens <b>first</b>.</p>`); };
+  const draw = (msg, kind = '') => {
+    const done = st.next === p.ev.length;
+    el.innerHTML = `<div class="board"><span class="ttab">${title}</span>
+      ${o.points ? `<div class="row" style="margin-top:0"><span class="points">⭐ ${o.points()} points</span></div>` : ''}
+      <p class="prompt">"${p.title}": put the events in order.</p>
+      <div class="mountain">${mountainSVG(st.next)}<ol class="slots">${STAGES.map((s, i) => `<li class="${i < st.next ? 'filled' : i === st.next ? 'next' : ''}"><b>${i + 1}. ${s[0]}</b>${i < st.next ? p.ev[i] : ''}</li>`).join('')}</ol></div>
+      ${done ? '' : `<div class="cards">${st.ord.filter(k => k >= st.next).map(k => `<button class="ecard" data-ev="${k}">${p.ev[k]}</button>`).join('')}</div>`}
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div>
+      ${o.more ? `<div class="row"><button class="btn primary" data-moreplot>${done ? 'Next story →' : 'Skip this story'}</button></div>` : ''}</div>`;
+    nav && nav.refresh();
+  };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-moreplot]')) return reset();
+    const b = e.target.closest('.ecard'); if (!b) return;
+    const k = +b.dataset.ev;
+    if (k === st.next) {
+      st.next++;
+      if (st.next === p.ev.length) { o.onDone && o.onDone(st.clean); return draw(`<p><b>You climbed the whole mountain!</b> ✓ The climax is the turning point: "${p.ev[2].replace(/[.!]$/, '')}."</p>`, 'ok'); }
+      return draw(`<p>Yes! ✓ That's the <b>${STAGES[st.next - 1][0].toLowerCase()}</b>. Now: what happens next? (${STAGES[st.next][0]}: ${STAGES[st.next][1]}.)</p>`, 'ok');
+    }
+    st.clean = false; b.classList.add('miss'); setTimeout(() => b.classList.remove('miss'), 350);
+    const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no';
+    fb.innerHTML = `<p>Not yet! That one happens ${k > st.next ? 'later' : 'earlier'}. Look for the <b>${STAGES[st.next][0].toLowerCase()}</b>: ${STAGES[st.next][1]}.</p>`;
+  });
+  reset();
+}
+
+/* ---------- device detective ---------- */
+function makeDetect(el, onPoint) {
+  const st = { points: 0, streak: 0, cur: null, tries: 0 };
+  const keys = Object.keys(DEV);
+  const next = () => { let n; do n = DEV_BANK[Math.floor(Math.random() * DEV_BANK.length)]; while (st.cur && n[0] === st.cur[0]); st.cur = n; st.tries = 0; draw(`<p>Tap the device you spot.</p>`); };
+  const draw = (msg, kind = '') => {
+    el.innerHTML = `<div class="board"><span class="ttab">Device detective</span>
+      <div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt"><span class="quote">"${st.cur[0]}"</span></p>
+      <div class="devices">${keys.map(k => `<button class="dev" data-dev="${k}">${DEV[k].name}<small>${DEV[k].tip}</small></button>`).join('')}</div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div></div>`;
+    nav && nav.refresh();
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.dev'); if (!b) return;
+    const k = b.dataset.dev, [s, t] = st.cur;
+    if (k === t) {
+      const got = st.tries === 0 ? 10 : 5; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      next();
+      const fb = el.querySelector('.bfeed'); fb.className = 'bfeed ok';
+      fb.innerHTML = `<p><b>+${got}! "${s}"</b> uses ${/^[AEIOU]/.test(DEV[t].name) ? 'an' : 'a'} <b>${DEV[t].name.toLowerCase()}</b>: it ${DEV[t].tip}.</p>`;
+    } else {
+      st.tries++; st.streak = 0; b.classList.add('miss'); b.disabled = true;
+      const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no';
+      fb.innerHTML = `<p>Not ${/^[AEIOU]/.test(DEV[k].name) ? 'an' : 'a'} ${DEV[k].name.toLowerCase()}. ${st.tries >= 2 ? `Hint: this one ${DEV[t].tip}.` : 'Try again!'}</p>`;
+    }
+  });
+  next();
+  return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+let nav = null;
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Language Arts</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.story ? storyBox(...s.story) : ''}${s.body}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let plotPoints = 0, plotIdx = 1, detect = null;
+const lessonsN = SLIDES.filter(s => s.test).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${plotPoints + (detect ? detect.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  const el = document.getElementById('t' + i), fin = clean => { done[i] = clean ? 'first' : 'done'; score(); };
+  if (s.test && s.test.kind === 'set') makeSet(el, s.test, fin);
+  if (s.test && s.test.kind === 'order') makeOrder(el, s.test.title, () => PLOTS[s.test.plot], { onDone: fin });
+  if (s.kind === 'detect') detect = makeDetect(el, score);
+  if (s.kind === 'plots') makeOrder(el, 'Plot challenge', () => PLOTS[plotIdx++ % PLOTS.length], { more: true, points: () => plotPoints, onDone: clean => { plotPoints += clean ? 10 : 5; score(); } });
+});
+/* read aloud */
+let speaking = null;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-read]'); if (!b || !('speechSynthesis' in window)) return;
+  const k = b.dataset.read; speechSynthesis.cancel();
+  document.querySelectorAll('[data-read]').forEach(x => x.textContent = '🔊 Read aloud');
+  if (speaking === k) { speaking = null; return; }
+  const u = new SpeechSynthesisUtterance(STORIES[k].title + '. ' + STORIES[k].paras.map(plain).join(' '));
+  u.rate = .9; u.onend = () => { speaking = null; document.querySelectorAll('[data-read]').forEach(x => x.textContent = '🔊 Read aloud'); };
+  speaking = k; b.textContent = '⏹ Stop reading'; speechSynthesis.speak(u);
+});
+deck.addEventListener('toggle', () => nav.refresh(), true);
+const m0 = location.hash.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
