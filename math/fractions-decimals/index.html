@@ -25,6 +25,9 @@
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:700;margin:0 2px}
 .frac span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px}
 .stat{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.readout{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:flex-start;align-content:flex-start}
+.readout .stat{margin:0;gap:6px}
+.frac span:first-child{padding:0 4px 3px}.frac span:last-child{padding:3px 4px 0}
 .stat .lbl{font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .stat .val{font:700 30px var(--head-font)}
 .steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.steps .btn{padding:6px 12px}
@@ -50,7 +53,7 @@
 .mcard.done{border-color:#a9d8b8;background:var(--okbg);color:#2e7d4f;cursor:default}
 .mcard.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-@media (max-width:620px){.qgrid{grid-template-columns:1fr}.prompt{font-size:19px}.art{margin:0 auto}.cards{grid-template-columns:repeat(3,1fr)}.mcard{font-size:21px;min-height:70px}}
+@media (max-width:620px){.readout{gap:18px 22px}.qgrid{grid-template-columns:1fr}.prompt{font-size:19px}.art{margin:0 auto}.cards{grid-template-columns:repeat(3,1fr)}.mcard{font-size:21px;min-height:70px}}
 </style>
 </head>
 <body class="theme-math">
@@ -130,7 +133,7 @@ function makeLink(host, o = {}) {
     host.innerHTML = `<div class="row" style="margin-top:0"><span class="lbl" style="font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Cut into</span><span class="seg" role="group" aria-label="Number of equal parts">${dens.map(d => `<button data-den="${d}" aria-pressed="${d === st.d}">${d}</button>`).join('')}</span>
       <span class="steps"><button class="btn" data-num="-1" aria-label="One less part">−</button><button class="btn" data-num="1" aria-label="One more part">+</button></span></div>
       <div class="qgrid" style="margin-top:10px"><div><div class="strips">${st.d === 100 ? '' : stripSVG(st.n, st.d, { label: `${st.n}/${st.d}` })}${st.d === 10 || !Number.isInteger(h / 10) ? '' : stripSVG(h / 10, 10, { col: '#8ab8ea', label: `${h / 10}/10` })}</div>${gridSVG(h, { s: 18 })}</div>
-      <div aria-live="polite"><div class="stat"><span class="lbl">Fraction</span><span class="val">${fr(st.n, st.d)}</span></div>
+      <div class="readout" aria-live="polite"><div class="stat"><span class="lbl">Fraction</span><span class="val">${fr(st.n, st.d)}</span></div>
       <div class="stat"><span class="lbl">Out of 100</span><span class="val">${fr(h, 100)}</span></div>
       <div class="stat"><span class="lbl">Decimal</span><span class="val">${st.n === st.d ? '1.00' : h2s(h)}</span></div></div></div>`;
     nav && nav.refresh(); };

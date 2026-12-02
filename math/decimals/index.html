@@ -24,6 +24,9 @@
 .art.bar{max-width:420px}.art.line{max-width:560px}
 .live .cell{cursor:pointer}
 .stat{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.readout{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:flex-start;align-content:flex-start}
+.readout .stat{margin:0;gap:6px}
+.frac span:first-child{padding:0 4px 3px}.frac span:last-child{padding:3px 4px 0}
 .stat .lbl{font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .stat .val{font:700 30px var(--head-font)}
 .stat .val.sm{font-size:19px}
@@ -42,7 +45,7 @@
 .cmp svg{width:100%;max-width:130px;height:auto;display:block;margin:6px auto}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:700;margin:0 2px}
 .frac span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px}
-@media (max-width:620px){.qgrid{grid-template-columns:1fr}.prompt{font-size:19px}.art{margin:0 auto}.pv td{padding:6px 10px}}
+@media (max-width:620px){.readout{gap:18px 22px}.qgrid{grid-template-columns:1fr}.prompt{font-size:19px}.art{margin:0 auto}.pv td{padding:6px 10px}}
 </style>
 </head>
 <body class="theme-math">
@@ -139,7 +142,7 @@ function makeModel(host, o) {           // o: {kind:'grid'|'bar', n, readout, on
         ${o.kind === 'grid' ? `<div class="stat"><span class="lbl">Columns and squares</span><span class="val sm">${t} tenth${t === 1 ? '' : 's'} and ${h} hundredth${h === 1 ? '' : 's'}</span></div>` : ''}`; }
     o.onChange && o.onChange(st.n); nav && nav.refresh();
   };
-  host.innerHTML = `<div class="qgrid"><div><div data-pic></div><div class="steps" style="margin-top:8px">${o.kind === 'grid' ? '<button class="btn" data-step="-10">− 0.1</button><button class="btn" data-step="-1">− 0.01</button><button class="btn" data-step="1">+ 0.01</button><button class="btn" data-step="10">+ 0.1</button>' : '<button class="btn" data-step="-1">− 0.1</button><button class="btn" data-step="1">+ 0.1</button>'}<button class="btn" data-step="clear">Clear</button></div></div>${o.readout ? '<div data-read aria-live="polite"></div>' : '<div data-side></div>'}</div>`;
+  host.innerHTML = `<div class="qgrid"><div><div data-pic></div><div class="steps" style="margin-top:8px">${o.kind === 'grid' ? '<button class="btn" data-step="-10">− 0.1</button><button class="btn" data-step="-1">− 0.01</button><button class="btn" data-step="1">+ 0.01</button><button class="btn" data-step="10">+ 0.1</button>' : '<button class="btn" data-step="-1">− 0.1</button><button class="btn" data-step="1">+ 0.1</button>'}<button class="btn" data-step="clear">Clear</button></div></div>${o.readout ? '<div class="readout" data-read aria-live="polite"></div>' : '<div data-side></div>'}</div>`;
   let painting = false;
   const at = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest && el.closest('.cell') && host.contains(el) ? +el.dataset.k : null; };
   host.addEventListener('pointerdown', e => { const k = e.target.closest && e.target.closest('.cell') ? +e.target.closest('.cell').dataset.k : null; if (k == null) return; e.preventDefault(); painting = true; try { host.querySelector('[data-pic] svg').setPointerCapture(e.pointerId); } catch (_) {} st.n = st.n === k + 1 ? k : k + 1; draw(); });
