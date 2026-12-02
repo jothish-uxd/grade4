@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding and Subtracting Decimals · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}.bfeed p+p{margin-top:6px}
+.bfeed ol{margin:6px 0 0;padding-left:22px}.bfeed li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.art{display:block;width:100%;height:auto;max-width:240px}
+.grids{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+.grids figure{margin:0;text-align:center;font:700 18px ui-monospace,"SF Mono",Menlo,monospace}
+.grids .op{font:800 30px var(--head-font)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin:0}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+/* column solver */
+.cols{display:inline-grid;gap:4px 4px;align-items:center;justify-items:center;font:700 34px ui-monospace,"SF Mono",Menlo,monospace;padding:6px 10px 10px;background:#fbfdff;border:2px solid var(--purple-line);border-radius:16px}
+.cols .hd{font:600 11px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;line-height:1.1;text-align:center;align-self:end}
+.cols .d{width:44px;text-align:center}
+.cols .d.pad{color:#b9c4d2}
+.cols .pt{width:14px;text-align:center;color:var(--purple)}
+.cols .opc{width:30px;text-align:center}
+.cols .bar{grid-column:1/-1;height:4px;background:var(--ink);width:100%;border-radius:2px}
+.cols input{width:44px;height:52px;font:700 32px ui-monospace,"SF Mono",Menlo,monospace;text-align:center;border:3px solid var(--purple-line);border-radius:10px;padding:0}
+.cols input:focus{outline:none;border-color:var(--purple)}
+.cols input.carry{width:32px;height:30px;font-size:18px;border-width:2px;border-style:dashed;color:#c8553d}
+.cols input.bad{border-color:var(--no);background:var(--nobg)}
+.cols input.good{border-color:var(--ok);background:var(--okbg)}
+.cols .hl{background:#fff3c4;border-radius:8px}
+.solver{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.tips{font-size:15px;color:var(--muted);margin:6px 0 0}
+.tin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tin input{width:150px;font:700 28px ui-monospace,"SF Mono",Menlo,monospace;text-align:center;border:3px solid var(--purple-line);border-radius:12px;padding:3px}
+.tin input:focus{outline:none;border-color:var(--purple)}
+.tin .sym{font:800 28px var(--head-font)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px}
+.cmp b{display:block;font:700 18px var(--head-font);margin-bottom:4px}
+.num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700}
+.wrongset{font:700 28px ui-monospace,"SF Mono",Menlo,monospace;line-height:1.15;display:inline-block;text-align:right;background:#fff;border:2px solid var(--purple-line);border-radius:12px;padding:8px 14px;margin:0 8px 8px 0}
+@media (max-width:620px){.cols{font-size:28px}.cols .d,.cols input{width:36px}.cols input{height:46px;font-size:26px}.cols input.carry{width:28px}.prompt{font-size:19px}.art{max-width:160px}}
+</style>
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../../language-arts/">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Adding and Subtracting Decimals</div>
+  <h1>Adding and Subtracting Decimals</h1>
+  <p class="lead">Line up the decimal points, then add or subtract just like whole numbers. Use grids to see it, a column solver to practise it, and money problems to use it.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Adding and subtracting decimals lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: addition and subtraction of decimals to hundredths. See also <a href="../decimals/">Decimals to Hundredths</a>, <a href="../carrying/">Carrying</a> and <a href="../regrouping/">Regrouping</a>.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const C1 = '#5a95d6', C2 = '#9b7fd1', LINE = '#9fb8d6';
+/* numbers are kept in hundredths (integers) so there are no rounding surprises */
+const ds = (h, places = 2) => { const s = (h / 100).toFixed(2); return places === 1 && h % 10 === 0 ? (h / 100).toFixed(1) : s; };
+const D = (h, p) => `<span class="num">${ds(h, p)}</span>`;
+const parseDec = s => { s = s.trim().replace(/^\$/, '').replace(/^\./, '0.'); return /^\d+(\.\d{1,2})?$/.test(s) ? Math.round(parseFloat(s) * 100) : null; };
+const PL = ['hundredths', 'tenths', 'ones', 'tens'];
+
+/* ---------- hundredths grids ---------- */
+function gridSVG(segs, o = {}) {        // segs: [{n, col}] filled in order; o.cross: cells crossed out from the end of the filled area
+  const S = 20, P = 3; let cells = '', k0 = 0; const fill = [];
+  segs.forEach(s => { for (let k = 0; k < s.n; k++) fill[k0 + k] = s.col; k0 += s.n; });
+  const total = k0, crossFrom = o.cross ? total - o.cross : Infinity;
+  for (let k = 0; k < 100; k++) { const c = Math.floor(k / 10), r = k % 10, x = P + c * S, y = P + r * S;
+    cells += `<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="${fill[k] || '#fff'}" stroke="${LINE}" stroke-width="1"/>${k >= crossFrom && k < total ? `<path d="M${x + 4} ${y + 4} L${x + S - 4} ${y + S - 4} M${x + S - 4} ${y + 4} L${x + 4} ${y + S - 4}" stroke="#b3261e" stroke-width="2"/>` : ''}`; }
+  let cols = ''; for (let c = 1; c < 10; c++) cols += `<line x1="${P + c * S}" y1="${P}" x2="${P + c * S}" y2="${P + 10 * S}" stroke="#2563a6" stroke-width="1.6"/>`;
+  return `<svg class="art" viewBox="0 0 ${10 * S + 2 * P} ${10 * S + 2 * P}" role="img" aria-label="A hundredths grid">${cells}${cols}<rect x="${P}" y="${P}" width="${10 * S}" height="${10 * S}" fill="none" stroke="#2563a6" stroke-width="2.5"/></svg>`;
+}
+const legend = (a, b, sub) => `<p class="legend"><span style="--c:${C1}">${ds(a)}</span>${sub ? `<span style="--c:#fff;outline:2px solid #b3261e">${ds(b)} taken away</span>` : `<span style="--c:${C2}">${ds(b)}</span>`}</p>`;
+
+/* ---------- column math (in hundredths) ---------- */
+function plan(a, b, op) {               // returns {res, steps:[{place, text, digit, carry}], marks}
+  const res = op === '+' ? a + b : a - b, A = String(a).padStart(4, '0').split('').reverse().map(Number), B = String(b).padStart(4, '0').split('').reverse().map(Number);
+  const steps = []; let c = 0, nCols = Math.max(3, String(Math.max(a, b, res)).length);
+  for (let i = 0; i < nCols; i++) {
+    const x = A[i] || 0, y = B[i] || 0, pl = PL[i], next = PL[i + 1];
+    if (op === '+') { const s = x + y + c, dgt = s % 10, nc = Math.floor(s / 10);
+      steps.push({ place: pl, digit: dgt, text: `<b>${pl[0].toUpperCase() + pl.slice(1)}:</b> ${x} + ${y}${c ? ' + 1 (carried)' : ''} = ${s}.${nc ? ` That's 10 or more, so write <b>${dgt}</b> and carry 1 to the ${next}.` : ` Write <b>${dgt}</b>.`}` }); c = nc; }
+    else { let top = x - c, txt; c = 0;
+      if (top < 0) { txt = `<b>${pl[0].toUpperCase() + pl.slice(1)}:</b> there are 0 ${pl}, but 1 was lent to the right. Regroup 1 from the ${next} into 10 ${pl} first: 10 − 1 (lent) = 9, then 9 − ${y} = <b>${9 - y}</b>.`; top = 9; c = 1; }
+      else if (top < y) { txt = `<b>${pl[0].toUpperCase() + pl.slice(1)}:</b> ${x !== top ? `${x} − 1 (lent) = ${top}, and ` : ''}${top} is less than ${y}, so regroup 1 from the ${next} into 10 ${pl}: ${top + 10} − ${y} = <b>${top + 10 - y}</b>.`; top += 10; c = 1; }
+      else txt = `<b>${pl[0].toUpperCase() + pl.slice(1)}:</b> ${x !== top ? `${x} − 1 (lent) = ${top}, then ` : ''}${top} − ${y} = <b>${top - y}</b>.`;
+      steps.push({ place: pl, digit: top - y, text: txt }); }
+  }
+  return { res, steps, nCols };
+}
+
+/* ---------- column solver ---------- */
+let nav = null;
+function makeSolver(host, a, b, op, o = {}) {
+  const P = plan(a, b, op), W = Math.max(1, P.nCols - 2), cols = W + 2;   // whole-number columns + 2 decimal columns
+  const digitsOf = (h, pad) => { const s = String(h).padStart(cols, '0'), whole = Math.max(1, String(Math.floor(h / 100)).length); return s.split('').map((c, i) => ({ c, pad: i < cols - 2 - whole ? 'blank' : '' })); };
+  const origFrac = (n) => o.orig && o.orig[n] != null ? o.orig[n] : 2;   // how many decimal digits the number was written with
+  const rowCells = (h, which) => { const d = digitsOf(h), fr = origFrac(which); return d.map((x, i) => `${i === cols - 2 ? '<span class="pt">.</span>' : ''}<span class="d${x.pad ? '' : (i >= cols - 2 + fr ? ' pad' : '')}">${x.pad ? '' : x.c}</span>`).join(''); };
+  const tmpl = `30px repeat(${W}, auto) 14px auto auto`;
+  const st = { tries: 0, done: false };
+  host.innerHTML = `<div class="solver"><div class="cols" style="grid-template-columns:${tmpl}" role="group" aria-label="Column ${op === '+' ? 'addition' : 'subtraction'}">
+      <span></span>${[...Array(W)].map((_, i) => `<span class="hd">${PL[2 + W - 1 - i]}</span>`).join('')}<span></span><span class="hd">tenths</span><span class="hd">hundredths</span>
+      <span></span>${[...Array(cols)].map((_, i) => `${i === cols - 2 ? '<span></span>' : ''}<input class="carry" inputmode="numeric" maxlength="2" aria-label="Note for carrying or regrouping, ${PL[cols - 1 - i]}" ${i === cols - 1 ? 'disabled style="visibility:hidden"' : ''}>`).join('')}
+      <span class="opc"></span>${rowCells(a, 'a')}
+      <span class="opc">${op === '+' ? '+' : '−'}</span>${rowCells(b, 'b')}
+      <span class="bar"></span>
+      <span class="opc"></span>${[...Array(cols)].map((_, i) => `${i === cols - 2 ? '<span class="pt">.</span>' : ''}<input class="ans" data-k="${cols - 1 - i}" inputmode="numeric" maxlength="1" aria-label="Answer, ${PL[cols - 1 - i]}">`).join('')}
+    </div><div style="flex:1;min-width:220px"><p class="tips">Start with the <b>hundredths</b> (far right) and work left. The small dashed boxes are for carry or regrouping notes.</p>
+      <div class="row"><button class="btn primary" data-scheck>Check</button><button class="btn" data-sshow>Show me</button></div></div></div>
+    <div class="bfeed" aria-live="polite"><p>Type the answer digits, starting on the right.</p></div>`;
+  const ans = [...host.querySelectorAll('.ans')];
+  host.addEventListener('input', e => { const t = e.target; if (!t.matches('.ans')) return; t.value = t.value.replace(/\D/g, ''); t.classList.remove('bad', 'good');
+    if (t.value) { const i = ans.indexOf(t); if (i > 0) ans[i - 1].focus(); } });
+  host.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); check(); } if (e.key === 'Backspace' && e.target.matches('.ans') && !e.target.value) { const i = ans.indexOf(e.target); if (i < ans.length - 1) { ans[i + 1].focus(); } } });
+  setTimeout(() => { if (o.focus) ans[ans.length - 1].focus({ preventScroll: true }); }, 0);
+  const resDigits = String(P.res).padStart(cols, '0').split('').reverse().map(Number), resLen = Math.max(3, String(P.res).length);
+  function check() {
+    if (st.done) return; const fb = host.querySelector('.bfeed'); let firstBad = -1, empty = 0;
+    for (let k = 0; k < cols; k++) { const inp = host.querySelector(`.ans[data-k="${k}"]`), v = inp.value, need = resDigits[k], must = k < resLen;
+      const okk = must ? v !== '' && +v === need : v === '' || +v === 0; if (must && v === '') empty++;
+      inp.classList.toggle('bad', !okk); inp.classList.toggle('good', okk); if (!okk && firstBad < 0) firstBad = k; }
+    if (firstBad < 0) { st.done = true; host.querySelectorAll('input,[data-scheck],[data-sshow]').forEach(x => x.disabled = true); fb.className = 'bfeed ok';
+      fb.innerHTML = `<p><b>Yes!</b> ✓ ${D(a, origFrac('a'))} ${op === '+' ? '+' : '−'} ${D(b, origFrac('b'))} = <b>${D(P.res)}</b>.</p>`; o.onDone && o.onDone(st.tries === 0); nav && nav.refresh(); return; }
+    st.tries++; fb.className = 'bfeed no';
+    const step = P.steps[firstBad];
+    fb.innerHTML = empty && empty === resLen ? '<p>Type a digit in each answer box. Start with the hundredths on the right.</p>' :
+      `<p>Check the <b>${PL[firstBad]}</b> box. ${step ? step.text : 'There should be nothing (or 0) here.'}</p>${firstBad === 2 && resDigits[2] === 0 && resLen === 3 ? '<p>Write a <b>0</b> in the ones place, so the answer starts with 0.</p>' : ''}`;
+    nav && nav.refresh();
+  }
+  host.addEventListener('click', e => {
+    if (e.target.closest('[data-scheck]')) return check();
+    if (e.target.closest('[data-sshow]')) { st.tries++; const fb = host.querySelector('.bfeed'); fb.className = 'bfeed'; fb.innerHTML = `<p><b>Here's how, one column at a time:</b></p><ol>${P.steps.map(s => `<li>${s.text}</li>`).join('')}</ol><p>Now type the answer in the boxes.</p>`; nav && nav.refresh(); }
+  });
+  return st;
+}
+
+/* ---------- lesson pieces ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What to know</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, wds = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${wds.length ? `<ul class="vocab">${wds.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const L = 'ABCD';
+const mc = (q, choices, a, why, hints) => ({ type: 'mc', q, choices, a, why, hints });
+const decQ = (q, ansH, why, hint, special) => ({ type: 'dec', q, ans: ansH, why, hint, special });
+const colQ = (a, b, op, orig) => ({ type: 'col', a, b, op, orig });
+const setRight = (a, b) => `<span class="wrongset">${a}<br>+ ${b}</span>`;
+
+const SLIDES = [
+  { tag: 'Line them up', q: 'Line up the decimal points',
+    body: ans(`To add or subtract decimals, write the numbers so their <mark>decimal points line up</mark>. Then ones are under ones, tenths under tenths and hundredths under hundredths.`,
+      `<div class="cmp"><div><b>✗ Not lined up</b><span class="wrongset" style="text-align:left">2.5<br>+ 1.25</span>The 5 tenths is sitting over the 2 tenths' neighbour. Wrong!</div><div><b>✓ Lined up</b><span class="wrongset">2.50<br>+ 1.25</span>Add a <b>0</b> so both have hundredths: 2.5 = 2.50.</div></div>`),
+    rem: remember(`<b>Point under point.</b> Fill empty places with zeros so the numbers are the same length.`, ['Decimal point', 'Line up', 'Place value']),
+    test: [mc('Which one is set up correctly for 3.4 + 1.25?', [setRight('&nbsp;3.4', '1.25').replace('&nbsp;3.4', '3.4&nbsp;'), setRight('3.40', '1.25'), setRight('34', '125')], 1, 'The decimal points line up, and 3.4 = <b>3.40</b>, so the tenths and hundredths match up.', ['The 4 tenths isn\'t lined up with the 2 tenths. Line up the points!', '', 'Don\'t drop the decimal points! 3.4 isn\'t 34.']),
+      mc('What can you write so 6.3 has hundredths too?', ['6.03', '6.30', '63.0'], 1, '6.3 = <b>6.30</b>. A zero at the end doesn\'t change the value.', ['That moves the 3 to the hundredths place, so it\'s a different number!', '', 'That moves the decimal point. It\'s ten times bigger!'])] },
+  { tag: 'Adding tenths', q: 'Add tenths and hundredths',
+    body: ans(`Adding decimals is like adding whole numbers: add <mark>hundredths to hundredths</mark> and <mark>tenths to tenths</mark>.`,
+      `<div class="grids"><figure>${gridSVG([{ n: 32, col: C1 }])}0.32</figure><span class="op">+</span><figure>${gridSVG([{ n: 45, col: C2 }])}0.45</figure><span class="op">=</span><figure>${gridSVG([{ n: 32, col: C1 }, { n: 45, col: C2 }])}0.77</figure></div><p>3 tenths + 4 tenths = 7 tenths, and 2 hundredths + 5 hundredths = 7 hundredths. So 0.32 + 0.45 = <b>0.77</b>.</p>`),
+    rem: remember(`Think money: $0.32 + $0.45 is 32¢ + 45¢ = 77¢ = $0.77.`, ['Add', 'Tenths', 'Hundredths']),
+    test: [decQ(`${D(30, 1)} + ${D(40, 1)} = ?`, 70, '3 tenths + 4 tenths = 7 tenths = <b>0.7</b>.', 'Add the tenths: 3 + 4.', { 7: 'That\'s 7 hundredths. Adding tenths gives tenths: 0._' }),
+      decQ(`${D(32)} + ${D(45)} = ?`, 77, '0.32 + 0.45 = <b>0.77</b>.', 'Add the tenths (3 + 4), then the hundredths (2 + 5).'),
+      colQ(124, 352, '+')] },
+  { tag: 'Carrying', q: 'Carry when a column makes 10 or more',
+    body: ans(`When the hundredths add up to <mark>10 or more</mark>, trade <mark>10 hundredths for 1 tenth</mark> and carry it. When tenths make 10 or more, trade them for 1 one.`,
+      `<div class="grids"><figure>${gridSVG([{ n: 48, col: C1 }])}0.48</figure><span class="op">+</span><figure>${gridSVG([{ n: 35, col: C2 }])}0.35</figure><span class="op">=</span><figure>${gridSVG([{ n: 48, col: C1 }, { n: 35, col: C2 }])}0.83</figure></div><p>Hundredths: 8 + 5 = 13. That's 1 tenth and 3 hundredths, so write <b>3</b> and carry <b>1</b>. Tenths: 4 + 3 + 1 = 8. So 0.48 + 0.35 = <b>0.83</b>. See how the shaded squares fill a new column?</p>`),
+    rem: remember(`10 hundredths = 1 tenth. 10 tenths = 1 one. Carry just like with whole numbers!`, ['Carry', 'Regroup', '10 hundredths = 1 tenth']),
+    test: [colQ(48, 35, '+'), colQ(265, 147, '+'), colQ(375, 250, '+', { b: 1 })] },
+  { tag: 'Subtracting', q: 'Subtract decimals',
+    body: ans(`Subtract <mark>hundredths from hundredths</mark> and <mark>tenths from tenths</mark>, starting on the right.`,
+      `<div class="grids"><figure>${gridSVG([{ n: 85, col: C1 }], { cross: 32 })}0.85 − 0.32</figure><span class="op">=</span><figure>${gridSVG([{ n: 53, col: C1 }])}0.53</figure></div><p>Start with 85 shaded squares and cross out 32. 53 are left: 0.85 − 0.32 = <b>0.53</b>.</p>`),
+    rem: remember(`Check subtraction by adding: 0.53 + 0.32 = 0.85 ✓`, ['Subtract', 'Take away', 'Difference']),
+    test: [decQ(`${D(90, 1)} − ${D(40, 1)} = ?`, 50, '9 tenths − 4 tenths = 5 tenths = <b>0.5</b>.', 'Subtract the tenths: 9 − 4.'),
+      decQ(`${D(85)} − ${D(32)} = ?`, 53, '0.85 − 0.32 = <b>0.53</b>.', 'Tenths: 8 − 3. Hundredths: 5 − 2.'),
+      colQ(678, 254, '−')] },
+  { tag: 'Regrouping', q: 'Regroup when subtracting',
+    body: ans(`If the top digit is <mark>too small</mark>, regroup: take 1 from the next place to the left and turn it into <mark>10</mark> of this place.`,
+      `<p><span class="num">3.42 − 1.27</span>: Hundredths: 2 is less than 7, so regroup 1 tenth into 10 hundredths: 12 − 7 = <b>5</b>. Tenths: 4 − 1 (lent) = 3, and 3 − 2 = <b>1</b>. Ones: 3 − 1 = <b>2</b>. Answer: <b class="num">2.15</b>.</p>`),
+    rem: remember(`1 tenth = 10 hundredths. 1 one = 10 tenths. Regroup just like in <a href="../regrouping/">Regrouping</a>!`, ['Regroup', 'Borrow', 'Lend']),
+    test: [colQ(342, 127, '−'), colQ(615, 238, '−'), colQ(800, 365, '−', { a: 1 })] },
+  { tag: 'Using zeros', q: 'Whole numbers and missing places',
+    body: ans(`A whole number like <mark>5</mark> can be written <mark>5.00</mark>. Write it that way when you subtract a decimal from it.`, `<p><span class="num">5 − 1.35</span> → <span class="num">5.00 − 1.35</span>. Regroup across the zeros: 5 ones = 4 ones + 9 tenths + 10 hundredths. Answer: <b class="num">3.65</b>.</p>`),
+    rem: remember(`Write the zeros you need: 5 = 5.0 = 5.00. Then line up the points.`, ['Placeholder zero', '5 = 5.00']),
+    test: [colQ(500, 135, '−', { a: 0 }), colQ(240, 75, '+', { a: 1 }), decQ(`${'<span class="num">10 − 2.5</span>'} = ?`, 750, '10.00 − 2.50 = <b>7.50</b> (or 7.5).', 'Write 10 as 10.0 so the decimal points line up with 2.5, then subtract the tenths first.')] },
+  { tag: 'Estimating', q: 'Estimate to check',
+    body: ans(`Before you add or subtract, <mark>estimate</mark> by rounding each number to the nearest <mark>whole number</mark>. Your answer should be close.`, `<p>3.89 + 2.1 → about 4 + 2 = <b>6</b>. If you got 59.9 or 0.6, you'd know something went wrong (probably the decimal points weren't lined up)!</p>`),
+    rem: remember(`Round, add, then compare: is your real answer close to the estimate?`, ['Estimate', 'About', 'Round']),
+    test: [mc('About how much is <span class="num">3.89 + 2.1</span>?', ['About 6', 'About 60', 'About 0.6'], 0, '3.89 is about 4, and 2.1 is about 2. 4 + 2 = <b>6</b>. (The exact answer is 5.99.)', ['', 'That\'s ten times too big. 3.89 is about 4, not 40.', 'That\'s ten times too small.']),
+      mc('Leo says <span class="num">7.6 − 2.35 = 5.41</span>. Is that reasonable?', ['Yes, it\'s close to 8 − 2 = 6', 'No. The exact answer is 5.25'], 1, 'The estimate (6) is close, but check carefully: 7.60 − 2.35 = <b>5.25</b>. Leo forgot to write 7.6 as 7.60.', ['An estimate tells you if you\'re close, but you still need to check the exact answer. Line up 7.60 and 2.35.', ''])] },
+  { tag: 'Money', q: 'Money story problems',
+    body: ans(`Money is decimals! Dollars are the <mark>ones</mark>, dimes are <mark>tenths</mark> and cents are <mark>hundredths</mark>.`, `<p>A book costs $4.75 and a pen costs $1.50. Together: $4.75 + $1.50 = <b>$6.25</b>. Paying with $10: $10.00 − $6.25 = <b>$3.75</b> change.</p>`),
+    rem: remember(`Read the question: <b>altogether</b> or <b>total</b> means add; <b>change</b>, <b>left</b> or <b>how much more</b> means subtract.`, ['Total', 'Change', 'Difference']),
+    test: [decQ('A hot chocolate costs <b>$2.85</b> and a muffin costs <b>$1.95</b>. How much is that altogether?', 480, '$2.85 + $1.95 = <b>$4.80</b>.', '"Altogether" means add. Line up the decimal points.', { 3790: 'That looks like the decimal points weren\'t lined up. Write $2.85 + $1.95 in columns.' }),
+      decQ('Ana has <b>$10.00</b>. She spends <b>$6.45</b>. How much is left?', 355, '$10.00 − $6.45 = <b>$3.55</b>.', '"Left" means subtract: $10.00 − $6.45.'),
+      decQ('Leo ran <b>2.6 km</b> on Monday and <b>3.75 km</b> on Tuesday. How much farther did he run on Tuesday?', 115, '3.75 − 2.60 = <b>1.15 km</b>.', '"How much farther" means subtract: 3.75 − 2.60.', { 3489: 'Check the decimal points: write 2.6 as 2.60 before subtracting.' })] },
+  { tag: 'Column solver', q: 'Column solver challenge', kind: 'cols',
+    body: ans(`Solve each problem in the columns. <b>10 points</b> on a first try, 5 if you needed a hint. Problems get harder as you go!`) },
+  { tag: 'Story problems', q: 'Story problem challenge', kind: 'story',
+    body: ans(`Read each story, decide whether to add or subtract, then type the answer. <b>10 points</b> on a first try.`) },
+];
+
+/* ---------- question set ---------- */
+const choicesHTML = x => `<ul class="choices" role="list">${x.choices.map((c, j) => `<li><button class="choice" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>`;
+const decBox = () => `<div class="tin"><input inputmode="decimal" maxlength="8" aria-label="Your answer" placeholder="0.00"><button class="btn primary" data-check>Check</button></div>`;
+function makeSet(el, qs, onDone) {
+  const st = { i: 0, clean: true, done: false, tries: 0 };
+  const finish = () => { if (st.i === qs.length - 1 && !st.done) { st.done = true; onDone && onDone(st.clean); } };
+  const nextBtn = () => st.i < qs.length - 1 ? '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>' : qs.length > 1 ? '<p style="margin:8px 0 0"><b>All done!</b> Great job.</p>' : '';
+  const draw = () => { const x = qs[st.i]; st.tries = 0;
+    const head = `<div class="board"><span class="ttab">Test your knowledge!</span>${qs.length > 1 ? `<p class="qcount">Question ${st.i + 1} of ${qs.length}</p>` : ''}`;
+    if (x.type === 'col') { el.innerHTML = `${head}<p class="prompt">Solve: ${D(x.a, x.orig && x.orig.a != null ? x.orig.a : 2)} ${x.op === '+' ? '+' : '−'} ${D(x.b, x.orig && x.orig.b != null ? x.orig.b : 2)}</p><div data-sol></div><div data-after></div></div>`;
+      makeSolver(el.querySelector('[data-sol]'), x.a, x.b, x.op, { orig: x.orig ? { a: x.orig.a, b: x.orig.b } : null, onDone: clean => { if (!clean) st.clean = false; finish(); el.querySelector('[data-after]').innerHTML = nextBtn(); nav && nav.refresh(); } });
+      return nav && nav.refresh(); }
+    el.innerHTML = `${head}<p class="prompt">${x.q}</p>${x.type === 'mc' ? choicesHTML(x) : decBox()}<div class="bfeed" aria-live="polite"><p>${x.type === 'mc' ? 'Tap your answer.' : 'Type your answer, then press Check.'}</p></div></div>`;
+    nav && nav.refresh(); };
+  const ok = msg => { const fb = el.querySelector('.bfeed'); fb.className = 'bfeed ok'; fb.innerHTML = `<p><b>Yes!</b> ✓ ${msg}</p>${nextBtn()}`;
+    el.querySelectorAll('input,.choice,[data-check]').forEach(b => b.disabled = true); finish(); nav && nav.refresh(); };
+  const bad = msg => { st.clean = false; st.tries++; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = msg; nav && nav.refresh(); };
+  const check = () => { const x = qs[st.i], v = parseDec(el.querySelector('.tin input').value);
+    if (v == null) return bad('<p>Type a decimal, like <b>0.75</b> or <b>3.5</b>.</p>'); if (v === x.ans) return ok(x.why);
+    if (x.special && x.special[v]) return bad(`<p>Not quite. ${x.special[v]}</p>`);
+    bad(st.tries >= 1 ? `<p>Not quite. Here's how: ${x.why}</p><p>Type it in to keep going.</p>` : `<p>Not quite. ${x.hint}</p>`); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-nextq]')) { st.i++; return draw(); }
+    if (e.target.closest('[data-check]')) return check();
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return; const x = qs[st.i], j = +b.dataset.c;
+    if (j === x.a) { b.classList.add('right'); ok(x.why); } else { b.classList.add('wrong'); b.disabled = true; bad(`<p>Not quite. ${x.hints[j] || 'Try again!'}</p>`); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  draw();
+}
+
+/* ---------- challenges ---------- */
+function randProblem(level) {
+  const op = Math.random() < .5 ? '+' : '−', maxW = level < 3 ? 0 : level < 6 ? 9 : 19;
+  for (let t = 0; t < 200; t++) {
+    let a = ri(1, 9) + ri(0, maxW) * 100 + ri(0, 9) * 10, b = ri(1, 9) + ri(0, maxW) * 100 + ri(0, 9) * 10;
+    if (Math.random() < .25) a = Math.round(a / 10) * 10 || 10;
+    if (op === '−' && a < b) [a, b] = [b, a]; if (a === b) continue;
+    const res = op === '+' ? a + b : a - b; if (res <= 0) continue;
+    const regroup = op === '+' ? (a % 10 + b % 10 >= 10) || (Math.floor(a / 10) % 10 + Math.floor(b / 10) % 10 >= 10) : (a % 10 < b % 10) || (Math.floor(a / 10) % 10 < Math.floor(b / 10) % 10);
+    if (level < 2 && regroup) continue; if (level >= 4 && !regroup && Math.random() < .7) continue;
+    return { a, b, op, orig: { a: a % 10 === 0 ? 1 : 2, b: b % 10 === 0 ? 1 : 2 } };
+  }
+  return { a: 125, b: 340, op: '+', orig: { a: 2, b: 1 } };
+}
+function makeCols(el, onPoint) {
+  const st = { points: 0, streak: 0, n: 0 };
+  const next = (msg = '') => { st.n++; const p = randProblem(st.n);
+    el.innerHTML = `<div class="board"><span class="ttab">Column solver</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>${msg}
+      <p class="prompt">Solve: ${D(p.a, p.orig.a)} ${p.op === '+' ? '+' : '−'} ${D(p.b, p.orig.b)}</p><div data-sol></div><div class="row"><button class="btn" data-cnext>Skip</button></div></div>`;
+    makeSolver(el.querySelector('[data-sol]'), p.a, p.b, p.op, { orig: p.orig, onDone: clean => { const got = clean ? 10 : 5; st.points += got; st.streak = clean ? st.streak + 1 : 0; onPoint();
+      el.querySelector('.points').textContent = `⭐ ${st.points} points`; const b = el.querySelector('[data-cnext]'); b.textContent = 'Next problem →'; b.classList.add('primary');
+      el.querySelector('.bfeed').insertAdjacentHTML('afterbegin', `<p><b>+${got}!</b></p>`); nav && nav.refresh(); } });
+    nav && nav.refresh(); };
+  el.addEventListener('click', e => { if (e.target.closest('[data-cnext]')) next(); });
+  next(); return st;
+}
+const STORIES = [
+  () => { const a = ri(15, 95) * 5, b = ri(15, 95) * 5; return { q: `A sketchbook costs <b>$${ds(a)}</b> and a box of pencils costs <b>$${ds(b)}</b>. How much do they cost altogether?`, ans: a + b, why: `$${ds(a)} + $${ds(b)} = <b>$${ds(a + b)}</b>.`, hint: '"Altogether" means add.' }; },
+  () => { const p = ri(40, 190) * 5, paid = p < 500 ? 500 : p < 1000 ? 1000 : 2000; return { q: `Maya buys a puzzle for <b>$${ds(p)}</b> and pays with <b>$${ds(paid)}</b>. How much change does she get?`, ans: paid - p, why: `$${ds(paid)} − $${ds(p)} = <b>$${ds(paid - p)}</b>.`, hint: 'Change means subtract: amount paid − price.' }; },
+  () => { const a = ri(11, 49), b = ri(11, 49); return { q: `A bean plant grew <b>${ds(a * 10, 1)} cm</b> one week and <b>${ds(b * 10, 1)} cm</b> the next. How much did it grow in total?`, ans: (a + b) * 10, why: `${ds(a * 10, 1)} + ${ds(b * 10, 1)} = <b>${ds((a + b) * 10, 1)} cm</b>.`, hint: '"In total" means add the tenths, then the ones.' }; },
+  () => { const a = ri(200, 900), b = ri(100, a - 50); return { q: `A jug holds <b>${ds(a)} L</b> of juice. The class drinks <b>${ds(b)} L</b>. How much juice is left?`, ans: a - b, why: `${ds(a)} − ${ds(b)} = <b>${ds(a - b)} L</b>.`, hint: '"Left" means subtract. Line up the decimal points.' }; },
+  () => { const a = ri(30, 95), b = ri(10, a - 5); return { q: `Leo jumped <b>${ds(a * 5)} m</b> and Ana jumped <b>${ds(b * 5)} m</b>. How much farther did Leo jump?`, ans: (a - b) * 5, why: `${ds(a * 5)} − ${ds(b * 5)} = <b>${ds((a - b) * 5)} m</b>.`, hint: '"How much farther" means find the difference: subtract.' }; },
+  () => { const a = ri(100, 400), b = ri(100, 400), c = ri(100, 400); return { q: `Sam rode his bike <b>${ds(a)} km</b>, <b>${ds(b)} km</b> and <b>${ds(c)} km</b> on three days. How far did he ride altogether?`, ans: a + b + c, why: `${ds(a)} + ${ds(b)} + ${ds(c)} = <b>${ds(a + b + c)} km</b>.`, hint: 'Add all three. Add two first, then add the third.' }; },
+];
+function makeStory(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, x: null };
+  const next = (msg = '', kind = '') => { st.x = pick(STORIES)(); st.tries = 0;
+    el.innerHTML = `<div class="board"><span class="ttab">Story problems</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">${st.x.q}</p>${decBox()}<div class="row"><button class="btn" data-sskip2>Skip</button></div><div class="bfeed ${kind}" aria-live="polite">${msg || '<p>Type your answer, then press Check.</p>'}</div></div>`; nav && nav.refresh(); };
+  const check = () => { const v = parseDec(el.querySelector('.tin input').value), fb = el.querySelector('.bfeed'), x = st.x;
+    if (v == null) { fb.className = 'bfeed no'; fb.innerHTML = '<p>Type a decimal, like <b>4.75</b>.</p>'; return; }
+    if (v === x.ans) { const got = st.tries === 0 ? 10 : st.tries === 1 ? 5 : 0; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      return next(`<p>${got ? `<b>+${got}!</b> ` : ''}✓ ${x.why} Here's the next one.</p>`, 'ok'); }
+    st.tries++; st.streak = 0; fb.className = 'bfeed no'; fb.innerHTML = st.tries >= 2 ? `<p>Here's how: ${x.why} Type it in to keep going.</p>` : `<p>Not quite. ${x.hint}</p>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => { if (e.target.closest('[data-check]')) check(); if (e.target.closest('[data-sskip2]')) next(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  next(); return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Math</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.body}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let colsC = null, storyC = null;
+const lessonsN = SLIDES.filter(s => s.test).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${(colsC ? colsC.points : 0) + (storyC ? storyC.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  const el = document.getElementById('t' + i);
+  if (s.test) makeSet(el, s.test, clean => { done[i] = clean ? 'first' : 'done'; score(); });
+  if (s.kind === 'cols') colsC = makeCols(el, score);
+  if (s.kind === 'story') storyC = makeStory(el, score);
+});
+const m0 = START_HASH.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
