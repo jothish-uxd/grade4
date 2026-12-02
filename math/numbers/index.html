@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers to 10 000 · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}.bfeed p+p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.art{display:block;width:100%;height:auto}.art.line{max-width:600px}
+/* place value builder */
+.pv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col{border-radius:16px;padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid transparent}
+.col.th{background:#f1ebfb}.col.hu{background:#e6f0fb}.col.te{background:#e3f4e6}.col.on{background:#fdf0d6}
+.col.hl{border-color:var(--purple)}
+.col h4{margin:0;font:600 15px var(--head-font);text-align:center;line-height:1.15}
+.col h4 small{display:block;font:400 12px var(--body-font);color:var(--muted)}
+.digit{font:800 44px ui-monospace,"SF Mono",Menlo,monospace;line-height:1}
+.col .steps{display:flex;gap:6px}.col .steps .btn{padding:2px 12px}
+.blocks{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;min-height:64px;max-width:120px}
+.readout{display:flex;flex-wrap:wrap;gap:20px 36px;margin-top:14px}
+.stat{display:flex;flex-direction:column;gap:6px}
+.stat .lbl{font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .val{font:700 30px var(--head-font)}
+.stat .val.sm{font-size:20px}
+.num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;letter-spacing:.02em}
+/* answers */
+.tin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tin input{width:170px;font:700 28px ui-monospace,"SF Mono",Menlo,monospace;text-align:center;border:3px solid var(--purple-line);border-radius:12px;padding:3px}
+.tin input:focus{outline:none;border-color:var(--purple)}
+.signq{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font:700 36px ui-monospace,"SF Mono",Menlo,monospace}
+.signbtns{display:flex;gap:8px}
+.sbtn{font:800 32px var(--head-font);width:64px;height:58px;border:3px solid var(--purple-line);border-radius:14px;background:#fff;cursor:pointer;color:var(--ink)}
+.sbtn:hover:not([disabled]){border-color:var(--purple)}
+.sbtn.right{border-color:var(--ok);background:var(--okbg)}.sbtn.wrong{border-color:var(--no);background:var(--nobg)}
+.slots{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.slot{min-width:100px;min-height:60px;border:3px dashed var(--purple-line);border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}
+.slot.filled{border-style:solid;border-color:#a9d8b8;background:var(--okbg)}
+.lt{font:800 26px var(--head-font);color:var(--muted)}
+.ocards{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ocard{font:700 26px ui-monospace,"SF Mono",Menlo,monospace;min-width:100px;min-height:60px;background:#fff;border:3px solid var(--purple-line);border-radius:14px;cursor:pointer;color:var(--ink)}
+.ocard:hover{border-color:var(--purple)}
+.ocard.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px;text-align:center}
+.cmp b{display:block;font:700 19px var(--head-font);margin-bottom:4px}
+.pvt{border-collapse:collapse;font:700 26px ui-monospace,"SF Mono",Menlo,monospace;margin:8px 0}
+.pvt th{font:600 14px var(--head-font);padding:4px 12px;border:2px solid var(--purple-line);background:var(--purple-bg)}
+.pvt td{border:2px solid var(--purple-line);padding:6px 18px;text-align:center;background:#fff}
+@media (max-width:620px){.pv{gap:5px}.digit{font-size:34px}.col h4{font-size:12px}.col h4 small{display:none}.col{padding:6px 2px 8px}.col .steps{gap:3px}.col .steps .btn{padding:0;width:28px;height:28px;min-width:0;font-size:16px}.blocks{max-width:76px}.prompt{font-size:19px}.signq{font-size:28px}.readout{gap:16px 22px}}
+</style>
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../../language-arts/">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Numbers to 10 000</div>
+  <h1>Numbers to 10 000</h1>
+  <p class="lead">Build numbers with thousands, hundreds, tens and ones. Read and write them, compare and order them, and round them to the nearest 10, 100 or 1000.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Number concepts lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: number concepts to 10 000, including place value, comparing, ordering and rounding.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const INK = '#1f2a37', RED = '#c8553d';
+const show = n => n >= 10000 ? '10 000' : String(n);               // BC style: 4-digit numbers have no space; 10 000 does
+const N_ = n => `<span class="num">${show(n)}</span>`;
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const w99 = n => n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+function words(n) {
+  if (n === 0) return 'zero'; if (n === 10000) return 'ten thousand';
+  const th = Math.floor(n / 1000), hu = Math.floor(n % 1000 / 100), r = n % 100, out = [];
+  if (th) out.push(ONES[th] + ' thousand'); if (hu) out.push(ONES[hu] + ' hundred'); if (r) out.push(w99(r));
+  return out.join(' ');
+}
+const digits = n => [Math.floor(n / 1000), Math.floor(n % 1000 / 100), Math.floor(n % 100 / 10), n % 10];
+const expanded = n => { const v = [1000, 100, 10, 1], d = digits(n), parts = d.map((x, i) => x * v[i]).filter(Boolean); return parts.length ? parts.join(' + ') : '0'; };
+const PLACES = ['thousands', 'hundreds', 'tens', 'ones'], PV = [1000, 100, 10, 1];
+const parseNum = s => { s = s.trim().replace(/[\s,]/g, ''); return /^\d{1,5}$/.test(s) ? +s : null; };
+const SIGN = { '-1': '<', '0': '=', '1': '>' };
+
+/* ---------- base-ten block icons ---------- */
+const ICON = {
+  0: `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 10 L10 2 H32 V24 L24 32 H2Z" fill="#c3b1ea" stroke="#6b4fa0" stroke-width="2"/><path d="M2 10 H24 V32 M24 10 L32 2" fill="none" stroke="#6b4fa0" stroke-width="2"/></svg>`,
+  1: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="2" fill="#8ab8ea" stroke="#2563a6" stroke-width="2"/><path d="M9.7 1v26M18.3 1v26M1 9.7h26M1 18.3h26" stroke="#2563a6" stroke-width="1"/></svg>`,
+  2: `<svg width="8" height="40" viewBox="0 0 8 40" aria-hidden="true"><rect x="1" y="1" width="6" height="38" rx="1.5" fill="#7cc87f" stroke="#2e7d4f" stroke-width="1.5"/></svg>`,
+  3: `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5" fill="#f4c04e" stroke="#c98f1c" stroke-width="1.5"/></svg>` };
+const blocksHTML = n => digits(n).map((d, i) => `<div class="blocks">${ICON[i].repeat(d)}</div>`);
+
+/* ---------- number lines ---------- */
+function lineSVG(lo, hi, step, o = {}) {      // o.marks:[{v,col,label}], o.labels: every Nth tick labelled, o.mid
+  const X0 = 40, X1 = 560, X = v => X0 + (X1 - X0) * (v - lo) / (hi - lo); let t = '';
+  const n = Math.round((hi - lo) / step);
+  for (let k = 0; k <= n; k++) { const v = lo + k * step, lab = o.labelEvery ? k % o.labelEvery === 0 : k === 0 || k === n;
+    t += `<line x1="${X(v)}" y1="58" x2="${X(v)}" y2="${lab ? 80 : 74}" stroke="${INK}" stroke-width="${lab ? 2.5 : 1.5}"/>${lab ? `<text x="${X(v)}" y="100" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="14" fill="${INK}">${show(v)}</text>` : ''}`; }
+  if (o.mid != null) t += `<line x1="${X(o.mid)}" y1="50" x2="${X(o.mid)}" y2="84" stroke="#9b7fd1" stroke-width="2" stroke-dasharray="4 3"/><text x="${X(o.mid)}" y="100" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#6b4fa0">${show(o.mid)}</text>`;
+  const m = (o.marks || []).map(({ v, col = RED, label = true }) => `<path d="M${X(v)} 54 l-8 -14 h16 z" fill="${col}"/>${label ? `<text x="${X(v)}" y="32" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="15" fill="${col}">${show(v)}</text>` : ''}`).join('');
+  return `<svg class="art line" viewBox="0 0 600 108" role="img" aria-label="A number line from ${lo} to ${hi}"><line x1="${X0}" y1="68" x2="${X1}" y2="68" stroke="${INK}" stroke-width="3"/>${t}${m}</svg>`;
+}
+function roundInfo(n, to) {
+  const lo = Math.floor(n / to) * to, hi = lo + to, mid = lo + to / 2, r = n >= mid ? hi : lo;
+  return { lo, hi, mid, r, text: n % to === 0 ? `${N_(n)} is already a multiple of ${to}, so it stays ${N_(n)}.` : `${N_(n)} is between ${N_(lo)} and ${N_(hi)}. The halfway point is ${N_(mid)}. ${N_(n)} is ${n >= mid ? (n === mid ? 'exactly halfway, and halfway rounds <b>up</b>' : 'past halfway') : 'before halfway'}, so it rounds to <b>${N_(r)}</b>.` };
+}
+const roundArt = (n, to) => { const R = roundInfo(n, to); return () => lineSVG(R.lo, R.hi, to / 10, { mid: R.mid, marks: [{ v: n }] }); };
+
+/* ---------- place value builder ---------- */
+let nav = null;
+function makeBuilder(host, o = {}) {
+  const st = { n: o.n == null ? 3405 : o.n };
+  const draw = () => { const d = digits(st.n), b = blocksHTML(st.n);
+    host.innerHTML = `<div class="pv">${['th', 'hu', 'te', 'on'].map((c, i) => `<div class="col ${c}"><h4>${PLACES[i][0].toUpperCase() + PLACES[i].slice(1)}<small>${['1000', '100', '10', '1'][i]} each</small></h4>
+        <span class="digit" aria-label="${d[i]} ${PLACES[i]}">${d[i]}</span><span class="steps"><button class="btn" data-pv="${i}-" aria-label="One less ${PLACES[i].slice(0, -1)}">−</button><button class="btn" data-pv="${i}+" aria-label="One more ${PLACES[i].slice(0, -1)}">+</button></span>${b[i]}</div>`).join('')}</div>
+      ${o.readout === false ? '' : `<div class="readout" aria-live="polite"><div class="stat"><span class="lbl">Number</span><span class="val num">${show(st.n)}</span></div>
+        <div class="stat"><span class="lbl">Expanded form</span><span class="val sm num">${expanded(st.n)}</span></div>
+        <div class="stat"><span class="lbl">In words</span><span class="val sm">${words(st.n)}</span></div></div>`}`;
+    nav && nav.refresh(); };
+  host.addEventListener('click', e => { const b = e.target.closest('[data-pv]'); if (!b) return; const i = +b.dataset.pv[0], up = b.dataset.pv[1] === '+', d = digits(st.n);
+    d[i] = up ? Math.min(9, d[i] + 1) : Math.max(0, d[i] - 1); st.n = d[0] * 1000 + d[1] * 100 + d[2] * 10 + d[3]; draw(); o.onChange && o.onChange(st.n); });
+  draw();
+  return { get: () => st.n, set: n => { st.n = n; draw(); } };
+}
+
+/* ---------- lesson pieces ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What to know</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, wds = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${wds.length ? `<ul class="vocab">${wds.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const L = 'ABCD';
+const mc = (q, choices, a, why, hints, art) => ({ type: 'mc', q, choices, a, why, hints, art });
+const numQ = (q, ans, why, hint, special, art) => ({ type: 'num', q, ans, why, hint, special, art });
+const signQ = (a, b, hint) => ({ type: 'sign', a, b, hint });
+const orderQ = ns => ({ type: 'order', ns });
+const pvTable = n => { const d = digits(n); return `<table class="pvt"><tr>${PLACES.map(p => `<th>${p[0].toUpperCase() + p.slice(1)}</th>`).join('')}</tr><tr>${d.map(x => `<td>${x}</td>`).join('')}</tr></table>`; };
+function cmpExplain(a, b) {
+  if (a === b) return `They're the <b>same number</b>!`;
+  const da = String(a).length, db = String(b).length;
+  if (da !== db) return `${N_(Math.max(a, b))} has more digits (it has ${Math.max(a, b) >= 1000 ? 'thousands' : 'hundreds'}), so it's greater.`;
+  const A = digits(a), B = digits(b), i = A.findIndex((x, k) => x !== B[k]);
+  return `Start on the left. ${i ? `The ${PLACES.slice(0, i).join(' and ')} are the same. ` : ''}In the <b>${PLACES[i]}</b> place, ${A[i]} ${A[i] > B[i] ? '>' : '<'} ${B[i]}, so ${N_(a)} ${a > b ? '>' : '<'} ${N_(b)}.`;
+}
+
+const SLIDES = [
+  { tag: 'Place value', q: 'Thousands, hundreds, tens and ones', builder: { n: 3405 },
+    body: ans(`Each digit has a <mark>value</mark> that depends on its <mark>place</mark>. In a 4-digit number, the places are <mark>thousands, hundreds, tens and ones</mark>.`, `<p>10 ones make 1 ten, 10 tens make 1 hundred, and 10 hundreds make 1 thousand. Each place is <b>10 times</b> the place to its right. Use the + and − buttons to build a number.</p>`),
+    rem: remember(`Same digit, different place, different value: the 7 in 7000 is worth much more than the 7 in 70.`, ['Place value', 'Digit', 'Thousands', 'Hundreds', 'Tens', 'Ones']),
+    test: [mc(`In ${N_(4738)}, what is the value of the <b>7</b>?`, ['7', '70', '700', '7000'], 2, `The 7 is in the <b>hundreds</b> place, so it's worth 7 hundreds = <b>700</b>.`, ['That\'s just the digit. What is it worth in its place?', 'The tens digit is 3. Look one place further left.', '', 'The thousands digit is 4.']),
+      mc(`Which digit is in the <b>hundreds</b> place in ${N_(6215)}?`, ['6', '2', '1', '5'], 1, `${pvTable(6215)}The hundreds digit is <b>2</b>.`, ['6 is in the thousands place.', '', '1 is in the tens place.', '5 is in the ones place.']),
+      numQ('What number has <b>3 thousands, 4 hundreds, 0 tens and 8 ones</b>?', 3408, `3000 + 400 + 8 = <b>3408</b>. The 0 holds the tens place.`, 'Write the digits in order: thousands, hundreds, tens, ones.', { 348: 'You need a 0 in the tens place! Otherwise the 3 becomes hundreds.' })] },
+  { tag: 'Reading numbers', q: 'Read and write numbers in words',
+    body: ans(`To read a 4-digit number, say the <mark>thousands</mark>, then the <mark>hundreds</mark>, then the last two digits.`, `<div class="cmp"><div><b class="num">2605</b>two thousand six hundred five</div><div><b class="num">7031</b>seven thousand thirty-one</div><div><b class="num">9400</b>nine thousand four hundred</div></div><p>Numbers from 21 to 99 get a hyphen: thirty-one, ninety-nine. 10 000 is "ten thousand." Some books put a space in big numbers, like 10 000.</p>`),
+    rem: remember(`If a place is empty, skip it when you read, but write a <b>0</b> when you write the number.`, ['Thousand', 'Hundred', 'Hyphen']),
+    test: [mc(`How do you write ${N_(2605)} in words?`, ['two thousand sixty-five', 'two thousand six hundred five', 'twenty-six hundred and five', 'two thousand six hundred fifty'], 1, `2 thousands, 6 hundreds, 0 tens, 5 ones: <b>two thousand six hundred five</b>.`, ['That would be 2065.', '', 'People sometimes say that out loud, but in math class we say the thousands first.', 'That would be 2650.']),
+      numQ('Write <b>seven thousand thirty-one</b> in numbers.', 7031, '7 thousands, 0 hundreds, 3 tens, 1 one = <b>7031</b>.', 'There are no hundreds, so the hundreds place gets a 0.', { 731: 'That\'s seven hundred thirty-one. You need a 0 for the hundreds: 7_31.', 70031: 'Too many digits! Seven thousand thirty-one has 4 digits.' }),
+      numQ('Write <b>five thousand two hundred</b> in numbers.', 5200, '5 thousands, 2 hundreds, 0 tens, 0 ones = <b>5200</b>.', 'Don\'t forget zeros for the empty tens and ones places.', { 52: 'That\'s fifty-two. Five thousand needs 4 digits.', 520: 'That\'s five hundred twenty. Five thousand needs 4 digits.' })] },
+  { tag: 'Expanded form', q: 'Expanded form',
+    body: ans(`<mark>Expanded form</mark> shows the value of each digit added together.`, `<p><span class="num">5263</span> = <span class="num">5000 + 200 + 60 + 3</span>. It's like taking the number apart into its places. If a digit is 0, you can leave it out: <span class="num">4050 = 4000 + 50</span>.</p>`),
+    rem: remember(`Standard form: <b class="num">5263</b>. Expanded form: <b class="num">5000 + 200 + 60 + 3</b>. Word form: <b>five thousand two hundred sixty-three</b>.`, ['Standard form', 'Expanded form', 'Word form']),
+    test: [numQ(`${N_('6000 + 300 + 40 + 9')} = ?`, 6349, '6 thousands, 3 hundreds, 4 tens, 9 ones = <b>6349</b>.', 'Put each digit in its place: thousands, hundreds, tens, ones.'),
+      mc(`What is the expanded form of ${N_(8072)}?`, [N_('800 + 70 + 2'), N_('8000 + 70 + 2'), N_('8000 + 700 + 2')], 1, `8 thousands, 0 hundreds, 7 tens, 2 ones: <b class="num">8000 + 70 + 2</b>.`, ['The 8 is in the thousands place, so it\'s worth 8000.', '', 'The 7 is in the tens place, not the hundreds.']),
+      numQ(`${N_('4000 + 5')} = ?`, 4005, 'No hundreds and no tens, so they get zeros: <b>4005</b>.', 'Use zeros for the hundreds and tens places.', { 45: 'That\'s only forty-five! 4000 needs 4 digits.', 405: 'That\'s four hundred five. You need two zeros: 4_ _5.' })] },
+  { tag: 'Zero holds a place', q: 'Zero as a placeholder',
+    body: ans(`A <mark>zero</mark> holds a place open so the other digits stay in the right places.`, `<div class="cmp"><div><b class="num">4500</b>4 thousands, <b>5 hundreds</b></div><div><b class="num">4050</b>4 thousands, <b>5 tens</b></div><div><b class="num">4005</b>4 thousands, <b>5 ones</b></div></div><p>Same digits, but the zeros move the 5 to a different place, so the numbers are very different!</p>`),
+    rem: remember(`Zero means "none in this place," but it's still important. Never leave it out.`, ['Zero', 'Placeholder']),
+    test: [mc('Which number has <b>5 hundreds</b>?', [N_(4050), N_(4500), N_(4005)], 1, `${pvTable(4500)}<b class="num">4500</b> has a 5 in the hundreds place.`, ['In 4050, the 5 is in the tens place.', '', 'In 4005, the 5 is in the ones place.']),
+      signQ(3090, 3900, 'Compare the hundreds digits.'),
+      numQ('Write <b>one thousand six</b> in numbers.', 1006, '1 thousand, 0 hundreds, 0 tens, 6 ones = <b>1006</b>.', 'Two empty places need two zeros.', { 16: 'That\'s sixteen. One thousand needs 4 digits.', 106: 'That\'s one hundred six. You need 4 digits: 1_ _6.', 1600: 'That\'s one thousand six hundred. The 6 should be in the ones place.' })] },
+  { tag: 'Comparing', q: 'Compare numbers',
+    body: ans(`To compare numbers, start at the <mark>left</mark> (the biggest place) and compare digit by digit until they're different.`, `<p>${N_(4738)} vs ${N_(4783)}: the thousands match (4 = 4), the hundreds match (7 = 7), but the tens are different: 3 < 8. So <b class="num">4738 &lt; 4783</b>. A number with more digits is always bigger: ${N_(1000)} > ${N_(999)}.</p>`),
+    rem: remember(`The open side of &lt; or &gt; faces the <b>bigger</b> number. Like a hungry crocodile!`, ['Greater than >', 'Less than <', 'Equal =']),
+    test: [signQ(4738, 4783, 'The thousands and hundreds are the same. Look at the tens.'), signQ(6201, 5999, 'Start with the thousands digits.'), signQ(999, 1001, 'Count the digits first!')] },
+  { tag: 'Ordering', q: 'Put numbers in order',
+    body: ans(`To order numbers, compare them using <mark>place value</mark>: look at the thousands first, then the hundreds, then tens, then ones.`, `<p>Order 3412, 3142 and 3421 from least to greatest: all have 3 thousands. Hundreds: 4, 1, 4, so <b class="num">3142</b> is smallest. Then compare 3412 and 3421 by the tens: 1 < 2. So: <b class="num">3142 &lt; 3412 &lt; 3421</b>.</p>`),
+    rem: remember(`Line the numbers up in your head, one on top of the other, so the places match.`, ['Least to greatest', 'Greatest to least']),
+    test: [orderQ([3412, 3142, 3421]), orderQ([7080, 7800, 7008, 7880]), orderQ([985, 9850, 5890, 8590])] },
+  { tag: 'Number line', q: 'Numbers on a number line to 10 000',
+    body: ans(`On a number line, numbers get <mark>bigger</mark> as you go to the <mark>right</mark>. Big jumps help you find where a number belongs.`, `${lineSVG(0, 10000, 1000, { labelEvery: 1, marks: [{ v: 6500 }] })}<p>6500 is halfway between 6000 and 7000.</p>`),
+    rem: remember(`Find the thousands it's between first, then estimate how far along it is.`, ['Number line', 'Estimate', 'Halfway']),
+    test: [mc('What number is the arrow pointing to?', [N_(250), N_(2500), N_(3500), N_(2050)], 1, 'The arrow is halfway between 2000 and 3000: <b class="num">2500</b>.', ['The line counts by thousands. The arrow is way past 250!', '', 'Look again: it\'s between 2000 and 3000.', '2050 would be very close to 2000.'], () => lineSVG(0, 10000, 1000, { labelEvery: 1, marks: [{ v: 2500, label: false }] })),
+      mc(`Which number is closer to ${N_(5000)}?`, [N_(4800), N_(5300)], 0, `${N_(4800)} is 200 away from 5000, and ${N_(5300)} is 300 away. So <b class="num">4800</b> is closer.`, ['', 'How far is each one from 5000? 5000 − 4800 = 200 and 5300 − 5000 = 300.'], () => lineSVG(4000, 6000, 100, { labelEvery: 10, marks: [{ v: 4800 }, { v: 5300, col: '#6b4fa0' }] }))] },
+  { tag: 'Rounding', q: 'Round to the nearest 10, 100 or 1000',
+    body: ans(`<mark>Rounding</mark> finds the nearest "friendly" number. Find the two round numbers it's between, then see which one it's <mark>closer</mark> to.`, `${lineSVG(4700, 4800, 10, { labelEvery: 10, mid: 4750, marks: [{ v: 4738 }] })}<p>Rounding 4738 to the nearest 100: it's between 4700 and 4800. The halfway point is 4750. 4738 is before halfway, so it rounds <b>down</b> to <b class="num">4700</b>.</p>
+      <div class="cmp"><div><b>Look one place to the right</b>of the place you're rounding to</div><div><b>0, 1, 2, 3, 4</b>round down</div><div><b>5, 6, 7, 8, 9</b>round up</div></div>`),
+    rem: remember(`Exactly halfway? Round <b>up</b>. 3500 rounded to the nearest 1000 is 4000.`, ['Round', 'Nearest', 'Halfway rounds up']),
+    test: [numQ(`Round ${N_(4738)} to the nearest <b>100</b>.`, 4700, roundInfo(4738, 100).text, 'It\'s between 4700 and 4800. Which is closer?', { 4800: '4738 is before 4750 (halfway), so it rounds down, not up.', 4740: 'That\'s rounding to the nearest 10. Round to the nearest hundred.' }, roundArt(4738, 100)),
+      numQ(`Round ${N_(4738)} to the nearest <b>1000</b>.`, 5000, roundInfo(4738, 1000).text, 'It\'s between 4000 and 5000. The halfway point is 4500.', { 4000: '4738 is past 4500 (halfway), so it rounds up.' }, roundArt(4738, 1000)),
+      numQ(`Round ${N_(3265)} to the nearest <b>10</b>.`, 3270, roundInfo(3265, 10).text, 'It\'s between 3260 and 3270. It ends in 5…', { 3260: 'It ends in 5, which is exactly halfway. Halfway rounds up!' }, roundArt(3265, 10))] },
+  { tag: 'Build it', q: 'Build the number challenge', kind: 'build',
+    body: ans(`Use the + and − buttons to build each number, then press <b>Check</b>. Some are in words and some are in expanded form. <b>10 points</b> on a first try.`) },
+  { tag: 'Number mix', q: 'Number mix challenge', kind: 'mix',
+    body: ans(`Place value, words, comparing and rounding, all mixed up. <b>10 points</b> on a first try, 5 on a second.`) },
+];
+
+/* ---------- widgets used by questions ---------- */
+const signHTML = (a, b) => `<div class="signq">${N_(a)}<span class="signbtns" role="group" aria-label="Choose less than, equal or greater than">${['<', '=', '>'].map(s => `<button class="sbtn" data-s="${s}" aria-label="${{ '<': 'less than', '=': 'equal to', '>': 'greater than' }[s]}">${s.replace('<', '&lt;').replace('>', '&gt;')}</button>`).join('')}</span>${N_(b)}</div>`;
+const choicesHTML = x => `<ul class="choices" role="list">${x.choices.map((c, j) => `<li><button class="choice" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>`;
+const numBox = () => `<div class="tin"><input inputmode="numeric" maxlength="7" aria-label="Your answer"><button class="btn primary" data-check>Check</button></div>`;
+function makeOrder(host, ns, o) {
+  const sorted = [...ns].sort((a, b) => a - b), st = { placed: [], misses: 0, order: shuffle(ns.map((_, i) => i)) };
+  const draw = (msg = `<p>Tap the <b>smallest</b> number first.</p>`, kind = '') => { const left = st.order.filter(i => !st.placed.includes(i)), done = !left.length;
+    host.innerHTML = `<div class="slots">${sorted.map((_, k) => `${k ? '<span class="lt">&lt;</span>' : ''}<span class="slot${k < st.placed.length ? ' filled' : ''}">${k < st.placed.length ? show(ns[st.placed[k]]) : ''}</span>`).join('')}</div>
+      ${done ? '' : `<div class="ocards">${left.map(i => `<button class="ocard" data-o="${i}">${show(ns[i])}</button>`).join('')}</div>`}
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div>${o.extra ? o.extra(done) : ''}`; nav && nav.refresh(); };
+  host.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; const i = +b.dataset.o, want = sorted[st.placed.length];
+    if (ns[i] === want) { st.placed.push(i); if (st.placed.length === ns.length) { o.onDone && o.onDone(st.misses === 0); return draw(`<p><b>In order!</b> ✓ ${st.placed.map(k => N_(ns[k])).join(' &lt; ')}</p>`, 'ok'); } return draw('<p>Yes! ✓ Now tap the next smallest.</p>', 'ok'); }
+    st.misses++; b.classList.add('miss'); setTimeout(() => b.classList.remove('miss'), 350);
+    const fb = host.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = `<p>Not yet: ${N_(ns[i])} isn't the smallest one left. ${cmpExplain(ns[i], want)}</p>`; nav && nav.refresh(); });
+  draw();
+}
+
+/* ---------- question set ---------- */
+function makeSet(el, qs, onDone) {
+  const st = { i: 0, clean: true, done: false, tries: 0 };
+  const finish = () => { if (st.i === qs.length - 1 && !st.done) { st.done = true; onDone && onDone(st.clean); } };
+  const draw = () => { const x = qs[st.i]; st.tries = 0;
+    const head = `<div class="board"><span class="ttab">Test your knowledge!</span>${qs.length > 1 ? `<p class="qcount">Question ${st.i + 1} of ${qs.length}</p>` : ''}`;
+    if (x.type === 'order') { el.innerHTML = `${head}<p class="prompt">Put these in order from <b>least to greatest</b>.</p><div data-ord></div></div>`;
+      makeOrder(el.querySelector('[data-ord]'), x.ns, { onDone: clean => { if (!clean) st.clean = false; finish(); }, extra: d => d && st.i < qs.length - 1 ? '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>' : d && qs.length > 1 ? '<p style="margin:8px 0 0"><b>All done!</b> Great job.</p>' : '' });
+      return nav && nav.refresh(); }
+    const body = x.type === 'mc' ? choicesHTML(x) : x.type === 'sign' ? signHTML(x.a, x.b) : numBox();
+    el.innerHTML = `${head}<p class="prompt">${x.type === 'sign' ? 'Which sign makes this true?' : x.q}</p>${x.art ? `<div>${x.art()}</div>` : ''}${body}
+      <div class="bfeed" aria-live="polite"><p>${x.type === 'num' ? 'Type your answer, then press Check.' : 'Tap your answer.'}</p></div></div>`;
+    nav && nav.refresh(); };
+  const ok = msg => { const last = st.i === qs.length - 1, fb = el.querySelector('.bfeed'); fb.className = 'bfeed ok';
+    fb.innerHTML = `<p><b>Yes!</b> ✓ ${msg}</p>${last ? (qs.length > 1 ? '<p><b>All done!</b> Great job.</p>' : '') : '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>'}`;
+    el.querySelectorAll('input,.choice,[data-check],.sbtn').forEach(b => b.disabled = true); finish(); nav && nav.refresh(); };
+  const bad = msg => { st.clean = false; st.tries++; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = msg; nav && nav.refresh(); };
+  const check = () => { const x = qs[st.i], v = parseNum(el.querySelector('.tin input').value);
+    if (v == null) return bad('<p>Type a number, like <b>4705</b>.</p>'); if (v === x.ans) return ok(x.why);
+    if (x.special && x.special[v]) return bad(`<p>Not quite. ${x.special[v]}</p>`);
+    bad(st.tries >= 1 ? `<p>Not quite. Here's how: ${x.why}</p><p>Type it in to keep going.</p>` : `<p>Not quite. ${x.hint}</p>`); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-nextq]')) { st.i++; return draw(); }
+    if (e.target.closest('[data-check]')) return check();
+    const x = qs[st.i], s = e.target.closest('.sbtn');
+    if (s && !s.disabled) { const want = SIGN[Math.sign(x.a - x.b)];
+      if (s.dataset.s === want) { s.classList.add('right'); return ok(cmpExplain(x.a, x.b)); }
+      s.classList.add('wrong'); s.disabled = true; return bad(`<p>Not quite. ${st.tries >= 1 ? cmpExplain(x.a, x.b) : x.hint}</p>`); }
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return; const j = +b.dataset.c;
+    if (j === x.a) { b.classList.add('right'); ok(x.why); } else { b.classList.add('wrong'); b.disabled = true; bad(`<p>Not quite. ${x.hints[j] || 'Try again!'}</p>`); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  draw();
+}
+
+/* ---------- challenges ---------- */
+const randN = () => { const d = [ri(1, 9), ri(0, 9), ri(0, 9), ri(0, 9)]; if (Math.random() < .4) d[ri(1, 3)] = 0; return d[0] * 1000 + d[1] * 100 + d[2] * 10 + d[3]; };
+function makeBuild(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, t: 0, how: '' }; let b;
+  const next = (msg, kind = '') => { st.t = randN(); st.tries = 0; st.how = pick(['words', 'expanded', 'places']);
+    const label = st.how === 'words' ? `<b>${words(st.t)}</b>` : st.how === 'expanded' ? `<b class="num">${expanded(st.t)}</b>` : `<b>${digits(st.t).map((d, i) => `${d} ${d === 1 ? PLACES[i].slice(0, -1) : PLACES[i]}`).join(', ')}</b>`;
+    el.innerHTML = `<div class="board"><span class="ttab">Build it</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">Build: ${label}</p><div data-b></div><div class="row"><button class="btn primary" data-bcheck>Check</button><button class="btn" data-bskip>Skip</button></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || '<p>Use the + and − buttons in each column.</p>'}</div></div>`;
+    b = makeBuilder(el.querySelector('[data-b]'), { n: 0, readout: false }); nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-bskip]')) return next();
+    if (!e.target.closest('[data-bcheck]')) return;
+    const n = b.get(), fb = el.querySelector('.bfeed');
+    if (n === st.t) { const got = st.tries === 0 ? 10 : 5; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      return next(`<p><b>+${got}!</b> ✓ ${N_(n)} = ${expanded(n)}. Here's the next one.</p>`, 'ok'); }
+    st.tries++; st.streak = 0; const A = digits(n), T = digits(st.t), wrong = PLACES.filter((_, i) => A[i] !== T[i]);
+    const list = wrong.length > 1 ? wrong.slice(0, -1).join(', ') + ' and ' + wrong.at(-1) : wrong[0];
+    fb.className = 'bfeed no'; fb.innerHTML = n === 0 ? '<p>Use the <b>+</b> buttons to add thousands, hundreds, tens and ones.</p>' : `<p>You built ${N_(n)}. Check the <b>${list}</b>.${st.tries >= 2 ? ` It should be ${N_(st.t)}.` : ''}</p>`; nav && nav.refresh();
+  });
+  next(); return st;
+}
+function mixQ() {
+  const kind = pick(['pv', 'cmp', 'round', 'words', 'cmp', 'round']), n = randN();
+  if (kind === 'pv') { const i = ri(0, 3), d = digits(n)[i]; if (!d) return mixQ();
+    const opts = [...new Set([d * PV[i], d, d * PV[(i + 1) % 4], d * PV[(i + 3) % 4]])].sort((a, b) => a - b);
+    return mc(`In ${N_(n)}, what is the value of the digit in the <b>${PLACES[i]}</b> place?`, opts.map(N_), opts.indexOf(d * PV[i]), `The ${PLACES[i]} digit is ${d}, worth <b class="num">${show(d * PV[i])}</b>.`, opts.map(() => `Find the ${PLACES[i]} place first. Each place is worth 10 times the one to its right.`)); }
+  if (kind === 'cmp') { let m; const t = Math.random(); if (t < .5) { const dd = digits(n); const k = ri(1, 3); dd[k] = (dd[k] + ri(1, 8)) % 10; m = dd[0] * 1000 + dd[1] * 100 + dd[2] * 10 + dd[3]; } else if (t < .8) m = randN(); else m = n;
+    return signQ(n, m, 'Start on the left and compare digit by digit.'); }
+  if (kind === 'round') { const to = pick([10, 100, 1000]); const R = roundInfo(n, to); return numQ(`Round ${N_(n)} to the nearest <b>${to}</b>.`, R.r, R.text, `Find the two multiples of ${to} it's between: ${N_(R.lo)} and ${N_(R.hi)}.`, null, roundArt(n, to)); }
+  return numQ(`Write <b>${words(n)}</b> in numbers.`, n, `<b class="num">${show(n)}</b> = ${expanded(n)}.`, 'Write the thousands, hundreds, tens and ones. Empty places get a 0.');
+}
+function makeMix(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, x: null };
+  const next = (msg = '', kind = '') => { st.x = mixQ(); st.tries = 0; const x = st.x;
+    const body = x.type === 'mc' ? choicesHTML(x) : x.type === 'sign' ? signHTML(x.a, x.b) : numBox();
+    el.innerHTML = `<div class="board"><span class="ttab">Number mix</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">${x.type === 'sign' ? 'Which sign makes this true?' : x.q}</p>${x.art ? `<div>${x.art()}</div>` : ''}${body}<div class="row"><button class="btn" data-mskip>Skip</button></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || '<p>' + (x.type === 'num' ? 'Type your answer, then press Check.' : 'Tap your answer.') + '</p>'}</div></div>`; nav && nav.refresh(); };
+  const win = why => { const got = st.tries === 0 ? 10 : st.tries === 1 ? 5 : 0; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+    next(`<p>${got ? `<b>+${got}!</b> ` : ''}✓ ${why} Here's the next one.</p>`, 'ok'); };
+  const miss = m => { st.tries++; st.streak = 0; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = `<p>${m}</p>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-mskip]')) return next();
+    const x = st.x;
+    if (e.target.closest('[data-check]')) { const v = parseNum(el.querySelector('.tin input').value); if (v == null) { const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = '<p>Type a number.</p>'; return; }
+      if (v === x.ans) return win(x.why); return miss(st.tries >= 1 ? `Here's how: ${x.why} Type it in.` : `Not quite. ${x.hint}`); }
+    const s = e.target.closest('.sbtn');
+    if (s && !s.disabled) { const want = SIGN[Math.sign(x.a - x.b)]; if (s.dataset.s === want) return win(cmpExplain(x.a, x.b)); s.classList.add('wrong'); s.disabled = true; return miss(`Not quite. ${st.tries >= 1 ? cmpExplain(x.a, x.b) : x.hint}`); }
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return;
+    if (+b.dataset.c === x.a) return win(x.why); b.classList.add('wrong'); b.disabled = true; miss(`Not quite. ${x.hints[+b.dataset.c] || 'Try again!'}`);
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); el.querySelector('[data-check]').click(); } });
+  next(); return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Math</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.body}${s.builder ? `<div class="board"><span class="ttab">Try it!</span><div id="x${i}"></div></div>` : ''}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let buildC = null, mixC = null;
+const lessonsN = SLIDES.filter(s => s.test).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${(buildC ? buildC.points : 0) + (mixC ? mixC.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  if (s.builder) makeBuilder(document.getElementById('x' + i), s.builder);
+  const el = document.getElementById('t' + i);
+  if (s.test) makeSet(el, s.test, clean => { done[i] = clean ? 'first' : 'done'; score(); });
+  if (s.kind === 'build') buildC = makeBuild(el, score);
+  if (s.kind === 'mix') mixC = makeMix(el, score);
+});
+const m0 = START_HASH.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
