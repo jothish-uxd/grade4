@@ -80,6 +80,7 @@
 
 <script src="../../assets/deck-nav.js"></script>
 <script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
 const INK = '#1f2a37', BLUE = '#2563a6', FILL = '#8ab8ea', RED = '#c8553d';
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -361,7 +362,7 @@ SLIDES.forEach((s, i) => {
   if (s.kind === 'build') build = makeBuild(el, score);
   if (s.kind === 'quiz') quiz = makeQuiz(el, score);
 });
-const m0 = location.hash.match(/^#q(\d+)$/);
+const m0 = START_HASH.match(/^#q(\d+)$/);
 nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
 score();
 new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });

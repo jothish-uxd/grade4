@@ -87,6 +87,7 @@ details.story[open]>summary{margin-bottom:4px}
 
 <script src="../../assets/deck-nav.js"></script>
 <script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
 /* ---------- stories ---------- */
 const STORIES = {
   kite: { title: 'The Runaway Kite', paras: [
@@ -347,7 +348,7 @@ document.addEventListener('click', e => {
   speaking = k; b.textContent = '⏹ Stop reading'; speechSynthesis.speak(u);
 });
 deck.addEventListener('toggle', () => nav.refresh(), true);
-const m0 = location.hash.match(/^#q(\d+)$/);
+const m0 = START_HASH.match(/^#q(\d+)$/);
 nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
 score();
 new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });

@@ -86,6 +86,7 @@
 
 <script src="../../assets/deck-nav.js"></script>
 <script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
 /* ---------- time helpers ---------- */
 const HOUR_C = '#2563a6', MIN_C = '#c8553d';
 const pad = n => String(n).padStart(2, '0');
@@ -376,7 +377,7 @@ SLIDES.forEach((s, i) => {
   if (s.kind === 'set') setC = makeSetChallenge(el, score);
   if (s.kind === 'read') readC = makeReadChallenge(el, score);
 });
-const m0 = location.hash.match(/^#q(\d+)$/);
+const m0 = START_HASH.match(/^#q(\d+)$/);
 nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
 score();
 new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
