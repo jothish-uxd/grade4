@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perimeter and Polygons · Math · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}.bfeed p+p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
+.shape{display:block;width:100%;max-width:380px;height:auto}
+.note{font-size:14px;color:var(--muted);margin:4px 0 0}
+.tin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tin input{width:96px;font:700 30px ui-monospace,"SF Mono",Menlo,monospace;text-align:center;border:3px solid var(--purple-line);border-radius:12px;padding:4px}
+.tin input:focus{outline:none;border-color:var(--purple)}
+.tin .unit{font:700 22px var(--head-font)}
+.sum{font:700 26px var(--head-font);min-height:40px}
+.side{cursor:pointer}
+.side:hover line.vis{stroke:#c8553d}
+.side:focus-visible{outline:none}.side:focus-visible line.vis{stroke:#1d4ed8}
+.cell{cursor:pointer}
+.cell:hover{fill:#d7e7f8;fill-opacity:1}
+.cell.on:hover{fill:#5a95d6}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat .lbl{font:600 13px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .val{font:700 28px var(--head-font)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0}
+.cmp div{background:var(--purple-bg);border-radius:14px;padding:10px 12px;text-align:center}
+.cmp b{display:block;font:700 17px var(--head-font)}
+.cmp svg{width:90px;height:70px;display:block;margin:4px auto}
+.formula{font:700 20px var(--head-font);background:#fff;border:2px dashed var(--purple-line);border-radius:12px;padding:6px 12px;display:inline-block}
+@media (max-width:620px){.qgrid{grid-template-columns:1fr}.prompt{font-size:19px}.shape{max-width:320px;margin:0 auto}}
+</style>
+</head>
+<body class="theme-math">
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../" aria-current="page">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../../language-arts/">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Math</a> › Perimeter</div>
+  <h1>Perimeter and Polygons</h1>
+  <p class="lead">Perimeter is the distance all the way around a shape. Walk around shapes, add up their sides, learn shortcuts for rectangles and regular polygons, and build your own shapes on a grid.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Perimeter lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>Follows BC's Grade 4 Math curriculum: perimeter of regular and irregular shapes, and regular and irregular polygons.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+const INK = '#1f2a37', BLUE = '#2563a6', FILL = '#8ab8ea', RED = '#c8553d';
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- grid shapes (squares on a grid) ---------- */
+const key = (x, y) => x + ',' + y;
+function boundary(cells) {           // ordered loops of unit edges, clockwise
+  const set = new Set(cells.map(([x, y]) => key(x, y))), edges = new Map();
+  for (const [x, y] of cells) {
+    const add = (ax, ay, bx, by, nx, ny) => { if (!set.has(key(x + nx, y + ny))) edges.set(key(ax, ay) + '>' + key(bx, by), [ax, ay, bx, by]); };
+    add(x, y, x + 1, y, 0, -1); add(x + 1, y, x + 1, y + 1, 1, 0); add(x + 1, y + 1, x, y + 1, 0, 1); add(x, y + 1, x, y, -1, 0);
+  }
+  const from = new Map(); for (const [k, e] of edges) { const s = key(e[0], e[1]); if (!from.has(s)) from.set(s, []); from.get(s).push(k); }
+  const used = new Set(), loops = [];
+  for (const [k0] of edges) { if (used.has(k0)) continue; const loop = []; let k = k0;
+    while (k && !used.has(k)) { used.add(k); const e = edges.get(k); loop.push(e); const nxt = (from.get(key(e[2], e[3])) || []).find(j => !used.has(j)); k = nxt; }
+    loops.push(loop); }
+  return loops;
+}
+const perimeterOf = cells => boundary(cells).reduce((s, l) => s + l.length, 0);
+function connected(cells) {
+  if (!cells.length) return false; const set = new Set(cells.map(([x, y]) => key(x, y))), seen = new Set([key(...cells[0])]), q = [cells[0]];
+  while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = key(x + dx, y + dy); if (set.has(k) && !seen.has(k)) { seen.add(k); q.push([x + dx, y + dy]); } } }
+  return seen.size === set.size;
+}
+function gridSVG(cells, W, H, o = {}) {
+  const U = o.u || 30, P = 26, w = W * U + 2 * P, h = H * U + 2 * P, X = x => P + x * U, Y = y => P + y * U;
+  let g = '';
+  for (let x = 0; x <= W; x++) g += `<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(H)}" stroke="#c9d6e6" stroke-width="1"/>`;
+  for (let y = 0; y <= H; y++) g += `<line x1="${X(0)}" y1="${Y(y)}" x2="${X(W)}" y2="${Y(y)}" stroke="#c9d6e6" stroke-width="1"/>`;
+  const set = new Set(cells.map(([x, y]) => key(x, y)));
+  let fills = '';
+  if (o.live) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const on = set.has(key(x, y)); fills += `<rect class="cell${on ? ' on' : ''}" data-cell="${x},${y}" x="${X(x) + 1}" y="${Y(y) + 1}" width="${U - 2}" height="${U - 2}" rx="3" fill="${on ? FILL : '#fff'}" fill-opacity="${on ? 1 : 0.01}"/>`; } }
+  else fills = cells.map(([x, y]) => `<rect x="${X(x)}" y="${Y(y)}" width="${U}" height="${U}" fill="${FILL}"/>`).join('');
+  const loops = boundary(cells);
+  const outline = loops.flat().map(([a, b, c, d]) => `<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="${BLUE}" stroke-width="4" stroke-linecap="round"/>`).join('');
+  let nums = '';
+  if (o.numbers) { let n = 0; for (const l of loops) for (const [a, b, c, d] of l) { n++; const mx = (X(a) + X(c)) / 2, my = (Y(b) + Y(d)) / 2, nx = Math.sign(d - b), ny = -Math.sign(c - a);
+    nums += `<circle cx="${mx + nx * 12}" cy="${my + ny * 12}" r="9" fill="${RED}"/><text x="${mx + nx * 12}" y="${my + ny * 12 + 4}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="${n > 9 ? 10 : 12}" fill="#fff">${n}</text>`; } }
+  return `<svg class="shape" viewBox="0 0 ${w} ${h}" role="${o.live ? 'group' : 'img'}" aria-label="${o.live ? 'Grid: tap squares to fill them' : 'A shape made of squares on a grid'}">${g}${fills}<g pointer-events="none">${outline}${nums}</g></svg>`;
+}
+
+/* ---------- labelled polygons ---------- */
+function polySVG(pts, labels, o = {}) {
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  let lab = '', ticks = '';
+  pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+    let nx = q[1] - p[1], ny = -(q[0] - p[0]); const len = Math.hypot(nx, ny); nx /= len; ny /= len;
+    if ((mx - cx) * nx + (my - cy) * ny < 0) { nx = -nx; ny = -ny; }
+    if (o.ticks) { const tx = nx * 9, ty = ny * 9; ticks += `<line x1="${mx - tx}" y1="${my - ty}" x2="${mx + tx}" y2="${my + ty}" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`; }
+    const off = o.ticks ? 30 : 22; if (labels[i]) lab += `<text x="${mx + nx * off}" y="${my + ny * off + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="${o.hl === i ? RED : INK}" paint-order="stroke" stroke="#fff" stroke-width="5">${labels[i]}</text>`; });
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs) - 50, y0 = Math.min(...ys) - 40, w = Math.max(...xs) - x0 + 50, h = Math.max(...ys) - y0 + 40;
+  return `<svg class="shape" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="${o.alt || 'A polygon with its side lengths labelled'}"><polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${o.fill || '#dcebfa'}" stroke="${BLUE}" stroke-width="4" stroke-linejoin="round"/>${ticks}${lab}</svg>`;
+}
+const regPts = (n, r = 80) => [...Array(n)].map((_, k) => { const a = Math.PI / 2 + Math.PI / n + 2 * Math.PI * k / n; return [Math.round(r * Math.cos(a) * 10) / 10, Math.round(r * Math.sin(a) * 10) / 10]; });
+const rectPts = (l, w) => { const s = Math.min(220 / l, 140 / w, 30), L = Math.max(l * s, 70), H = Math.max(w * s, 50); return [[0, 0], [L, 0], [L, H], [0, H]]; };
+function triPts(a, b, c) {           // base a, then sides b (right) and c (left), drawn to scale
+  const s = 200 / Math.max(a, b, c), x = (a * a + c * c - b * b) / (2 * a), y = Math.sqrt(Math.max(c * c - x * x, 1));
+  return [[0, 0], [a * s, 0], [x * s, -y * s]];
+}
+const regLab = (n, t) => [...Array(n - 1).fill(''), t];
+const NAMES = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 8: 'octagon' };
+
+/* ---------- lesson pieces ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What to know</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, wds = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${wds.length ? `<ul class="vocab">${wds.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}</section>`;
+const mini = (pts, o = {}) => polySVG(pts, pts.map(() => ''), { ...o, alt: o.alt || 'A shape' });
+const sumOf = s => s.reduce((a, b) => a + b, 0);
+// typed question: {art, q, ans, unit, h1, h2}
+const gridQ = (cells, W, H) => ({ type: 'type', art: () => gridSVG(cells, W, H), artShow: () => gridSVG(cells, W, H, { numbers: true }), q: 'What is the perimeter? Each little side is 1 unit.', ans: perimeterOf(cells), unit: 'units',
+  h1: 'Start at a corner and count every little side around the outside, all the way back to where you started.', show: `Each red number counts one side. The perimeter is <b>${perimeterOf(cells)} units</b>.`, done: `Counting every little side around the outside gives <b>${perimeterOf(cells)} units</b>.` });
+const addQ = (pts, sides, unit, extra = {}) => ({ type: 'type', art: () => polySVG(pts, sides.map(s => s + ' ' + unit)), q: 'What is the perimeter?', ans: sumOf(sides), unit,
+  h1: `Add all ${sides.length} sides together.`, show: `${sides.join(' + ')} = <b>${sumOf(sides)} ${unit}</b>`, ...extra });
+const L = 'ABCD';
+
+const SLIDES = [
+  { tag: 'What is perimeter?', q: 'What is perimeter?', walk: true,
+    body: ans(`<mark>Perimeter</mark> is the <mark>distance all the way around</mark> the outside of a shape.`, `<p>Imagine an ant walking along the edge of a shape until it gets back to where it started. How far it walked is the perimeter. To find it, <b>add up the lengths of all the sides</b>.</p>`),
+    rem: remember(`<b>Peri</b>meter = the <b>edge</b> all around. Think of a fence around a yard!`, ['Perimeter', 'Side', 'Units']),
+    test: [{ type: 'mc', q: 'What does perimeter measure?', choices: ['The space inside a shape', 'The distance around a shape', 'How many corners a shape has'], a: 1, why: 'Perimeter is the <b>distance around</b> the outside. (The space inside is called area.)', hints: ["That's called area. Perimeter is about the edge.", '', 'Corners are called vertices. Perimeter is a length.'] },
+      { type: 'mc', q: 'Grandpa wants to put a fence all around his garden. What does he need to know?', choices: ['The perimeter of the garden', 'The colour of the garden', 'The number of plants'], a: 0, why: 'A fence goes <b>all the way around</b>, so he needs the <b>perimeter</b>.', hints: ['', 'Colour doesn\'t tell you how long the fence is.', 'Plants are inside. The fence goes around the outside.'] }] },
+  { tag: 'Perimeter on a grid', q: 'Count the perimeter on a grid',
+    body: ans(`On a grid, each little side is <mark>1 unit</mark> long. Count every side around the outside.`, `<p>Only count the outside edges, not the lines inside the shape. Start at one corner and go all the way around, back to the start.</p>`),
+    rem: remember(`Put your finger on a corner and <b>count as you walk</b> around. Stop when you're back at the start.`, ['Unit', 'Grid']),
+    test: [gridQ([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], 5, 3),
+      gridQ([[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [3, 2]], 5, 4),
+      gridQ([[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], 4, 4)] },
+  { tag: 'Add the sides', q: 'Add up the side lengths',
+    body: ans(`When the sides have lengths written on them, <mark>add all the side lengths</mark> together.`, `<p>Don't forget the <b>units</b>! If the sides are in centimetres (cm), the perimeter is in centimetres too. Shapes on this page are not always drawn to scale, so trust the numbers.</p>`),
+    rem: remember(`Count the sides first, so you know how many numbers to add. Then cross each one off as you add it.`, ['cm = centimetres', 'm = metres']),
+    test: [addQ(triPts(8, 7, 5), [8, 7, 5], 'cm'),
+      addQ([[40, 0], [150, -20], [190, 70], [100, 140], [0, 90]], [6, 5, 7, 3, 4], 'm'),
+      addQ([[30, 0], [170, 0], [210, 100], [0, 100]], [5, 4, 9, 6], 'cm')] },
+  { tag: 'Rectangles', q: 'The rectangle shortcut',
+    body: ans(`A <mark>rectangle</mark>'s opposite sides are the same length. So you only need the <mark>length</mark> and the <mark>width</mark>.`, `<p>A rectangle that is 8 cm long and 3 cm wide has sides 8, 3, 8 and 3. Add them: 8 + 3 + 8 + 3 = <b>22 cm</b>. Shortcut: <span class="formula">2 × length + 2 × width</span></p>`),
+    rem: remember(`Only 2 sides labelled? The other 2 sides <b>match</b> the ones across from them.`, ['Length', 'Width', 'Opposite sides']),
+    test: [{ type: 'type', art: () => polySVG(rectPts(8, 3), ['8 cm', '3 cm', '', '']), q: 'What is the perimeter of this rectangle?', ans: 22, unit: 'cm', h1: 'The side across from 8 cm is also 8 cm, and the side across from 3 cm is also 3 cm.', show: '8 + 3 + 8 + 3 = <b>22 cm</b>' },
+      { type: 'type', art: () => polySVG(rectPts(12, 7), ['12 m', '7 m', '', '']), q: 'A playground is 12 m long and 7 m wide. What is its perimeter?', ans: 38, unit: 'm', h1: 'There are two 12 m sides and two 7 m sides.', show: '12 + 7 + 12 + 7 = <b>38 m</b>' },
+      { type: 'type', art: () => polySVG(rectPts(6, 6), ['6 cm', '', '', ''], { ticks: true }), q: 'All 4 sides of a square are the same. What is the perimeter?', ans: 24, unit: 'cm', h1: 'The little tick marks mean every side is the same: 6 cm.', show: '6 + 6 + 6 + 6 = 4 × 6 = <b>24 cm</b>' }] },
+  { tag: 'Regular polygons', q: 'Regular polygons: multiply!',
+    body: ans(`In a <mark>regular polygon</mark>, every side is the <mark>same length</mark>. So the perimeter is <mark>side × number of sides</mark>.`, `<p>Little <b>tick marks</b> on the sides mean they're equal. A regular hexagon with 4 cm sides has 6 sides: 6 × 4 = <b>24 cm</b>.</p>`),
+    rem: remember(`Equal sides? <b>Multiply</b> instead of adding: number of sides × side length.`, ['Regular polygon', 'Tick marks', 'Multiply']),
+    test: [{ type: 'type', art: () => polySVG(regPts(6), regLab(6, '4 cm'), { ticks: true }), q: 'This regular hexagon has 6 equal sides. What is its perimeter?', ans: 24, unit: 'cm', h1: 'There are 6 sides, and each one is 4 cm. 6 × 4 = ?', show: '6 × 4 = <b>24 cm</b>' },
+      { type: 'type', art: () => polySVG(regPts(5), regLab(5, '9 m'), { ticks: true }), q: 'This regular pentagon has 5 equal sides. What is its perimeter?', ans: 45, unit: 'm', h1: 'Count the sides: 5. Each is 9 m. 5 × 9 = ?', show: '5 × 9 = <b>45 m</b>' },
+      { type: 'type', art: () => polySVG(regPts(8), regLab(8, '5 cm'), { ticks: true }), q: 'A stop sign is a regular octagon. Each side is 5 cm. What is the perimeter?', ans: 40, unit: 'cm', h1: 'An octagon has 8 sides. 8 × 5 = ?', show: '8 × 5 = <b>40 cm</b>' }] },
+  { tag: 'Regular or irregular?', q: 'Regular or irregular polygon?',
+    body: ans(`A <mark>polygon</mark> is a closed shape with straight sides. It's <mark>regular</mark> if <b>all sides</b> and <b>all angles</b> are equal. If not, it's <mark>irregular</mark>.`,
+      `<div class="cmp"><div><b>Regular</b>${mini(regPts(6, 40), { ticks: true })}All sides and angles match</div><div><b>Irregular</b>${mini([[0, 0], [70, -10], [90, 30], [30, 50], [-10, 35]])}Sides or angles are different</div></div>`),
+    rem: remember(`A rectangle is <b>irregular</b>: its long sides and short sides are different. A square is regular!`, ['Polygon', 'Regular', 'Irregular', 'Angle']),
+    test: [{ type: 'mc', art: () => mini(rectPts(9, 4)), q: 'Is this rectangle regular or irregular?', choices: ['Regular', 'Irregular'], a: 1, why: 'Its long sides and short sides are different lengths, so a rectangle is <b>irregular</b>.', hints: ['Are all four sides the same length? Look at the long sides and the short sides.', ''] },
+      { type: 'mc', art: () => mini(regPts(6), { ticks: true }), q: 'Is this hexagon regular or irregular?', choices: ['Regular', 'Irregular'], a: 0, why: 'All 6 sides are equal (see the tick marks) and all the angles match. It\'s <b>regular</b>.', hints: ['', 'Look at the tick marks. They mean every side is the same.'] },
+      { type: 'mc', art: () => mini([[0, 40], [110, 0], [170, 80], [80, 140], [10, 110]]), q: 'Is this pentagon regular or irregular?', choices: ['Regular', 'Irregular'], a: 1, why: 'Its sides are all different lengths, so it\'s <b>irregular</b>.', hints: ['Are all 5 sides the same length?', ''] },
+      { type: 'mc', art: () => mini([[0, 0], [100, 0], [150, 80], [50, 80]], { ticks: true }), q: 'All 4 sides of this shape are equal, but the corners are not square. Regular or irregular?', choices: ['Regular', 'Irregular'], a: 1, why: 'Regular means equal sides <b>and</b> equal angles. Two of its angles are pointy and two are wide, so it\'s <b>irregular</b>. (This shape is called a rhombus.)', hints: ['Tricky! The sides match, but do the angles? Two corners are pointy and two are wide.', ''] }] },
+  { tag: 'Polygon names', q: 'Name that polygon',
+    body: ans(`Polygons are named by how many <mark>sides</mark> they have.`, `<div class="cmp">${[3, 4, 5, 6, 8].map(n => `<div><b>${NAMES[n][0].toUpperCase() + NAMES[n].slice(1)}</b>${mini(regPts(n, 34))}${n} sides</div>`).join('')}</div>`),
+    rem: remember(`<b>Tri</b> = 3 (tricycle), <b>quad</b> = 4, <b>penta</b> = 5, <b>hexa</b> = 6, <b>octa</b> = 8 (octopus!).`, ['Triangle', 'Quadrilateral', 'Pentagon', 'Hexagon', 'Octagon']),
+    test: [{ type: 'mc', art: () => mini([[0, 40], [110, 0], [170, 80], [80, 140], [10, 110]]), q: 'What is this polygon called?', choices: ['Quadrilateral', 'Pentagon', 'Hexagon', 'Octagon'], a: 1, why: 'It has <b>5 sides</b>, so it\'s a <b>pentagon</b>.', hints: ['A quadrilateral has 4 sides. Count again!', '', 'A hexagon has 6 sides. Count again!', 'An octagon has 8 sides. Count again!'] },
+      { type: 'mc', art: () => mini(regPts(8), { ticks: true }), q: 'What is this polygon called?', choices: ['Hexagon', 'Pentagon', 'Octagon', 'Triangle'], a: 2, why: 'It has <b>8 sides</b>, so it\'s an <b>octagon</b>, like a stop sign.', hints: ['A hexagon has 6 sides. Count again!', 'A pentagon has 5 sides. Count again!', '', 'A triangle has 3 sides. Count again!'] },
+      { type: 'mc', art: () => mini([[30, 0], [170, 0], [210, 100], [0, 100]]), q: 'What is this polygon called?', choices: ['Triangle', 'Pentagon', 'Quadrilateral', 'Hexagon'], a: 2, why: 'It has <b>4 sides</b>, so it\'s a <b>quadrilateral</b>.', hints: ['A triangle has 3 sides. Count again!', 'A pentagon has 5 sides. Count again!', '', 'A hexagon has 6 sides. Count again!'] }] },
+  { tag: 'Missing side', q: 'Find the missing side',
+    body: ans(`If you know the <mark>perimeter</mark> but one side is missing, <mark>add the sides you know</mark>, then <mark>subtract</mark> from the perimeter.`, `<p>A triangle has a perimeter of 18 cm. Two sides are 5 cm and 6 cm. 5 + 6 = 11, and 18 − 11 = <b>7 cm</b>. That's the missing side!</p>`),
+    rem: remember(`Perimeter − the sides you know = the <b>missing side</b>.`, ['Missing side', 'Subtract']),
+    test: [{ type: 'type', art: () => polySVG(triPts(7, 6, 5), ['?', '6 cm', '5 cm'], { hl: 0 }), q: 'The perimeter is 18 cm. How long is the missing side?', ans: 7, unit: 'cm', h1: 'Add the sides you know: 6 + 5 = 11. Then do 18 − 11.', show: '18 − (6 + 5) = 18 − 11 = <b>7 cm</b>' },
+      { type: 'type', art: () => polySVG(rectPts(7, 3), ['7 m', '?', '', ''], { hl: 1 }), q: 'This rectangle has a perimeter of 20 m. How wide is it?', ans: 3, unit: 'm', h1: 'The two long sides are 7 + 7 = 14. What\'s left for the two short sides? 20 − 14 = 6, and each short side gets half.', show: '20 − 14 = 6, and 6 ÷ 2 = <b>3 m</b>' },
+      { type: 'type', art: () => polySVG(rectPts(7, 7), ['?', '', '', ''], { ticks: true, hl: 0 }), q: 'This square has a perimeter of 28 cm. How long is each side?', ans: 7, unit: 'cm', h1: 'A square has 4 equal sides. What number times 4 makes 28?', show: '28 ÷ 4 = <b>7 cm</b>' }] },
+  { tag: 'Shape builder', q: 'Shape builder challenge', kind: 'build',
+    body: ans(`Tap squares on the grid to build a shape. Make its perimeter match the target, then press <b>Check</b>. Keep the squares touching side to side!`, `<p>Try this: different shapes can have the <b>same</b> perimeter. Can you find more than one?</p>`) },
+  { tag: 'Perimeter challenge', q: 'Perimeter challenge', kind: 'quiz',
+    body: ans(`Find the perimeter of each shape. <b>10 points</b> on a first try, 5 on a second.`) },
+];
+
+/* ---------- question set ---------- */
+let nav = null;
+const unitBox = unit => `<div class="tin"><input inputmode="numeric" maxlength="4" aria-label="Perimeter"><span class="unit">${unit}</span><button class="btn primary" data-check>Check</button></div>`;
+function makeSet(el, qs, onDone) {
+  const st = { i: 0, clean: true, done: false, tries: 0 };
+  const draw = () => { const x = qs[st.i]; st.tries = 0;
+    const right = x.type === 'mc' ? `<ul class="choices" role="list">${x.choices.map((c, j) => `<li><button class="choice" data-c="${j}"><span class="l" aria-hidden="true">${L[j]}</span><span>${c}</span></button></li>`).join('')}</ul>` : unitBox(x.unit);
+    el.innerHTML = `<div class="board"><span class="ttab">Test your knowledge!</span>${qs.length > 1 ? `<p class="qcount">Question ${st.i + 1} of ${qs.length}</p>` : ''}<p class="prompt">${x.q}</p>
+      ${x.art ? `<div class="qgrid"><div data-art>${x.art()}</div><div>${right}</div></div>` : right}
+      <div class="bfeed" aria-live="polite"><p>${x.type === 'mc' ? 'Tap an answer to check it.' : 'Type the number, then press Check.'}</p></div></div>`;
+    nav && nav.refresh();
+  };
+  const ok = msg => { const last = st.i === qs.length - 1, fb = el.querySelector('.bfeed'); fb.className = 'bfeed ok';
+    fb.innerHTML = `<p><b>Yes!</b> ✓ ${msg}</p>${last ? (qs.length > 1 ? '<p><b>All done!</b> Great job.</p>' : '') : '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>'}`;
+    el.querySelectorAll('input,.choice,[data-check]').forEach(b => b.disabled = true);
+    if (last && !st.done) { st.done = true; onDone && onDone(st.clean); } nav && nav.refresh(); };
+  const bad = msg => { st.clean = false; st.tries++; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no'; fb.innerHTML = msg; nav && nav.refresh(); };
+  const check = () => { const x = qs[st.i], v = el.querySelector('.tin input').value.trim();
+    if (!/^\d+$/.test(v)) return bad('<p>Type a number in the box.</p>');
+    if (+v === x.ans) return ok(x.done || x.show);
+    if (st.tries >= 1) { if (x.artShow) el.querySelector('[data-art]').innerHTML = x.artShow(); return bad(`<p>Not quite. Here's how: ${x.show}</p><p>Type it in to keep going.</p>`); }
+    bad(`<p>Not quite. ${x.h1}</p>`); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-nextq]')) { st.i++; return draw(); }
+    if (e.target.closest('[data-check]')) return check();
+    const b = e.target.closest('.choice'); if (!b || b.disabled) return;
+    const x = qs[st.i], j = +b.dataset.c;
+    if (j === x.a) { b.classList.add('right'); ok(x.why); } else { b.classList.add('wrong'); b.disabled = true; bad(`<p>Not quite. ${x.hints[j] || 'Try again!'}</p>`); }
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  draw();
+}
+
+/* ---------- walk around a rectangle ---------- */
+function makeWalk(el) {
+  const sides = [6, 4, 6, 4], U = 34, P = 30, W = 6 * U, H = 4 * U;
+  const seg = [[P, P, P + W, P], [P + W, P, P + W, P + H], [P + W, P + H, P, P + H], [P, P + H, P, P]];
+  const st = { got: [] };
+  const draw = () => {
+    let grid = ''; for (let x = 0; x <= 6; x++) grid += `<line x1="${P + x * U}" y1="${P}" x2="${P + x * U}" y2="${P + H}" stroke="#c9d6e6"/>`; for (let y = 0; y <= 4; y++) grid += `<line x1="${P}" y1="${P + y * U}" x2="${P + W}" y2="${P + y * U}" stroke="#c9d6e6"/>`;
+    const lines = seg.map((s, i) => { const on = st.got.includes(i), mx = (s[0] + s[2]) / 2, my = (s[1] + s[3]) / 2, nx = i === 1 ? 1 : i === 3 ? -1 : 0, ny = i === 0 ? -1 : i === 2 ? 1 : 0;
+      return `<g class="side" data-side="${i}" tabindex="0" role="button" aria-label="Side ${i + 1}${on ? ', ' + sides[i] + ' units' : ''}"><line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="transparent" stroke-width="26"/><line class="vis" x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="${on ? RED : BLUE}" stroke-width="${on ? 8 : 5}" stroke-linecap="round"/>${on ? `<text x="${mx + nx * 20}" y="${my + ny * 18 + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="${RED}">${sides[i]}</text>` : ''}</g>`; }).join('');
+    const all = st.got.length === 4;
+    el.innerHTML = `<div class="board"><span class="ttab">Try it!</span><p class="prompt">Tap each side to measure it. Each little square is 1 unit.</p>
+      <div class="qgrid"><svg class="shape" viewBox="0 0 ${W + 2 * P} ${H + 2 * P}"><rect x="${P}" y="${P}" width="${W}" height="${H}" fill="#dcebfa"/>${grid}${lines}</svg>
+      <div><div class="stat"><span class="lbl">Distance walked</span><span class="sum">${st.got.length ? st.got.map(i => sides[i]).join(' + ') + ' = ' + sumOf(st.got.map(i => sides[i])) : '0'} units</span></div>
+      <div class="bfeed ${all ? 'ok' : ''}" aria-live="polite"><p>${all ? `<b>You walked all the way around!</b> The perimeter is <b>20 units</b>.` : `${4 - st.got.length} side${4 - st.got.length === 1 ? '' : 's'} to go.`}</p></div>
+      ${all ? '<div class="row"><button class="btn" data-walkreset>Walk again</button></div>' : ''}</div></div></div>`;
+    nav && nav.refresh();
+  };
+  const tap = i => { if (!st.got.includes(i)) { st.got.push(i); draw(); el.querySelector(`[data-side="${i}"]`)?.focus(); } };
+  el.addEventListener('click', e => { if (e.target.closest('[data-walkreset]')) { st.got = []; return draw(); } const s = e.target.closest('[data-side]'); if (s) tap(+s.dataset.side); });
+  el.addEventListener('keydown', e => { const s = e.target.closest('[data-side]'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(+s.dataset.side); } });
+  draw();
+}
+
+/* ---------- shape builder ---------- */
+const BUILD = [{ p: 10 }, { p: 8 }, { n: 6, p: 10 }, { p: 12 }, { n: 6, p: 14 }, { n: 4, p: 10 }, { p: 14 }, { n: 8, p: 12 }, { p: 16 }, { n: 5, p: 12 }];
+function makeBuild(el, onPoint) {
+  const W = 8, H = 6, st = { cells: new Set(), r: 0, points: 0, tries: 0, show: false };
+  const cellsArr = () => [...st.cells].map(k => k.split(',').map(Number));
+  const draw = (msg, kind = '') => { const t = BUILD[st.r % BUILD.length];
+    el.innerHTML = `<div class="board"><span class="ttab">Shape builder</span>
+      <div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span></div>
+      <p class="prompt">Build a shape with a perimeter of <b>${t.p} units</b>${t.n ? ` using exactly <b>${t.n} squares</b>` : ''}.</p>
+      <div class="qgrid"><div data-grid>${gridSVG(cellsArr(), W, H, { live: true, u: 34, numbers: st.show })}</div>
+      <div><div class="stat"><span class="lbl">Squares</span><span class="val">${st.cells.size}</span></div>
+      <div class="row"><button class="btn primary" data-bcheck>Check</button><button class="btn" data-bclear>Clear</button><button class="btn" data-bskip>New target</button></div></div></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || '<p>Tap squares to fill them in. Tap again to remove one.</p>'}</div></div>`;
+    nav && nav.refresh();
+  };
+  el.addEventListener('click', e => {
+    const c = e.target.closest('[data-cell]');
+    if (c) { const k = c.dataset.cell; st.cells.has(k) ? st.cells.delete(k) : st.cells.add(k); st.show = false; return draw(); }
+    if (e.target.closest('[data-bclear]')) { st.cells.clear(); st.show = false; return draw(); }
+    if (e.target.closest('[data-bskip]')) { st.r++; st.cells.clear(); st.tries = 0; st.show = false; return draw(); }
+    if (!e.target.closest('[data-bcheck]')) return;
+    const t = BUILD[st.r % BUILD.length], arr = cellsArr();
+    if (!arr.length) return draw('<p>Tap some squares first!</p>', 'no');
+    if (!connected(arr)) return draw('<p>Keep all your squares touching <b>side to side</b> so they make one shape.</p>', 'no');
+    const p = perimeterOf(arr); st.show = true;
+    if (p === t.p && (!t.n || arr.length === t.n)) {
+      const got = st.tries === 0 ? 10 : 5; st.points += got; onPoint();
+      const msg = `<p><b>+${got}!</b> ✓ The red numbers count your shape's ${p} sides. Perimeter = <b>${p} units</b>.</p><div class="row"><button class="btn primary" data-bskip>Next target →</button></div>`;
+      st.tries = 0; return draw(msg, 'ok');
+    }
+    st.tries++;
+    const nmsg = t.n && arr.length !== t.n ? ` You need exactly <b>${t.n} squares</b>, and you have ${arr.length}.` : '';
+    const pmsg = p === t.p ? `The perimeter is right: <b>${p} units</b>!` : `The red numbers count your shape's sides: its perimeter is <b>${p} units</b>. You need ${t.p}. ${p < t.p ? 'Make it longer or stretchier.' : 'Make it more compact, like a square.'}`;
+    draw(`<p>${pmsg}${nmsg}</p>`, 'no');
+  });
+  draw();
+  return st;
+}
+
+/* ---------- perimeter challenge ---------- */
+function randomShape() {
+  const kind = pick(['rect', 'reg', 'tri', 'grid', 'rect', 'reg']), unit = pick(['cm', 'm']);
+  if (kind === 'rect') { const l = ri(3, 12), w = ri(2, l - 1); return { art: () => polySVG(rectPts(l, w), [`${l} ${unit}`, `${w} ${unit}`, '', '']), q: 'What is the perimeter of this rectangle?', ans: 2 * l + 2 * w, unit, h1: `The sides across from each other match: ${l}, ${w}, ${l} and ${w}.`, show: `${l} + ${w} + ${l} + ${w} = <b>${2 * l + 2 * w} ${unit}</b>` }; }
+  if (kind === 'reg') { const n = pick([3, 4, 5, 6, 8]), s = ri(2, 10); return { art: () => polySVG(regPts(n), regLab(n, `${s} ${unit}`), { ticks: true }), q: `This regular ${NAMES[n] === 'quadrilateral' ? 'square' : NAMES[n]} has equal sides. What is its perimeter?`, ans: n * s, unit, h1: `Count the sides: ${n}. Each side is ${s} ${unit}.`, show: `${n} × ${s} = <b>${n * s} ${unit}</b>` }; }
+  if (kind === 'tri') { let a, b, c; do { a = ri(4, 12); b = ri(3, 11); c = ri(3, 11); } while (a + b <= c + 1 || a + c <= b + 1 || b + c <= a + 1); return { art: () => polySVG(triPts(a, b, c), [`${a} ${unit}`, `${b} ${unit}`, `${c} ${unit}`]), q: 'What is the perimeter of this triangle?', ans: a + b + c, unit, h1: 'Add all 3 sides together.', show: `${a} + ${b} + ${c} = <b>${a + b + c} ${unit}</b>` }; }
+  // random grid shape
+  let cells; const n = ri(4, 8);
+  cells = [[2, 1]]; const set = new Set(['2,1']);
+  while (cells.length < n) { const [x, y] = pick(cells), [dx, dy] = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]), nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx > 5 || ny > 3 || set.has(key(nx, ny))) continue; set.add(key(nx, ny)); cells.push([nx, ny]); }
+  return gridQ(cells, 6, 4);
+}
+function makeQuiz(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, x: null };
+  const next = (msg = '<p>Type the number, then press Check.</p>', kind = '') => { st.x = randomShape(); st.tries = 0;
+    el.innerHTML = `<div class="board"><span class="ttab">Perimeter challenge</span>
+      <div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <p class="prompt">${st.x.q}</p><div class="qgrid"><div data-art>${st.x.art()}</div><div>${unitBox(st.x.unit)}<div class="row"><button class="btn" data-qskip>Skip</button></div></div></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div></div>`; nav && nav.refresh(); };
+  const check = () => { const v = el.querySelector('.tin input').value.trim(), fb = el.querySelector('.bfeed'), x = st.x;
+    if (!/^\d+$/.test(v)) { fb.className = 'bfeed no'; fb.innerHTML = '<p>Type a number in the box.</p>'; return; }
+    if (+v === x.ans) { const got = st.tries === 0 ? 10 : st.tries === 1 ? 5 : 0; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      return next(`<p>${got ? `<b>+${got}!</b> ` : ''}✓ ${(x.done || x.show).replace(/\.$/, '')}. Here's the next one.</p>`, 'ok'); }
+    st.tries++; st.streak = 0; fb.className = 'bfeed no';
+    if (st.tries >= 2) { if (x.artShow) el.querySelector('[data-art]').innerHTML = x.artShow(); fb.innerHTML = `<p>Here's how: ${x.show}. Type it in to keep going.</p>`; }
+    else fb.innerHTML = `<p>Not quite. ${x.h1}</p>`;
+    nav && nav.refresh(); };
+  el.addEventListener('click', e => { if (e.target.closest('[data-check]')) check(); if (e.target.closest('[data-qskip]')) next(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tin input')) { e.preventDefault(); check(); } });
+  next(); return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 Math</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.body}${s.walk ? `<div id="w${i}"></div>` : ''}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let build = null, quiz = null;
+const lessonsN = SLIDES.filter(s => s.test).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${(build ? build.points : 0) + (quiz ? quiz.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  if (s.walk) makeWalk(document.getElementById('w' + i));
+  const el = document.getElementById('t' + i);
+  if (s.test) makeSet(el, s.test, clean => { done[i] = clean ? 'first' : 'done'; score(); });
+  if (s.kind === 'build') build = makeBuild(el, score);
+  if (s.kind === 'quiz') quiz = makeQuiz(el, score);
+});
+const m0 = location.hash.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
