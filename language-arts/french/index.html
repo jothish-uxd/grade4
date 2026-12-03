@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French · Language Arts · Grade 4 · Learning Hub</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<style>
+.lesson h2{margin-bottom:12px}
+.board{background:#fff;border:2px solid var(--purple-line);border-radius:20px;padding:0 18px 16px;margin-top:6px}
+.board .ttab{display:inline-block;font:600 20px var(--head-font);background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:12px;padding:4px 16px;transform:translateY(-50%);margin-bottom:-6px}
+.qcount{font:600 14px var(--head-font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.prompt{font:600 22px var(--head-font);margin:2px 0 12px}
+.bfeed{min-height:48px;border-radius:14px;padding:10px 14px;background:#fff8e6;border:2px solid #f1dcb0;margin-top:10px}
+.bfeed.ok{background:var(--okbg);border-color:#a9d8b8}.bfeed.no{background:var(--nobg);border-color:#f0b4ae}
+.bfeed p{margin:0}.bfeed p+p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.points{font:700 20px var(--head-font);color:var(--purple)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+/* word cards */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:8px 0 4px}
+.wcard{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border:2.5px solid var(--purple-line);border-radius:16px;padding:12px 8px 10px;cursor:pointer;color:var(--ink);font:inherit}
+.wcard:hover{border-color:var(--purple);background:#fbf9ff}
+.wcard.playing{border-color:var(--purple);box-shadow:0 0 0 4px var(--purple-line)}
+.pic{font-size:40px;line-height:1;height:46px;display:flex;align-items:center;justify-content:center}
+.swatch{display:inline-block;width:46px;height:46px;border-radius:50%;border:3px solid #1f2a37}
+.numpic{font:800 34px var(--head-font);color:#6b4fa0}
+.fr{font:700 21px var(--head-font);color:var(--ink)}
+.en{font-size:15px;color:var(--muted)}
+.say{font-size:13px;color:#6b4fa0;font-style:italic}
+.wcard .spk{font-size:14px;color:var(--purple);font-weight:700}
+.note{background:#fff8e6;border:2px solid #f1dcb0;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:16px}
+.note b{font-family:var(--head-font)}
+.voice{font-size:14px;color:var(--muted);margin:4px 0 0}
+.phrase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.phrase button{text-align:left;background:var(--purple-bg);border:2px solid var(--purple-line);border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:4px}
+.phrase button:hover{border-color:var(--purple)}
+.phrase .fr{font-size:20px}
+/* questions */
+.listen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.bigplay{font:700 20px var(--head-font);background:var(--purple);color:#fff;border:none;border-radius:999px;padding:12px 22px;cursor:pointer}
+.bigplay:hover{filter:brightness(1.08)}
+.pchoices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pchoice{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:3px solid var(--purple-line);border-radius:16px;padding:12px 6px;cursor:pointer;color:var(--ink);font:600 16px var(--head-font)}
+.pchoice:hover:not([disabled]){border-color:var(--purple)}
+.pchoice.right{border-color:var(--ok);background:var(--okbg)}.pchoice.wrong{border-color:var(--no);background:var(--nobg)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.mcard{font:700 20px var(--head-font);background:#fff;border:3px solid var(--purple-line);border-radius:16px;min-height:78px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.mcard .pic{font-size:28px;height:30px}
+.mcard:hover:not([disabled]){border-color:var(--purple)}
+.mcard.sel{border-color:var(--purple);background:var(--purple-bg);box-shadow:0 0 0 3px var(--purple-line)}
+.mcard.done{border-color:#a9d8b8;background:var(--okbg);color:#2e7d4f;cursor:default}
+.mcard.miss{border-color:var(--no);background:var(--nobg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (max-width:620px){.words{grid-template-columns:repeat(2,1fr)}.pchoices{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(3,1fr)}.mcard{font-size:16px}.prompt{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Subjects">
+  <a class="brand" href="../../">Learning Hub<small>Grade 4</small></a>
+  <ul>
+    <li><a href="../../social-studies/">Social Studies</a></li>
+    <li><a href="../../math/">Math</a></li>
+    <li><a href="../../science/">Science</a></li>
+    <li><a href="../" aria-current="page">Language Arts</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="kicker"><a href="../../">Home</a> › Grade 4 › <a href="../">Language Arts</a> › French</div>
+  <h1 lang="fr">Bonjour! Let's learn French</h1>
+  <p class="lead">Tap any word to hear it said in French. Learn greetings, numbers, colours, days, family, animals, classroom things and food, then play listening and matching games.</p>
+
+  <div class="toolbar" role="region" aria-label="Lesson controls">
+    <div class="deck-top">
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="score" id="score"></span>
+    </div>
+    <ul class="dots" id="dots" aria-label="Jump to a step"></ul>
+  </div>
+  <p class="swipe-hint">Swipe left or right with two fingers on the trackpad, use the ← → arrow keys, or tap the arrows to move between steps.</p>
+
+  <div class="deck-wrap">
+    <button class="side-nav prev" id="prev" aria-label="Previous">‹</button>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="French lessons"></div>
+    <button class="side-nav next" id="next" aria-label="Next">›</button>
+  </div>
+
+  <footer>In Surrey schools, Core French starts in Grade 5, so this is a head start. Words are the ones used in Canadian French. The sounds come from your device's French voice, so they may vary a little between computers.</footer>
+</div>
+
+<script src="../../assets/deck-nav.js"></script>
+<script>
+const START_HASH = location.hash;   // read before any widget refreshes the carousel
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- speaking (device voice, Canadian French if available) ---------- */
+let VOICE = null;
+function findVoice() { if (!('speechSynthesis' in window)) return; const vs = speechSynthesis.getVoices();
+  VOICE = vs.find(v => /fr[-_]CA/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null; updateVoiceNote(); }
+if ('speechSynthesis' in window) { findVoice(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', findVoice); }
+function speak(text, el) {
+  if (!('speechSynthesis' in window)) return false;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = VOICE ? VOICE.lang : 'fr-CA'; if (VOICE) u.voice = VOICE; u.rate = .85;
+  if (el) { el.classList.add('playing'); u.onend = u.onerror = () => el.classList.remove('playing'); }
+  speechSynthesis.speak(u); return true;
+}
+function updateVoiceNote() { document.querySelectorAll('[data-voicenote]').forEach(n => n.textContent = !('speechSynthesis' in window) ? 'This browser can\'t speak, so read the sound guides instead.' : VOICE ? `Voice: ${VOICE.name} (${VOICE.lang})` : 'No French voice found on this device yet, so the words may sound English. On a Mac, add one in System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.'); }
+
+/* ---------- vocabulary ---------- */
+// each: [french, english, sound guide, picture]  (picture: emoji, '#hex' colour swatch, or 'n:7' number)
+const SETS = {
+  greet: [['Bonjour', 'Hello / Good morning', 'bohn-ZHOOR', '👋'], ['Salut', 'Hi / Bye (with friends)', 'sah-LOO', '🙋'], ['Au revoir', 'Goodbye', 'oh ruh-VWAHR', '👋🏽'], ['Merci', 'Thank you', 'mair-SEE', '🙏'],
+    ['S\'il vous plaît', 'Please', 'seel voo PLAY', '🥺'], ['Oui', 'Yes', 'WEE', '👍'], ['Non', 'No', 'NOHN', '👎'], ['Bonne nuit', 'Good night', 'bun NWEE', '🌙']],
+  num: [['zéro', 'zero', 'zay-ROH', 'n:0'], ['un', 'one', 'UHN', 'n:1'], ['deux', 'two', 'DUH', 'n:2'], ['trois', 'three', 'TRWAH', 'n:3'], ['quatre', 'four', 'KAT-ruh', 'n:4'], ['cinq', 'five', 'SANK', 'n:5'], ['six', 'six', 'SEESS', 'n:6'],
+    ['sept', 'seven', 'SET', 'n:7'], ['huit', 'eight', 'WEET', 'n:8'], ['neuf', 'nine', 'NUHF', 'n:9'], ['dix', 'ten', 'DEESS', 'n:10'], ['onze', 'eleven', 'OHNZ', 'n:11'], ['douze', 'twelve', 'DOOZ', 'n:12'], ['treize', 'thirteen', 'TREZ', 'n:13'],
+    ['quatorze', 'fourteen', 'ka-TORZ', 'n:14'], ['quinze', 'fifteen', 'KANZ', 'n:15'], ['seize', 'sixteen', 'SEZ', 'n:16'], ['dix-sept', 'seventeen', 'dee-SET', 'n:17'], ['dix-huit', 'eighteen', 'dee-ZWEET', 'n:18'], ['dix-neuf', 'nineteen', 'deez-NUHF', 'n:19'], ['vingt', 'twenty', 'VAN', 'n:20']],
+  col: [['rouge', 'red', 'ROOZH', '#e23b2e'], ['bleu', 'blue', 'BLUH', '#2f6fd6'], ['jaune', 'yellow', 'ZHOHN', '#f6cd2b'], ['vert', 'green', 'VAIR', '#3aa35a'], ['orange', 'orange', 'oh-RAHNZH', '#f28a1e'],
+    ['violet', 'purple', 'vee-oh-LAY', '#8a55c9'], ['rose', 'pink', 'ROHZ', '#f29ac2'], ['noir', 'black', 'NWAHR', '#1f1f1f'], ['blanc', 'white', 'BLAHN', '#ffffff'], ['brun', 'brown', 'BRUHN', '#8a5a2b']],
+  day: [['lundi', 'Monday', 'luhn-DEE', '1️⃣'], ['mardi', 'Tuesday', 'mar-DEE', '2️⃣'], ['mercredi', 'Wednesday', 'mair-kruh-DEE', '3️⃣'], ['jeudi', 'Thursday', 'zhuh-DEE', '4️⃣'], ['vendredi', 'Friday', 'vahn-druh-DEE', '5️⃣'], ['samedi', 'Saturday', 'sam-DEE', '6️⃣'], ['dimanche', 'Sunday', 'dee-MAHNSH', '7️⃣']],
+  month: [['janvier', 'January', 'zhahn-vee-AY', '❄️'], ['février', 'February', 'fay-vree-AY', '💌'], ['mars', 'March', 'MARSS', '🌱'], ['avril', 'April', 'ah-VREEL', '🌧️'], ['mai', 'May', 'MAY', '🌷'], ['juin', 'June', 'ZHWAN', '🌞'],
+    ['juillet', 'July', 'zhwee-YAY', '🇨🇦'], ['août', 'August', 'OOT', '🏖️'], ['septembre', 'September', 'sep-TAHM-bruh', '🎒'], ['octobre', 'October', 'ok-TOH-bruh', '🎃'], ['novembre', 'November', 'noh-VAHM-bruh', '🍂'], ['décembre', 'December', 'day-SAHM-bruh', '⛄']],
+  fam: [['la mère', 'mother', 'lah MAIR', '👩'], ['le père', 'father', 'luh PAIR', '👨'], ['maman', 'mom', 'mah-MAHN', '🤱'], ['papa', 'dad', 'pah-PAH', '🧔'], ['la sœur', 'sister', 'lah SUR', '👧'], ['le frère', 'brother', 'luh FRAIR', '👦'],
+    ['la grand-mère', 'grandmother', 'lah grahn-MAIR', '👵'], ['le grand-père', 'grandfather', 'luh grahn-PAIR', '👴'], ['le bébé', 'baby', 'luh bay-BAY', '👶']],
+  ani: [['le chien', 'dog', 'luh SHYAN', '🐕'], ['le chat', 'cat', 'luh SHAH', '🐈'], ['l\'ours', 'bear', 'LOORSS', '🐻'], ['l\'orignal', 'moose', 'lor-ee-NYAL', '🫎'], ['le castor', 'beaver', 'luh kass-TOR', '🦫'], ['le poisson', 'fish', 'luh pwah-SOHN', '🐟'],
+    ['l\'oiseau', 'bird', 'lwah-ZOH', '🐦'], ['le lapin', 'rabbit', 'luh lah-PAN', '🐇'], ['le cheval', 'horse', 'luh shuh-VAL', '🐎']],
+  school: [['le crayon', 'pencil', 'luh kray-OHN', '✏️'], ['le livre', 'book', 'luh LEE-vruh', '📕'], ['l\'efface', 'eraser', 'leh-FASS', 'svg:eraser'], ['la règle', 'ruler', 'lah REH-gluh', '📏'], ['le sac à dos', 'backpack', 'luh sak ah DOH', '🎒'],
+    ['les ciseaux', 'scissors', 'lay see-ZOH', '✂️'], ['le cahier', 'notebook', 'luh kah-YAY', '📓'], ['la chaise', 'chair', 'lah SHEZ', '🪑'], ['la colle', 'glue', 'lah KOLL', '🧴']],
+  food: [['la pomme', 'apple', 'lah POM', '🍎'], ['la banane', 'banana', 'lah bah-NAN', '🍌'], ['le fromage', 'cheese', 'luh froh-MAHZH', '🧀'], ['le lait', 'milk', 'luh LAY', '🥛'], ['le pain', 'bread', 'luh PAN', '🍞'],
+    ['la pizza', 'pizza', 'lah peed-ZAH', '🍕'], ['les frites', 'fries', 'lay FREET', '🍟'], ['le gâteau', 'cake', 'luh gah-TOH', '🎂'], ['la crème glacée', 'ice cream', 'lah krem glah-SAY', '🍦']],
+};
+const ALL = Object.entries(SETS).flatMap(([k, ws]) => ws.map(w => ({ fr: w[0], en: w[1], say: w[2], pic: w[3], set: k })));
+const W = k => SETS[k].map(w => ({ fr: w[0], en: w[1], say: w[2], pic: w[3], set: k }));
+const SVGPIC = { eraser: '<svg width="46" height="34" viewBox="0 0 46 34"><g transform="rotate(-12 23 17)"><rect x="4" y="8" width="38" height="18" rx="4" fill="#f4a6b8" stroke="#b34766" stroke-width="2"/><rect x="4" y="8" width="14" height="18" rx="4" fill="#5a95d6" stroke="#2563a6" stroke-width="2"/></g></svg>' };
+const picHTML = (p, big = true) => p.startsWith('svg:') ? `<span class="pic" aria-hidden="true">${SVGPIC[p.slice(4)]}</span>` : p.startsWith('#') ? `<span class="swatch" style="background:${p}" aria-hidden="true"></span>` : p.startsWith('n:') ? `<span class="numpic" aria-hidden="true">${p.slice(2)}</span>` : `<span class="pic" aria-hidden="true">${p}</span>`;
+const cardsHTML = ws => `<div class="words">${ws.map(w => `<button class="wcard" data-say="${w.fr.replace(/"/g, '&quot;')}" aria-label="${w.fr}, ${w.en}. Tap to hear it."><span>${picHTML(w.pic)}</span><span class="fr" lang="fr">${w.fr}</span><span class="en">${w.en}</span><span class="say">say: ${w.say}</span><span class="spk" aria-hidden="true">🔊 tap to hear</span></button>`).join('')}</div>`;
+const phraseHTML = ps => `<div class="phrase">${ps.map(([f, e, s]) => `<button data-say="${f.replace(/"/g, '&quot;').replace(/…/g, '')}" aria-label="${f}, ${e}. Tap to hear it."><span class="fr" lang="fr">🔊 ${f}</span><span class="en">${e}</span><span class="say">say: ${s}</span></button>`).join('')}</div>`;
+
+/* ---------- lessons ---------- */
+const ans = (big, more = '') => `<section class="box answer-box"><h3>What to know</h3><p class="big">${big}</p>${more}</section>`;
+const remember = (note, wds = []) => `<section class="box remember"><h3>Remember this!</h3><p class="rnote">${note}</p>${wds.length ? `<ul class="vocab">${wds.map(w => `<li lang="fr">${w}</li>`).join('')}</ul>` : ''}</section>`;
+const voiceNote = '<p class="voice" data-voicenote></p>';
+const SLIDES = [
+  { tag: 'Greetings', q: 'Bonjour! Saying hello', set: 'greet',
+    body: ans(`French is spoken all over the world, and across Canada too, especially in Quebec. Start with the words you'd use every day.`, `${cardsHTML(W('greet'))}${voiceNote}`),
+    extra: `<h3>Meeting someone</h3>${phraseHTML([['Comment ça va?', 'How are you?', 'koh-mahn sah VAH'], ['Ça va bien, merci!', 'I\'m fine, thanks!', 'sah vah BYAN, mair-SEE'], ['Je m\'appelle…', 'My name is…', 'zhuh mah-PEL'], ['Comment t\'appelles-tu?', 'What\'s your name?', 'koh-mahn tah-PEL tew']])}`,
+    rem: remember(`Use <b>Bonjour</b> with anyone. Save <b>Salut</b> for friends and family.`, ['Bonjour', 'Salut', 'Merci', 'Au revoir']) },
+  { tag: 'Numbers', q: 'Les nombres: counting to 20', set: 'num',
+    body: ans(`Count from 0 to 20 in French. After 16, the numbers are built from <mark>dix</mark> (ten): dix-sept is "ten-seven," or 17!`, `${cardsHTML(W('num'))}${voiceNote}`),
+    rem: remember(`17, 18 and 19 are <b>dix</b> + 7, 8 and 9: dix-sept, dix-huit, dix-neuf.`, ['un', 'deux', 'trois', 'dix', 'vingt']) },
+  { tag: 'Colours', q: 'Les couleurs: colours', set: 'col',
+    body: ans(`In French, the colour usually comes <mark>after</mark> the thing it describes: <span lang="fr"><b>un chat noir</b></span> means "a black cat" (a cat black).`, `${cardsHTML(W('col'))}${voiceNote}<div class="note">In Canada, people usually say <b lang="fr">brun</b> for brown. In France you'll also hear <b lang="fr">marron</b>.</div>`),
+    rem: remember(`Colour after the thing: <b>le ballon rouge</b> = the red ball.`, ['rouge', 'bleu', 'jaune', 'vert']) },
+  { tag: 'Days and months', q: 'Les jours et les mois: days and months', set: 'day',
+    body: ans(`In French, days and months start with a <mark>small letter</mark>, not a capital: <span lang="fr"><b>lundi</b></span>, <span lang="fr"><b>janvier</b></span>. The French week starts on Monday!`, `<h3>Days of the week</h3>${cardsHTML(W('day'))}<h3>Months</h3>${cardsHTML(W('month'))}${voiceNote}`),
+    extra: phraseHTML([['Aujourd\'hui, c\'est lundi.', 'Today is Monday.', 'oh-zhoor-DWEE, say luhn-DEE'], ['Mon anniversaire est en mai.', 'My birthday is in May.', 'mohn ah-nee-vair-SAIR ay ahn MAY']]),
+    rem: remember(`No capital letters for days and months: <b>lundi</b>, <b>mai</b>.`, ['lundi', 'vendredi', 'samedi', 'janvier']) },
+  { tag: 'Family', q: 'La famille: family', set: 'fam',
+    body: ans(`French nouns are either <mark>masculine</mark> (they use <span lang="fr"><b>le</b></span>) or <mark>feminine</mark> (they use <span lang="fr"><b>la</b></span>). Both mean "the."`, `${cardsHTML(W('fam'))}${voiceNote}`),
+    extra: phraseHTML([['Voici ma sœur.', 'This is my sister.', 'vwah-SEE mah SUR'], ['Voici mon frère.', 'This is my brother.', 'vwah-SEE mohn FRAIR']]),
+    rem: remember(`<b>Le</b> for masculine words, <b>la</b> for feminine words. "My" changes too: <b>mon</b> frère, <b>ma</b> sœur.`, ['le père', 'la mère', 'mon', 'ma']) },
+  { tag: 'Animals', q: 'Les animaux: animals', set: 'ani',
+    body: ans(`Lots of Canadian animals have French names you might see on signs and in parks. When a word starts with a vowel, <span lang="fr"><b>le</b></span> or <span lang="fr"><b>la</b></span> shrinks to <mark>l'</mark>: <span lang="fr"><b>l'ours</b></span>, the bear.`, `${cardsHTML(W('ani'))}${voiceNote}`),
+    rem: remember(`Before a vowel, <b>le</b> and <b>la</b> become <b>l'</b>: l'ours, l'oiseau, l'orignal.`, ["l'ours", "l'orignal", 'le castor']) },
+  { tag: 'Classroom', q: 'En classe: in the classroom', set: 'school',
+    body: ans(`Here are things you'll find in a French classroom. <span lang="fr"><b>Les</b></span> means "the" for more than one thing: <span lang="fr"><b>les ciseaux</b></span>, the scissors.`, `${cardsHTML(W('school'))}${voiceNote}<div class="note">In Canada, an eraser is often <b lang="fr">une efface</b>. In France it's <b lang="fr">une gomme</b>.</div>`),
+    extra: phraseHTML([['Levez la main!', 'Raise your hand!', 'luh-VAY lah MAN'], ['Je ne comprends pas.', 'I don\'t understand.', 'zhuh nuh kohm-PRAHN pah'], ['Est-ce que je peux aller aux toilettes?', 'May I go to the washroom?', 'ess-kuh zhuh puh ah-LAY oh twah-LET']]),
+    rem: remember(`<b>le</b> = one thing (masculine), <b>la</b> = one thing (feminine), <b>les</b> = more than one.`, ['le crayon', 'la règle', 'les ciseaux']) },
+  { tag: 'Food', q: 'J\'aime… I like…', set: 'food',
+    body: ans(`Say what you like with <mark lang="fr">J'aime</mark> (I like) and what you don't with <mark lang="fr">Je n'aime pas</mark> (I don't like).`, `${phraseHTML([['J\'aime la pizza!', 'I like pizza!', 'zhem lah peed-ZAH'], ['Je n\'aime pas le fromage.', 'I don\'t like cheese.', 'zhuh nem pah luh froh-MAHZH'], ['J\'ai faim!', 'I\'m hungry!', 'zhay FAN']])}${cardsHTML(W('food'))}${voiceNote}`),
+    rem: remember(`<b>J'aime</b> = I like. <b>Je n'aime pas</b> = I don't like. The "ne … pas" wraps around the verb!`, ["J'aime", "Je n'aime pas", "J'ai faim"]) },
+  { tag: 'Écoute!', q: 'Écoute! Listening game', kind: 'listen',
+    body: ans(`Press <b>🔊 Play</b>, listen to the French word, then tap the picture that matches. <b>10 points</b> on a first try. Can't hear it? Tap <b>Show the word</b>.`, voiceNote) },
+  { tag: 'Match game', q: 'Match the pairs', kind: 'match',
+    body: ans(`Tap a French word, then tap its English meaning. Match all the pairs to finish the round. Tap a French word to hear it, too!`) },
+];
+
+/* ---------- lesson tests: listen-and-pick + read-and-pick ---------- */
+let nav = null;
+function makeQuiz(el, setKey, onDone) {
+  const pool = W(setKey), qs = shuffle(pool).slice(0, 4).map((w, k) => ({ w, mode: k % 2 ? 'read' : 'listen', opts: shuffle([w, ...shuffle(pool.filter(x => x !== w)).slice(0, 3)]) }));
+  const st = { i: 0, clean: true, done: false, tries: 0, shown: false };
+  const draw = () => { const x = qs[st.i]; st.tries = 0; st.shown = false;
+    el.innerHTML = `<div class="board"><span class="ttab">Test your knowledge!</span><p class="qcount">Question ${st.i + 1} of ${qs.length}</p>
+      ${x.mode === 'listen' ? `<p class="prompt">Listen. Which one is it?</p><div class="listen"><button class="bigplay" data-play>🔊 Play</button><button class="btn" data-show>Show the word</button><span data-word lang="fr" class="fr"></span></div>`
+        : `<p class="prompt">What does <span lang="fr" class="fr">${x.w.fr}</span> mean? <button class="btn" data-play aria-label="Hear ${x.w.fr}">🔊</button></p>`}
+      <div class="pchoices">${x.opts.map((o, j) => `<button class="pchoice" data-c="${j}">${picHTML(o.pic)}<span>${o.en}</span></button>`).join('')}</div>
+      <div class="bfeed" aria-live="polite"><p>${x.mode === 'listen' ? 'Press Play to hear the word.' : 'Tap the picture that matches.'}</p></div></div>`;
+    nav && nav.refresh(); };
+  el.addEventListener('click', e => { const x = qs[st.i];
+    if (e.target.closest('[data-nextq]')) { st.i++; draw(); if (qs[st.i].mode === 'listen') speak(qs[st.i].w.fr); return; }
+    if (e.target.closest('[data-play]')) { if (!speak(x.w.fr)) el.querySelector('[data-word]') && (el.querySelector('[data-word]').textContent = x.w.fr); return; }
+    if (e.target.closest('[data-show]')) { st.shown = true; el.querySelector('[data-word]').textContent = x.w.fr; return; }
+    const b = e.target.closest('.pchoice'); if (!b || b.disabled) return; const o = x.opts[+b.dataset.c], fb = el.querySelector('.bfeed');
+    if (o === x.w) { b.classList.add('right'); el.querySelectorAll('.pchoice').forEach(c => c.disabled = true); speak(x.w.fr);
+      const last = st.i === qs.length - 1; fb.className = 'bfeed ok';
+      fb.innerHTML = `<p><b>Oui!</b> ✓ <span lang="fr"><b>${x.w.fr}</b></span> means <b>${x.w.en}</b>. (say: <i>${x.w.say}</i>)</p>${last ? '<p><b>Bravo!</b> All done.</p>' : '<div class="row"><button class="btn primary" data-nextq>Next question →</button></div>'}`;
+      if (last && !st.done) { st.done = true; onDone && onDone(st.clean); } }
+    else { st.clean = false; b.classList.add('wrong'); b.disabled = true; fb.className = 'bfeed no';
+      fb.innerHTML = `<p>Non, that's <span lang="fr"><b>${o.fr}</b></span> (${o.en}). ${x.mode === 'listen' ? 'Listen again!' : 'Try again!'}</p>`; if (x.mode === 'listen') speak(x.w.fr); }
+    nav && nav.refresh(); });
+  draw();
+}
+
+/* ---------- listening game ---------- */
+function makeListen(el, onPoint) {
+  const st = { points: 0, streak: 0, tries: 0, w: null, opts: [] };
+  const next = (msg = '', kind = '') => { st.tries = 0; const prev = st.w; do st.w = pick(ALL); while (st.w === prev || st.w.set === 'month' && Math.random() < .5);
+    const same = ALL.filter(x => x.set === st.w.set && x !== st.w); st.opts = shuffle([st.w, ...shuffle(same).slice(0, 3)]);
+    el.innerHTML = `<div class="board"><span class="ttab">Écoute!</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>${st.streak >= 2 ? `🔥 ${st.streak} in a row!` : ''}</span></div>
+      <div class="listen"><button class="bigplay" data-play>🔊 Play</button><button class="btn" data-show>Show the word</button><span data-word lang="fr" class="fr"></span></div>
+      <div class="pchoices">${st.opts.map((o, j) => `<button class="pchoice" data-c="${j}">${picHTML(o.pic)}<span>${o.en}</span></button>`).join('')}</div>
+      <div class="row"><button class="btn" data-lskip>Skip</button></div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg || '<p>Press Play, then tap the matching picture.</p>'}</div></div>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-lskip]')) { next(); return speak(st.w.fr); }
+    if (e.target.closest('[data-play]')) { if (!speak(st.w.fr)) el.querySelector('[data-word]').textContent = st.w.fr; return; }
+    if (e.target.closest('[data-show]')) { st.tries = Math.max(st.tries, 1); el.querySelector('[data-word]').textContent = st.w.fr; return; }
+    const b = e.target.closest('.pchoice'); if (!b || b.disabled) return; const o = st.opts[+b.dataset.c];
+    if (o === st.w) { const got = st.tries === 0 ? 10 : st.tries === 1 ? 5 : 0; st.points += got; st.streak = st.tries === 0 ? st.streak + 1 : 0; onPoint();
+      const w = st.w; next(`<p>${got ? `<b>+${got}!</b> ` : ''}✓ <span lang="fr"><b>${w.fr}</b></span> = ${w.en}. Press Play for the next one.</p>`, 'ok'); return; }
+    st.tries++; st.streak = 0; b.classList.add('wrong'); b.disabled = true; const fb = el.querySelector('.bfeed'); fb.className = 'bfeed no';
+    fb.innerHTML = `<p>Non, that's <span lang="fr"><b>${o.fr}</b></span>. Listen again!</p>`; speak(st.w.fr); nav && nav.refresh();
+  });
+  next(); return st;
+}
+
+/* ---------- match game ---------- */
+function makeMatch(el, onPoint) {
+  const st = { points: 0, round: 0, cards: [], sel: null, misses: {} };
+  const deal = () => { st.round++; st.sel = null; st.misses = {}; const set = pick(Object.keys(SETS).filter(k => k !== 'month' || st.round > 3));
+    const ws = shuffle(W(set)).slice(0, 6);
+    st.cards = shuffle(ws.flatMap((w, k) => [{ k, kind: 'fr', w }, { k, kind: 'en', w }]).map(c => ({ ...c, done: false })));
+    draw('<p>Tap a French word, then its English meaning.</p>'); };
+  const draw = (msg, kind = '') => { const left = st.cards.filter(c => !c.done).length / 2;
+    el.innerHTML = `<div class="board"><span class="ttab">Match game</span><div class="row" style="margin-top:0"><span class="points">⭐ ${st.points} points</span><span>Round ${st.round} · ${left} pair${left === 1 ? '' : 's'} left</span></div>
+      <div class="cards">${st.cards.map((c, i) => `<button class="mcard${c.done ? ' done' : ''}${st.sel === i ? ' sel' : ''}" data-card="${i}" ${c.done ? 'disabled' : ''} ${c.kind === 'fr' ? 'lang="fr"' : ''}>${c.kind === 'en' ? picHTML(c.w.pic) : ''}<span>${c.kind === 'fr' ? c.w.fr : c.w.en}</span></button>`).join('')}</div>
+      <div class="bfeed ${kind}" aria-live="polite">${msg}</div>${left === 0 ? '<div class="row"><button class="btn primary" data-deal>Next round →</button></div>' : ''}</div>`; nav && nav.refresh(); };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-deal]')) return deal();
+    const b = e.target.closest('[data-card]'); if (!b) return; const i = +b.dataset.card, c = st.cards[i]; if (c.done) return;
+    if (c.kind === 'fr') speak(c.w.fr);
+    if (st.sel == null || st.sel === i) { st.sel = st.sel === i ? null : i; return draw(st.sel == null ? '<p>Tap a card to start.</p>' : `<p>Now tap the ${c.kind === 'fr' ? 'English meaning' : 'French word'} that matches.</p>`); }
+    const a = st.cards[st.sel];
+    if (a.kind === c.kind) { st.sel = i; return draw(`<p>Pick one French word and one English word.</p>`); }
+    if (a.k === c.k) { a.done = c.done = true; const got = st.misses[a.k] ? 2 : 5; st.points += got; onPoint(); st.sel = null; const left = st.cards.filter(x => !x.done).length;
+      return draw(`<p><b>+${got}!</b> ✓ <span lang="fr"><b>${a.w.fr}</b></span> = ${a.w.en}.${left ? '' : ' <b>Bravo! Round complete!</b>'}</p>`, 'ok'); }
+    st.misses[a.k] = st.misses[c.k] = true; const f = a.kind === 'fr' ? a : c, en = a.kind === 'en' ? a : c; st.sel = null;
+    draw(`<p>Not a match: <span lang="fr"><b>${f.w.fr}</b></span> means <b>${f.w.en}</b>, not ${en.w.en}. Try again!</p>`, 'no');
+    el.querySelectorAll(`[data-card="${i}"]`).forEach(x => x.classList.add('miss'));
+  });
+  deal(); return st;
+}
+
+/* ---------- render ---------- */
+const deck = document.getElementById('deck'), N = SLIDES.length, done = {};
+deck.innerHTML = SLIDES.map((s, i) => `<div class="slide" id="s${i}" role="group" aria-roledescription="slide" aria-label="Step ${i + 1} of ${N}">
+  <article class="lesson" aria-labelledby="h${i}">
+    <div class="lhead"><span class="qbadge">Step ${i + 1} of ${N}</span><span class="ltag">${s.tag} · Grade 4 French</span></div>
+    <h2 id="h${i}">${s.q}</h2>${s.body}${s.extra || ''}${s.rem || ''}<div id="t${i}"></div>
+    <div class="slide-nav"><button class="btn" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn go" data-go="${i + 1}" ${i === N - 1 ? 'disabled' : ''}>Next →</button></div>
+  </article></div>`).join('');
+nav = DeckNav({ deck, toolbar: document.querySelector('.toolbar'), counter: document.getElementById('counter'), dots: document.getElementById('dots'),
+  prev: document.getElementById('prev'), next: document.getElementById('next'), dotLabel: i => `Step ${i + 1}: ${SLIDES[i].q}`, hashFor: i => '#q' + (i + 1) });
+let listenC = null, matchC = null;
+const lessonsN = SLIDES.filter(s => s.set).length;
+function score() {
+  document.getElementById('score').innerHTML = `<span>${Object.keys(done).length} of ${lessonsN} lessons done · ⭐ ${(listenC ? listenC.points : 0) + (matchC ? matchC.points : 0)} points</span>`;
+  SLIDES.forEach((_, i) => nav.setStatus(i, done[i] || null));
+}
+SLIDES.forEach((s, i) => {
+  const el = document.getElementById('t' + i);
+  if (s.set) makeQuiz(el, s.set, clean => { done[i] = clean ? 'first' : 'done'; score(); });
+  if (s.kind === 'listen') listenC = makeListen(el, score);
+  if (s.kind === 'match') matchC = makeMatch(el, score);
+});
+deck.addEventListener('click', e => { const c = e.target.closest('[data-say]'); if (c) speak(c.dataset.say, c); });
+updateVoiceNote();
+const m0 = START_HASH.match(/^#q(\d+)$/);
+nav.rebuild(m0 ? +m0[1] - 1 : 0, { updateHash: !!m0 });
+score();
+new MutationObserver(() => { const el = document.getElementById('counter'); if (el.textContent.startsWith('Question')) el.textContent = el.textContent.replace('Question', 'Step'); }).observe(document.getElementById('counter'), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>
